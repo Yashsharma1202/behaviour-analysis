@@ -2225,6 +2225,8 @@
               </select>
               <select id="rbi-allfo-univ" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="renderRbiAllFo()"><option value="ALL">Universe: All F&amp;O</option><option value="N50">Nifty 50 stocks</option><option value="BN">Bank Nifty stocks</option></select>
               <select id="rbi-allfo-wr" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="renderRbiAllFo()"><option value="0">Win rate: any</option><option value="55">Win rate &ge; 55%</option><option value="60">Win rate &ge; 60%</option><option value="65">Win rate &ge; 65%</option><option value="70">Win rate &ge; 70%</option><option value="75">Win rate &ge; 75%</option><option value="80">Win rate &ge; 80%</option></select>
+              <select id="rbi-allfo-en" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="renderRbiAllFo()"><option value="">Entry date: all</option></select>
+              <select id="rbi-allfo-ex" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="renderRbiAllFo()"><option value="">Exit date: all</option></select>
               <input type="text" id="rbi-allfo-search" placeholder="Search stock or sector..." class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" oninput="renderRbiAllFo()">
             </div>
           </div>
@@ -4835,6 +4837,9 @@
       const f = document.getElementById('rbi-allfo-filter')?.value || 'ALL';
       const uv = document.getElementById('rbi-allfo-univ')?.value || 'ALL';
       const mw = Number(document.getElementById('rbi-allfo-wr')?.value || 0);
+      // date-wise filters: options come from the table's own entry / exit dates (grid dates, same as the JSON)
+      const enSel = document.getElementById('rbi-allfo-en'), exSel = document.getElementById('rbi-allfo-ex');
+      const enV = enSel ? enSel.value : '', exV = exSel ? exSel.value : '';
       const rows = d.all_stocks.map(s => {
         const w = rbiParseWindow(s.window), ex = rbiShiftTradingDays(anchor, w.hold);
         // Entry / exit exactly as RBI_Dec2026_AllFO_218_Positions.json (plain T-N close, no roll-forward).
@@ -4844,10 +4849,18 @@
         if (q && !(s.symbol.toLowerCase().includes(q) || (s.sector || '').toLowerCase().includes(q))) return false;
         if (uv === 'N50' && !s.nifty50) return false; if (uv === 'BN' && !s.banknifty) return false;
         if (s.win_rate < mw) return false;
+        if (enV && rbiIsoLocal(s._en) !== enV) return false;
+        if (exV && rbiIsoLocal(s._ex) !== exV) return false;
         if (f === 'TOP50') return s.top50 > 0; if (f === 'LONG' || f === 'SHORT') return s.direction === f;
         if (f === 'PASSED') return s._passed; if (f === 'TODAY') return s._today; return true;
       });
       const cnt = document.getElementById('rbi-allfo-count'); if (cnt) cnt.textContent = `Showing ${rows.length} of ${d.all_stocks.length} F&O stocks \u2022 ${d.all_stocks.filter(s => s.top50 > 0).length} in Top 50`;
+      const fillDates = (sel, key, label, cur) => {
+        if (!sel || sel.options.length > 1) return;
+        const m = {}; d.all_stocks.forEach(s => { const w = rbiParseWindow(s.window); const dt = key === '_en' ? rbiShiftTradingDays(anchor, -w.lead) : rbiShiftTradingDays(anchor, w.hold); const k = rbiIsoLocal(dt); (m[k] = m[k] || { dt: dt, n: 0 }).n++; });
+        Object.keys(m).sort().forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = rbiFmtDMY(m[k].dt) + ' (' + m[k].n + ')'; sel.appendChild(o); });
+      };
+      fillDates(enSel, '_en'); fillDates(exSel, '_ex');
       const bt = document.getElementById('rbi-allfo-bt');
       if (bt) {
         const n = rows.length, avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
