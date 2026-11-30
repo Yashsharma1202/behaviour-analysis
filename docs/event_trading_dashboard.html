@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   
   <!-- Standalone Data Bundles (Guarantees 100% offline & file:// protocol execution) -->
-  <script src="dashboard_data/event_dashboard_data.js?v=218fo-lots-20261127c"></script>
+  <script src="dashboard_data/event_dashboard_data.js?v=sector21-20261130"></script>
   <script src="dashboard_data/fo_stocks_211.js"></script>
   <script src="dashboard_data/nifty_futures_holiday_behaviour.js"></script>
   <script src="dashboard_data/rbi_policy_behaviour.js"></script>
@@ -1212,6 +1212,7 @@
               <select id="alerts-rbi-status" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="renderAlertsRbi()"><option value="ACTION">Needs action (today / tomorrow)</option><option value="ALL">All positions</option><option value="ENTRY">Entries only</option><option value="EXIT">Exits only</option><option value="ACTIVE">In position</option><option value="UPCOMING">Upcoming</option><option value="DONE">Completed</option></select>
               <select id="alerts-rbi-univ" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="renderAlertsRbi()"><option value="ALL">Universe: All</option><option value="TOP50">Top 50</option><option value="N50">Nifty 50 stocks</option><option value="BN">Bank Nifty stocks</option><option value="IDX">Index futures</option></select>
               <select id="alerts-rbi-side" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="renderAlertsRbi()"><option value="ALL">Side: both</option><option value="LONG">LONG</option><option value="SHORT">SHORT</option></select>
+              <select id="alerts-rbi-sec" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="renderAlertsRbi()"><option value="">Sector: all</option></select>
               <select id="alerts-rbi-en" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="renderAlertsRbi()"><option value="">Entry date: all</option></select>
               <select id="alerts-rbi-ex" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="renderAlertsRbi()"><option value="">Exit date: all</option></select>
               <input type="text" id="alerts-rbi-search" placeholder="Search stock..." class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" oninput="renderAlertsRbi()">
@@ -1220,7 +1221,7 @@
           </div>
           <div style="overflow-x:auto;">
             <table class="data-table" style="width:100%;">
-              <thead><tr><th>Alert</th><th>Symbol</th><th style="text-align:center;">Side</th><th style="text-align:center;">Window</th><th>Entry (close)</th><th>Exit (close)</th><th>Win %</th><th>Action</th><th style="text-align:center;">Tags</th></tr></thead>
+              <thead><tr><th>Alert</th><th>Symbol</th><th>Sector</th><th style="text-align:center;">Side</th><th style="text-align:center;">Window</th><th>Entry (close)</th><th>Exit (close)</th><th>Win %</th><th>Action</th><th style="text-align:center;">Tags</th></tr></thead>
               <tbody id="alerts-rbi-tbody"></tbody>
             </table>
           </div>
@@ -2197,7 +2198,7 @@
               <div style="display:flex; align-items:center; gap:0.4rem;">
                 <span style="font-size:0.78rem; color:var(--text-muted); font-weight:600;"><i class="fas fa-layer-group" style="margin-right:0.2rem;"></i> Sector:</span>
                 <select id="rbi-upcoming-stock-sector" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="filterRbiUpcomingStockTable()">
-                  <option value="ALL">All 11 Sectors</option>
+                  <option value="ALL">All sectors</option>
                 </select>
               </div>
 
@@ -2272,6 +2273,7 @@
               <select id="rbi-allfo-wr" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="renderRbiAllFo()"><option value="0">Win rate: any</option><option value="55">Win rate &ge; 55%</option><option value="60">Win rate &ge; 60%</option><option value="65">Win rate &ge; 65%</option><option value="70">Win rate &ge; 70%</option><option value="75">Win rate &ge; 75%</option><option value="80">Win rate &ge; 80%</option></select>
               <select id="rbi-allfo-en" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="renderRbiAllFo()"><option value="">Entry date: all</option></select>
               <select id="rbi-allfo-ex" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="renderRbiAllFo()"><option value="">Exit date: all</option></select>
+              <select id="rbi-allfo-sec" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="renderRbiAllFo()"><option value="">Sector: all</option></select>
               <input type="text" id="rbi-allfo-search" placeholder="Search stock or sector..." class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" oninput="renderRbiAllFo()">
             </div>
           </div>
@@ -4798,7 +4800,7 @@
       const base = [
         { symbol: 'NIFTY (Index Fut)', direction: 'LONG', window: 'T-3 to T+8', idx: true },
         { symbol: 'BANKNIFTY (Index Fut)', direction: 'LONG', window: 'T-2 to T+6', idx: true }
-      ].concat(full ? (d.all_stocks || []).map(s => ({ symbol: s.symbol, direction: s.direction, window: s.window, top50: s.top50, nifty50: s.nifty50, banknifty: s.banknifty, win_rate: s.win_rate, low_sample: s.low_sample }))
+      ].concat(full ? (d.all_stocks || []).map(s => ({ symbol: s.symbol, sector: s.sector, direction: s.direction, window: s.window, top50: s.top50, nifty50: s.nifty50, banknifty: s.banknifty, win_rate: s.win_rate, low_sample: s.low_sample }))
                     : (d.stocks || []).map(s => ({ symbol: s.symbol, direction: s.direction, window: s.window })));
       const DAY = 86400000;
       return base.map(s => {
@@ -4902,13 +4904,16 @@
         Object.keys(m).sort().forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = rbiFmtDMY(m[k].dt) + ' (' + m[k].n + ')'; sel.appendChild(o); });
       };
       fill('alerts-rbi-en', '_en'); fill('alerts-rbi-ex', '_ex');
+      const asec = document.getElementById('alerts-rbi-sec');
+      if (asec && asec.options.length <= 1) Array.from(new Set(all.map(s => s.sector))).filter(Boolean).sort().forEach(x => { const o = document.createElement('option'); o.value = x; o.textContent = x; asec.appendChild(o); });
       const v = id => (document.getElementById(id) || {}).value || '';
-      const f = v('alerts-rbi-status') || 'ACTION', uv = v('alerts-rbi-univ') || 'ALL', sd = v('alerts-rbi-side') || 'ALL', en = v('alerts-rbi-en'), ex = v('alerts-rbi-ex'), q = v('alerts-rbi-search').toLowerCase().trim();
+      const f = v('alerts-rbi-status') || 'ACTION', uv = v('alerts-rbi-univ') || 'ALL', sd = v('alerts-rbi-side') || 'ALL', en = v('alerts-rbi-en'), ex = v('alerts-rbi-ex'), scv = v('alerts-rbi-sec'), q = v('alerts-rbi-search').toLowerCase().trim();
       const rows = all.filter(s => {
         if (q && !s.symbol.toLowerCase().includes(q)) return false;
         if (f === 'ACTION' ? s.pri > 3 : (f !== 'ALL' && s.kind !== f)) return false;
         if (uv === 'TOP50' && !(s.top50 > 0)) return false; if (uv === 'N50' && !s.nifty50) return false; if (uv === 'BN' && !s.banknifty) return false; if (uv === 'IDX' && !s.idx) return false;
         if (sd !== 'ALL' && s.direction !== sd) return false;
+        if (scv && s.sector !== scv) return false;
         if (en && rbiIsoLocal(s._en) !== en) return false; if (ex && rbiIsoLocal(s._ex) !== ex) return false;
         return true;
       });
@@ -4917,6 +4922,7 @@
       tb.innerHTML = rows.length ? rows.map(s => `<tr${s.top50 > 0 ? ' style="background:rgba(139,92,246,0.07);"' : ''}>
         <td><span style="color:${s.color};font-size:0.7rem;font-weight:800;border:1px solid ${s.color};border-radius:4px;padding:2px 6px;white-space:nowrap;">${s.label}</span></td>
         <td><strong style="font-family:'JetBrains Mono';color:#FFF;">${s.symbol}</strong></td>
+        <td style="font-size:0.72rem;color:#CBD5E1;">${s.sector || (s.idx ? 'Index' : '')}</td>
         <td style="text-align:center;"><span class="badge ${s.direction === 'LONG' ? 'badge-long' : 'badge-short'}" style="font-weight:700;">${s.direction}</span></td>
         <td style="text-align:center;"><span style="font-family:'JetBrains Mono';font-size:0.78rem;font-weight:700;color:#38BDF8;">${s.window}</span></td>
         <td style="font-size:0.78rem;color:#93C5FD;">${rbiFmtDMY(s._en)}</td>
@@ -4924,7 +4930,7 @@
         <td style="font-size:0.78rem;">${s.win_rate != null ? s.win_rate + '%' : '-'}</td>
         <td style="font-size:0.78rem;color:#E2E8F0;">${rbiActionText(s)}</td>
         <td style="text-align:center;">${s.top50 > 0 ? tag('TOP50 #' + s.top50, '#A78BFA') : ''}${s.nifty50 ? tag('N50', '#38BDF8') : ''}${s.banknifty ? tag('BN', '#34D399') : ''}${s.low_sample ? tag('LOW SAMPLE', '#FBBF24') : ''}${s.idx ? tag('INDEX', '#F59E0B') : ''}</td></tr>`).join('')
-        : '<tr><td colspan="9" style="text-align:center;padding:1.5rem;color:var(--text-muted);">No alerts for this filter.</td></tr>';
+        : '<tr><td colspan="10" style="text-align:center;padding:1.5rem;color:var(--text-muted);">No alerts for this filter.</td></tr>';
       const cal = {};
       all.forEach(s => {
         const sym = s.symbol.replace(' (Index Fut)', ''), k1 = rbiIsoLocal(s._en), k2 = rbiIsoLocal(s._ex);
@@ -4950,6 +4956,9 @@
       const uv = document.getElementById('rbi-allfo-univ')?.value || 'ALL';
       const mw = Number(document.getElementById('rbi-allfo-wr')?.value || 0);
       // date-wise filters: options come from the table's own entry / exit dates (grid dates, same as the JSON)
+      const secSel = document.getElementById('rbi-allfo-sec');
+      if (secSel && secSel.options.length <= 1) Array.from(new Set(d.all_stocks.map(s => s.sector))).filter(Boolean).sort().forEach(x => { const o = document.createElement('option'); o.value = x; o.textContent = x; secSel.appendChild(o); });
+      const secV = secSel ? secSel.value : '';
       const enSel = document.getElementById('rbi-allfo-en'), exSel = document.getElementById('rbi-allfo-ex');
       const enV = enSel ? enSel.value : '', exV = exSel ? exSel.value : '';
       const rows = d.all_stocks.map(s => {
@@ -4961,6 +4970,7 @@
         if (q && !(s.symbol.toLowerCase().includes(q) || (s.sector || '').toLowerCase().includes(q))) return false;
         if (uv === 'N50' && !s.nifty50) return false; if (uv === 'BN' && !s.banknifty) return false;
         if (s.win_rate < mw) return false;
+        if (secV && s.sector !== secV) return false;
         if (enV && rbiIsoLocal(s._en) !== enV) return false;
         if (exV && rbiIsoLocal(s._ex) !== exV) return false;
         if (f === 'TOP50') return s.top50 > 0; if (f === 'LONG' || f === 'SHORT') return s.direction === f;

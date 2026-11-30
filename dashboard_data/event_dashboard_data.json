@@ -60523,7 +60523,7 @@
       "stocks": [
         {
           "symbol": "LAURUSLABS",
-          "sector": "F&O",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-6 to T+4",
           "entry_date": "2026-11-26",
@@ -60541,7 +60541,7 @@
         },
         {
           "symbol": "VBL",
-          "sector": "F&O",
+          "sector": "FMCG",
           "direction": "LONG",
           "window": "T-1 to T+5",
           "entry_date": "2026-12-03",
@@ -60559,7 +60559,7 @@
         },
         {
           "symbol": "HAL",
-          "sector": "F&O",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "entry_date": "2026-12-02",
@@ -60577,7 +60577,7 @@
         },
         {
           "symbol": "NAM-INDIA",
-          "sector": "F&O",
+          "sector": "Capital Markets & AMCs",
           "direction": "LONG",
           "window": "T-3 to T+8",
           "entry_date": "2026-12-01",
@@ -60595,7 +60595,7 @@
         },
         {
           "symbol": "IEX",
-          "sector": "F&O",
+          "sector": "Power & Utilities",
           "direction": "LONG",
           "window": "T-5 to T+2",
           "entry_date": "2026-11-27",
@@ -60613,7 +60613,7 @@
         },
         {
           "symbol": "IDFCFIRSTB",
-          "sector": "F&O",
+          "sector": "Private Banks",
           "direction": "LONG",
           "window": "T-7 to T+6",
           "entry_date": "2026-11-25",
@@ -60631,7 +60631,7 @@
         },
         {
           "symbol": "NAUKRI",
-          "sector": "F&O",
+          "sector": "Internet & New-age",
           "direction": "LONG",
           "window": "T-8 to T+7",
           "entry_date": "2026-11-23",
@@ -60649,7 +60649,7 @@
         },
         {
           "symbol": "M&M",
-          "sector": "Automobile & Auto Components",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-3 to T+5",
           "entry_date": "2026-12-01",
@@ -60667,7 +60667,7 @@
         },
         {
           "symbol": "AUROPHARMA",
-          "sector": "F&O",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-2 to T+5",
           "entry_date": "2026-12-02",
@@ -60703,7 +60703,7 @@
         },
         {
           "symbol": "APLAPOLLO",
-          "sector": "F&O",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-2 to T+7",
           "entry_date": "2026-12-02",
@@ -60721,7 +60721,7 @@
         },
         {
           "symbol": "ADANIENT",
-          "sector": "Metals & Mining",
+          "sector": "Conglomerate",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "entry_date": "2026-12-02",
@@ -60739,7 +60739,7 @@
         },
         {
           "symbol": "VOLTAS",
-          "sector": "F&O",
+          "sector": "Consumer Durables & Retail",
           "direction": "LONG",
           "window": "T-2 to T+4",
           "entry_date": "2026-12-02",
@@ -60757,7 +60757,7 @@
         },
         {
           "symbol": "PATANJALI",
-          "sector": "F&O",
+          "sector": "FMCG",
           "direction": "SHORT",
           "window": "T-8 to T+2",
           "entry_date": "2026-11-23",
@@ -60775,7 +60775,7 @@
         },
         {
           "symbol": "SUZLON",
-          "sector": "F&O",
+          "sector": "Capital Goods & Defence",
           "direction": "SHORT",
           "window": "T-7 to T+8",
           "entry_date": "2026-11-25",
@@ -60793,7 +60793,7 @@
         },
         {
           "symbol": "APOLLOHOSP",
-          "sector": "Healthcare & Pharma",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-2 to T+5",
           "entry_date": "2026-12-02",
@@ -60811,7 +60811,7 @@
         },
         {
           "symbol": "DIXON",
-          "sector": "F&O",
+          "sector": "Consumer Durables & Retail",
           "direction": "LONG",
           "window": "T-7 to T+8",
           "entry_date": "2026-11-25",
@@ -60829,7 +60829,7 @@
         },
         {
           "symbol": "PRESTIGE",
-          "sector": "F&O",
+          "sector": "Realty & Infra",
           "direction": "LONG",
           "window": "T-8 to T+1",
           "entry_date": "2026-11-23",
@@ -60847,7 +60847,7 @@
         },
         {
           "symbol": "CUMMINSIND",
-          "sector": "F&O",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "entry_date": "2026-12-02",
@@ -60865,7 +60865,7 @@
         },
         {
           "symbol": "HEROMOTOCO",
-          "sector": "F&O",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-4 to T+4",
           "entry_date": "2026-11-30",
@@ -60883,7 +60883,7 @@
         },
         {
           "symbol": "CROMPTON",
-          "sector": "F&O",
+          "sector": "Consumer Durables & Retail",
           "direction": "SHORT",
           "window": "T-4 to T+4",
           "entry_date": "2026-11-30",
@@ -60901,7 +60901,7 @@
         },
         {
           "symbol": "ALKEM",
-          "sector": "F&O",
+          "sector": "Pharma & Healthcare",
           "direction": "SHORT",
           "window": "T-5 to T+7",
           "entry_date": "2026-11-27",
@@ -60919,7 +60919,7 @@
         },
         {
           "symbol": "TATAPOWER",
-          "sector": "F&O",
+          "sector": "Power & Utilities",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "entry_date": "2026-12-02",
@@ -60937,7 +60937,7 @@
         },
         {
           "symbol": "INDUSINDBK",
-          "sector": "F&O",
+          "sector": "Private Banks",
           "direction": "LONG",
           "window": "T-3 to T+6",
           "entry_date": "2026-12-01",
@@ -60955,7 +60955,7 @@
         },
         {
           "symbol": "LTM",
-          "sector": "F&O",
+          "sector": "Information Technology",
           "direction": "LONG",
           "window": "T-6 to T+7",
           "entry_date": "2026-11-26",
@@ -60973,7 +60973,7 @@
         },
         {
           "symbol": "AUBANK",
-          "sector": "F&O",
+          "sector": "Private Banks",
           "direction": "LONG",
           "window": "T-5 to T+5",
           "entry_date": "2026-11-27",
@@ -60991,7 +60991,7 @@
         },
         {
           "symbol": "HINDZINC",
-          "sector": "F&O",
+          "sector": "Metals & Mining",
           "direction": "LONG",
           "window": "T-3 to T+3",
           "entry_date": "2026-12-01",
@@ -61009,7 +61009,7 @@
         },
         {
           "symbol": "BAJFINANCE",
-          "sector": "Banking & Financials",
+          "sector": "NBFC & Fin Services",
           "direction": "LONG",
           "window": "T-3 to T+8",
           "entry_date": "2026-12-01",
@@ -61027,7 +61027,7 @@
         },
         {
           "symbol": "MARICO",
-          "sector": "F&O",
+          "sector": "FMCG",
           "direction": "LONG",
           "window": "T-8 to T+1",
           "entry_date": "2026-11-23",
@@ -61045,7 +61045,7 @@
         },
         {
           "symbol": "DRREDDY",
-          "sector": "Healthcare & Pharma",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-2 to T+2",
           "entry_date": "2026-12-02",
@@ -61063,7 +61063,7 @@
         },
         {
           "symbol": "KOTAKBANK",
-          "sector": "Banking & Financials",
+          "sector": "Private Banks",
           "direction": "LONG",
           "window": "T-1 to T+8",
           "entry_date": "2026-12-03",
@@ -61081,7 +61081,7 @@
         },
         {
           "symbol": "IDEA",
-          "sector": "F&O",
+          "sector": "Telecom",
           "direction": "SHORT",
           "window": "T-1 to T+4",
           "entry_date": "2026-12-03",
@@ -61099,7 +61099,7 @@
         },
         {
           "symbol": "ONGC",
-          "sector": "Oil, Gas & Energy",
+          "sector": "Oil & Gas",
           "direction": "LONG",
           "window": "T-1 to T+6",
           "entry_date": "2026-12-03",
@@ -61117,7 +61117,7 @@
         },
         {
           "symbol": "DMART",
-          "sector": "F&O",
+          "sector": "Consumer Durables & Retail",
           "direction": "LONG",
           "window": "T-7 to T+7",
           "entry_date": "2026-11-25",
@@ -61135,7 +61135,7 @@
         },
         {
           "symbol": "EICHERMOT",
-          "sector": "Automobile & Auto Components",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-2 to T+5",
           "entry_date": "2026-12-02",
@@ -61153,7 +61153,7 @@
         },
         {
           "symbol": "TORNTPHARM",
-          "sector": "F&O",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "entry_date": "2026-12-02",
@@ -61171,7 +61171,7 @@
         },
         {
           "symbol": "MPHASIS",
-          "sector": "F&O",
+          "sector": "Information Technology",
           "direction": "LONG",
           "window": "T-3 to T+8",
           "entry_date": "2026-12-01",
@@ -61189,7 +61189,7 @@
         },
         {
           "symbol": "GRASIM",
-          "sector": "Cement & Construction",
+          "sector": "Cement",
           "direction": "LONG",
           "window": "T-2 to T+5",
           "entry_date": "2026-12-02",
@@ -61207,7 +61207,7 @@
         },
         {
           "symbol": "SUNPHARMA",
-          "sector": "Healthcare & Pharma",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-1 to T+6",
           "entry_date": "2026-12-03",
@@ -61225,7 +61225,7 @@
         },
         {
           "symbol": "PERSISTENT",
-          "sector": "F&O",
+          "sector": "Information Technology",
           "direction": "LONG",
           "window": "T-2 to T+4",
           "entry_date": "2026-12-02",
@@ -61243,7 +61243,7 @@
         },
         {
           "symbol": "SBILIFE",
-          "sector": "Banking & Financials",
+          "sector": "Insurance",
           "direction": "LONG",
           "window": "T-6 to T+5",
           "entry_date": "2026-11-26",
@@ -61261,7 +61261,7 @@
         },
         {
           "symbol": "COCHINSHIP",
-          "sector": "F&O",
+          "sector": "Capital Goods & Defence",
           "direction": "SHORT",
           "window": "T-5 to T+1",
           "entry_date": "2026-11-27",
@@ -61279,7 +61279,7 @@
         },
         {
           "symbol": "BANKBARODA",
-          "sector": "F&O",
+          "sector": "PSU Banks",
           "direction": "LONG",
           "window": "T-4 to T+4",
           "entry_date": "2026-11-30",
@@ -61297,7 +61297,7 @@
         },
         {
           "symbol": "LUPIN",
-          "sector": "F&O",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-5 to T+4",
           "entry_date": "2026-11-27",
@@ -61315,7 +61315,7 @@
         },
         {
           "symbol": "INDUSTOWER",
-          "sector": "F&O",
+          "sector": "Telecom",
           "direction": "SHORT",
           "window": "T-8 to T+8",
           "entry_date": "2026-11-23",
@@ -61333,7 +61333,7 @@
         },
         {
           "symbol": "MUTHOOTFIN",
-          "sector": "F&O",
+          "sector": "NBFC & Fin Services",
           "direction": "LONG",
           "window": "T-7 to T+4",
           "entry_date": "2026-11-25",
@@ -61351,7 +61351,7 @@
         },
         {
           "symbol": "NBCC",
-          "sector": "F&O",
+          "sector": "Realty & Infra",
           "direction": "SHORT",
           "window": "T-1 to T+7",
           "entry_date": "2026-12-03",
@@ -61369,7 +61369,7 @@
         },
         {
           "symbol": "PNBHOUSING",
-          "sector": "F&O",
+          "sector": "NBFC & Fin Services",
           "direction": "LONG",
           "window": "T-2 to T+7",
           "entry_date": "2026-12-02",
@@ -61387,7 +61387,7 @@
         },
         {
           "symbol": "ZYDUSLIFE",
-          "sector": "F&O",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-3 to T+3",
           "entry_date": "2026-12-01",
@@ -61405,7 +61405,7 @@
         },
         {
           "symbol": "SAIL",
-          "sector": "F&O",
+          "sector": "Metals & Mining",
           "direction": "LONG",
           "window": "T-2 to T+3",
           "entry_date": "2026-12-02",
@@ -61426,7 +61426,7 @@
       "all_stocks": [
         {
           "symbol": "LAURUSLABS",
-          "sector": "F&O",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-6 to T+4",
           "win_rate": 75.0,
@@ -61444,7 +61444,7 @@
         },
         {
           "symbol": "VBL",
-          "sector": "F&O",
+          "sector": "FMCG",
           "direction": "LONG",
           "window": "T-1 to T+5",
           "win_rate": 75.4,
@@ -61462,7 +61462,7 @@
         },
         {
           "symbol": "HAL",
-          "sector": "F&O",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "win_rate": 70.0,
@@ -61480,7 +61480,7 @@
         },
         {
           "symbol": "NAM-INDIA",
-          "sector": "F&O",
+          "sector": "Capital Markets & AMCs",
           "direction": "LONG",
           "window": "T-3 to T+8",
           "win_rate": 71.2,
@@ -61498,7 +61498,7 @@
         },
         {
           "symbol": "IEX",
-          "sector": "F&O",
+          "sector": "Power & Utilities",
           "direction": "LONG",
           "window": "T-5 to T+2",
           "win_rate": 67.3,
@@ -61516,7 +61516,7 @@
         },
         {
           "symbol": "IDFCFIRSTB",
-          "sector": "F&O",
+          "sector": "Private Banks",
           "direction": "LONG",
           "window": "T-7 to T+6",
           "win_rate": 68.3,
@@ -61534,7 +61534,7 @@
         },
         {
           "symbol": "NAUKRI",
-          "sector": "F&O",
+          "sector": "Internet & New-age",
           "direction": "LONG",
           "window": "T-8 to T+7",
           "win_rate": 67.2,
@@ -61552,7 +61552,7 @@
         },
         {
           "symbol": "M&M",
-          "sector": "Automobile & Auto Components",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-3 to T+5",
           "win_rate": 67.9,
@@ -61570,7 +61570,7 @@
         },
         {
           "symbol": "AUROPHARMA",
-          "sector": "F&O",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-2 to T+5",
           "win_rate": 65.7,
@@ -61606,7 +61606,7 @@
         },
         {
           "symbol": "APLAPOLLO",
-          "sector": "F&O",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-2 to T+7",
           "win_rate": 67.8,
@@ -61624,7 +61624,7 @@
         },
         {
           "symbol": "ADANIENT",
-          "sector": "Metals & Mining",
+          "sector": "Conglomerate",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "win_rate": 65.7,
@@ -61642,7 +61642,7 @@
         },
         {
           "symbol": "VOLTAS",
-          "sector": "F&O",
+          "sector": "Consumer Durables & Retail",
           "direction": "LONG",
           "window": "T-2 to T+4",
           "win_rate": 65.0,
@@ -61660,7 +61660,7 @@
         },
         {
           "symbol": "PATANJALI",
-          "sector": "F&O",
+          "sector": "FMCG",
           "direction": "SHORT",
           "window": "T-8 to T+2",
           "win_rate": 65.5,
@@ -61678,7 +61678,7 @@
         },
         {
           "symbol": "SUZLON",
-          "sector": "F&O",
+          "sector": "Capital Goods & Defence",
           "direction": "SHORT",
           "window": "T-7 to T+8",
           "win_rate": 65.4,
@@ -61696,7 +61696,7 @@
         },
         {
           "symbol": "APOLLOHOSP",
-          "sector": "Healthcare & Pharma",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-2 to T+5",
           "win_rate": 65.7,
@@ -61714,7 +61714,7 @@
         },
         {
           "symbol": "DIXON",
-          "sector": "F&O",
+          "sector": "Consumer Durables & Retail",
           "direction": "LONG",
           "window": "T-7 to T+8",
           "win_rate": 66.0,
@@ -61732,7 +61732,7 @@
         },
         {
           "symbol": "PRESTIGE",
-          "sector": "F&O",
+          "sector": "Realty & Infra",
           "direction": "LONG",
           "window": "T-8 to T+1",
           "win_rate": 66.3,
@@ -61750,7 +61750,7 @@
         },
         {
           "symbol": "CUMMINSIND",
-          "sector": "F&O",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "win_rate": 65.0,
@@ -61768,7 +61768,7 @@
         },
         {
           "symbol": "HEROMOTOCO",
-          "sector": "F&O",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-4 to T+4",
           "win_rate": 62.9,
@@ -61786,7 +61786,7 @@
         },
         {
           "symbol": "CROMPTON",
-          "sector": "F&O",
+          "sector": "Consumer Durables & Retail",
           "direction": "SHORT",
           "window": "T-4 to T+4",
           "win_rate": 66.7,
@@ -61804,7 +61804,7 @@
         },
         {
           "symbol": "ALKEM",
-          "sector": "F&O",
+          "sector": "Pharma & Healthcare",
           "direction": "SHORT",
           "window": "T-5 to T+7",
           "win_rate": 64.5,
@@ -61822,7 +61822,7 @@
         },
         {
           "symbol": "TATAPOWER",
-          "sector": "F&O",
+          "sector": "Power & Utilities",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "win_rate": 63.6,
@@ -61840,7 +61840,7 @@
         },
         {
           "symbol": "INDUSINDBK",
-          "sector": "F&O",
+          "sector": "Private Banks",
           "direction": "LONG",
           "window": "T-3 to T+6",
           "win_rate": 60.7,
@@ -61858,7 +61858,7 @@
         },
         {
           "symbol": "LTM",
-          "sector": "F&O",
+          "sector": "Information Technology",
           "direction": "LONG",
           "window": "T-6 to T+7",
           "win_rate": 69.5,
@@ -61876,7 +61876,7 @@
         },
         {
           "symbol": "AUBANK",
-          "sector": "F&O",
+          "sector": "Private Banks",
           "direction": "LONG",
           "window": "T-5 to T+5",
           "win_rate": 68.5,
@@ -61894,7 +61894,7 @@
         },
         {
           "symbol": "HINDZINC",
-          "sector": "F&O",
+          "sector": "Metals & Mining",
           "direction": "LONG",
           "window": "T-3 to T+3",
           "win_rate": 57.9,
@@ -61912,7 +61912,7 @@
         },
         {
           "symbol": "BAJFINANCE",
-          "sector": "Banking & Financials",
+          "sector": "NBFC & Fin Services",
           "direction": "LONG",
           "window": "T-3 to T+8",
           "win_rate": 64.3,
@@ -61930,7 +61930,7 @@
         },
         {
           "symbol": "MARICO",
-          "sector": "F&O",
+          "sector": "FMCG",
           "direction": "LONG",
           "window": "T-8 to T+1",
           "win_rate": 64.3,
@@ -61948,7 +61948,7 @@
         },
         {
           "symbol": "DRREDDY",
-          "sector": "Healthcare & Pharma",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-2 to T+2",
           "win_rate": 62.6,
@@ -61966,7 +61966,7 @@
         },
         {
           "symbol": "KOTAKBANK",
-          "sector": "Banking & Financials",
+          "sector": "Private Banks",
           "direction": "LONG",
           "window": "T-1 to T+8",
           "win_rate": 62.9,
@@ -61984,7 +61984,7 @@
         },
         {
           "symbol": "IDEA",
-          "sector": "F&O",
+          "sector": "Telecom",
           "direction": "SHORT",
           "window": "T-1 to T+4",
           "win_rate": 60.3,
@@ -62002,7 +62002,7 @@
         },
         {
           "symbol": "ONGC",
-          "sector": "Oil, Gas & Energy",
+          "sector": "Oil & Gas",
           "direction": "LONG",
           "window": "T-1 to T+6",
           "win_rate": 60.7,
@@ -62020,7 +62020,7 @@
         },
         {
           "symbol": "DMART",
-          "sector": "F&O",
+          "sector": "Consumer Durables & Retail",
           "direction": "LONG",
           "window": "T-7 to T+7",
           "win_rate": 73.2,
@@ -62038,7 +62038,7 @@
         },
         {
           "symbol": "EICHERMOT",
-          "sector": "Automobile & Auto Components",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-2 to T+5",
           "win_rate": 62.9,
@@ -62056,7 +62056,7 @@
         },
         {
           "symbol": "TORNTPHARM",
-          "sector": "F&O",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "win_rate": 65.7,
@@ -62074,7 +62074,7 @@
         },
         {
           "symbol": "MPHASIS",
-          "sector": "F&O",
+          "sector": "Information Technology",
           "direction": "LONG",
           "window": "T-3 to T+8",
           "win_rate": 61.4,
@@ -62092,7 +62092,7 @@
         },
         {
           "symbol": "GRASIM",
-          "sector": "Cement & Construction",
+          "sector": "Cement",
           "direction": "LONG",
           "window": "T-2 to T+5",
           "win_rate": 62.9,
@@ -62110,7 +62110,7 @@
         },
         {
           "symbol": "SUNPHARMA",
-          "sector": "Healthcare & Pharma",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-1 to T+6",
           "win_rate": 61.4,
@@ -62128,7 +62128,7 @@
         },
         {
           "symbol": "PERSISTENT",
-          "sector": "F&O",
+          "sector": "Information Technology",
           "direction": "LONG",
           "window": "T-2 to T+4",
           "win_rate": 64.0,
@@ -62146,7 +62146,7 @@
         },
         {
           "symbol": "SBILIFE",
-          "sector": "Banking & Financials",
+          "sector": "Insurance",
           "direction": "LONG",
           "window": "T-6 to T+5",
           "win_rate": 67.3,
@@ -62164,7 +62164,7 @@
         },
         {
           "symbol": "COCHINSHIP",
-          "sector": "F&O",
+          "sector": "Capital Goods & Defence",
           "direction": "SHORT",
           "window": "T-5 to T+1",
           "win_rate": 66.0,
@@ -62182,7 +62182,7 @@
         },
         {
           "symbol": "BANKBARODA",
-          "sector": "F&O",
+          "sector": "PSU Banks",
           "direction": "LONG",
           "window": "T-4 to T+4",
           "win_rate": 61.4,
@@ -62200,7 +62200,7 @@
         },
         {
           "symbol": "LUPIN",
-          "sector": "F&O",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-5 to T+4",
           "win_rate": 63.3,
@@ -62218,7 +62218,7 @@
         },
         {
           "symbol": "INDUSTOWER",
-          "sector": "F&O",
+          "sector": "Telecom",
           "direction": "SHORT",
           "window": "T-8 to T+8",
           "win_rate": 66.7,
@@ -62236,7 +62236,7 @@
         },
         {
           "symbol": "MUTHOOTFIN",
-          "sector": "F&O",
+          "sector": "NBFC & Fin Services",
           "direction": "LONG",
           "window": "T-7 to T+4",
           "win_rate": 62.6,
@@ -62254,7 +62254,7 @@
         },
         {
           "symbol": "NBCC",
-          "sector": "F&O",
+          "sector": "Realty & Infra",
           "direction": "SHORT",
           "window": "T-1 to T+7",
           "win_rate": 63.1,
@@ -62272,7 +62272,7 @@
         },
         {
           "symbol": "PNBHOUSING",
-          "sector": "F&O",
+          "sector": "NBFC & Fin Services",
           "direction": "LONG",
           "window": "T-2 to T+7",
           "win_rate": 66.7,
@@ -62290,7 +62290,7 @@
         },
         {
           "symbol": "ZYDUSLIFE",
-          "sector": "F&O",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-3 to T+3",
           "win_rate": 62.9,
@@ -62308,7 +62308,7 @@
         },
         {
           "symbol": "SAIL",
-          "sector": "F&O",
+          "sector": "Metals & Mining",
           "direction": "LONG",
           "window": "T-2 to T+3",
           "win_rate": 60.7,
@@ -62326,7 +62326,7 @@
         },
         {
           "symbol": "POLYCAB",
-          "sector": "",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-5 to T+6",
           "win_rate": 82.2,
@@ -62344,7 +62344,7 @@
         },
         {
           "symbol": "ETERNAL",
-          "sector": "Consumer Durables & Retail",
+          "sector": "Internet & New-age",
           "direction": "LONG",
           "window": "T-8 to T+5",
           "win_rate": 79.4,
@@ -62362,7 +62362,7 @@
         },
         {
           "symbol": "ANANDRATHI",
-          "sector": "",
+          "sector": "Capital Markets & AMCs",
           "direction": "LONG",
           "window": "T-3 to T+7",
           "win_rate": 77.4,
@@ -62380,7 +62380,7 @@
         },
         {
           "symbol": "POWERINDIA",
-          "sector": "",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-8 to T+7",
           "win_rate": 75.6,
@@ -62398,7 +62398,7 @@
         },
         {
           "symbol": "PAYTM",
-          "sector": "",
+          "sector": "Internet & New-age",
           "direction": "LONG",
           "window": "T-8 to T+8",
           "win_rate": 75.0,
@@ -62416,7 +62416,7 @@
         },
         {
           "symbol": "SBICARD",
-          "sector": "",
+          "sector": "NBFC & Fin Services",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "win_rate": 73.2,
@@ -62434,7 +62434,7 @@
         },
         {
           "symbol": "MAXHEALTH",
-          "sector": "Healthcare & Pharma",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-2 to T+4",
           "win_rate": 71.8,
@@ -62452,7 +62452,7 @@
         },
         {
           "symbol": "HDFCAMC",
-          "sector": "",
+          "sector": "Capital Markets & AMCs",
           "direction": "LONG",
           "window": "T-6 to T+1",
           "win_rate": 70.2,
@@ -62470,7 +62470,7 @@
         },
         {
           "symbol": "360ONE",
-          "sector": "",
+          "sector": "Capital Markets & AMCs",
           "direction": "LONG",
           "window": "T-4 to T+8",
           "win_rate": 69.8,
@@ -62488,7 +62488,7 @@
         },
         {
           "symbol": "KPITTECH",
-          "sector": "",
+          "sector": "Information Technology",
           "direction": "LONG",
           "window": "T-8 to T+6",
           "win_rate": 68.9,
@@ -62506,7 +62506,7 @@
         },
         {
           "symbol": "POLICYBZR",
-          "sector": "",
+          "sector": "Internet & New-age",
           "direction": "LONG",
           "window": "T-1 to T+5",
           "win_rate": 68.8,
@@ -62524,7 +62524,7 @@
         },
         {
           "symbol": "KALYANKJIL",
-          "sector": "",
+          "sector": "Consumer Durables & Retail",
           "direction": "LONG",
           "window": "T-8 to T+6",
           "win_rate": 68.6,
@@ -62542,7 +62542,7 @@
         },
         {
           "symbol": "CAMS",
-          "sector": "",
+          "sector": "Capital Markets & AMCs",
           "direction": "LONG",
           "window": "T-5 to T+7",
           "win_rate": 68.4,
@@ -62560,7 +62560,7 @@
         },
         {
           "symbol": "ANGELONE",
-          "sector": "",
+          "sector": "Capital Markets & AMCs",
           "direction": "LONG",
           "window": "T-7 to T+6",
           "win_rate": 68.4,
@@ -62578,7 +62578,7 @@
         },
         {
           "symbol": "UJJIVANSFB",
-          "sector": "",
+          "sector": "Private Banks",
           "direction": "LONG",
           "window": "T-8 to T+1",
           "win_rate": 68.3,
@@ -62596,7 +62596,7 @@
         },
         {
           "symbol": "IRFC",
-          "sector": "",
+          "sector": "NBFC & Fin Services",
           "direction": "SHORT",
           "window": "T-1 to T+8",
           "win_rate": 67.6,
@@ -62614,7 +62614,7 @@
         },
         {
           "symbol": "SONACOMS",
-          "sector": "",
+          "sector": "Auto & Ancillaries",
           "direction": "SHORT",
           "window": "T-6 to T+3",
           "win_rate": 67.6,
@@ -62632,7 +62632,7 @@
         },
         {
           "symbol": "INDIGO",
-          "sector": "Other / Diversified",
+          "sector": "Logistics, Ports & Aviation",
           "direction": "LONG",
           "window": "T-3 to T+6",
           "win_rate": 66.7,
@@ -62650,7 +62650,7 @@
         },
         {
           "symbol": "BANDHANBNK",
-          "sector": "",
+          "sector": "Private Banks",
           "direction": "LONG",
           "window": "T-2 to T+7",
           "win_rate": 66.0,
@@ -62668,7 +62668,7 @@
         },
         {
           "symbol": "LODHA",
-          "sector": "",
+          "sector": "Realty & Infra",
           "direction": "LONG",
           "window": "T-7 to T+6",
           "win_rate": 65.7,
@@ -62686,7 +62686,7 @@
         },
         {
           "symbol": "NYKAA",
-          "sector": "",
+          "sector": "Internet & New-age",
           "direction": "LONG",
           "window": "T-8 to T+6",
           "win_rate": 65.6,
@@ -62704,7 +62704,7 @@
         },
         {
           "symbol": "TIINDIA",
-          "sector": "",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-4 to T+8",
           "win_rate": 65.4,
@@ -62740,7 +62740,7 @@
         },
         {
           "symbol": "BLUESTARCO",
-          "sector": "",
+          "sector": "Consumer Durables & Retail",
           "direction": "LONG",
           "window": "T-1 to T+5",
           "win_rate": 64.3,
@@ -62758,7 +62758,7 @@
         },
         {
           "symbol": "BDL",
-          "sector": "",
+          "sector": "Capital Goods & Defence",
           "direction": "SHORT",
           "window": "T-6 to T+4",
           "win_rate": 64.0,
@@ -62776,7 +62776,7 @@
         },
         {
           "symbol": "JINDALSTEL",
-          "sector": "",
+          "sector": "Metals & Mining",
           "direction": "LONG",
           "window": "T-2 to T+2",
           "win_rate": 63.6,
@@ -62794,7 +62794,7 @@
         },
         {
           "symbol": "VEDL",
-          "sector": "",
+          "sector": "Metals & Mining",
           "direction": "LONG",
           "window": "T-3 to T+6",
           "win_rate": 63.6,
@@ -62812,7 +62812,7 @@
         },
         {
           "symbol": "MCX",
-          "sector": "",
+          "sector": "Capital Markets & AMCs",
           "direction": "LONG",
           "window": "T-2 to T+1",
           "win_rate": 63.5,
@@ -62830,7 +62830,7 @@
         },
         {
           "symbol": "HDFCLIFE",
-          "sector": "Banking & Financials",
+          "sector": "Insurance",
           "direction": "SHORT",
           "window": "T-7 to T+6",
           "win_rate": 63.5,
@@ -62848,7 +62848,7 @@
         },
         {
           "symbol": "MAHABANK",
-          "sector": "",
+          "sector": "PSU Banks",
           "direction": "SHORT",
           "window": "T-6 to T+8",
           "win_rate": 63.4,
@@ -62866,7 +62866,7 @@
         },
         {
           "symbol": "PIIND",
-          "sector": "",
+          "sector": "Chemicals & Agro",
           "direction": "LONG",
           "window": "T-8 to T+1",
           "win_rate": 63.3,
@@ -62884,7 +62884,7 @@
         },
         {
           "symbol": "MAZDOCK",
-          "sector": "",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-3 to T+5",
           "win_rate": 63.2,
@@ -62938,7 +62938,7 @@
         },
         {
           "symbol": "AMBER",
-          "sector": "",
+          "sector": "Consumer Durables & Retail",
           "direction": "LONG",
           "window": "T-5 to T+1",
           "win_rate": 62.7,
@@ -62956,7 +62956,7 @@
         },
         {
           "symbol": "MANAPPURAM",
-          "sector": "",
+          "sector": "NBFC & Fin Services",
           "direction": "LONG",
           "window": "T-2 to T+1",
           "win_rate": 62.6,
@@ -62974,7 +62974,7 @@
         },
         {
           "symbol": "BSE",
-          "sector": "Capital Markets & Exchanges",
+          "sector": "Capital Markets & AMCs",
           "direction": "LONG",
           "window": "T-8 to T+3",
           "win_rate": 62.5,
@@ -62992,7 +62992,7 @@
         },
         {
           "symbol": "ABCAPITAL",
-          "sector": "",
+          "sector": "NBFC & Fin Services",
           "direction": "LONG",
           "window": "T-6 to T+1",
           "win_rate": 62.3,
@@ -63010,7 +63010,7 @@
         },
         {
           "symbol": "MARUTI",
-          "sector": "Automobile & Auto Components",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-2 to T+3",
           "win_rate": 62.2,
@@ -63046,7 +63046,7 @@
         },
         {
           "symbol": "RVNL",
-          "sector": "",
+          "sector": "Capital Goods & Defence",
           "direction": "SHORT",
           "window": "T-1 to T+8",
           "win_rate": 62.2,
@@ -63064,7 +63064,7 @@
         },
         {
           "symbol": "TVSMOTOR",
-          "sector": "",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-2 to T+2",
           "win_rate": 62.1,
@@ -63082,7 +63082,7 @@
         },
         {
           "symbol": "AMBUJACEM",
-          "sector": "",
+          "sector": "Cement",
           "direction": "LONG",
           "window": "T-3 to T+5",
           "win_rate": 62.1,
@@ -63100,7 +63100,7 @@
         },
         {
           "symbol": "RBLBANK",
-          "sector": "",
+          "sector": "Private Banks",
           "direction": "LONG",
           "window": "T-7 to T+1",
           "win_rate": 62.1,
@@ -63118,7 +63118,7 @@
         },
         {
           "symbol": "OFSS",
-          "sector": "",
+          "sector": "Information Technology",
           "direction": "LONG",
           "window": "T-7 to T+4",
           "win_rate": 62.1,
@@ -63154,7 +63154,7 @@
         },
         {
           "symbol": "ASTRAL",
-          "sector": "",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-1 to T+7",
           "win_rate": 62.0,
@@ -63172,7 +63172,7 @@
         },
         {
           "symbol": "DIVISLAB",
-          "sector": "Healthcare & Pharma",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-3 to T+8",
           "win_rate": 62.0,
@@ -63190,7 +63190,7 @@
         },
         {
           "symbol": "SOLARINDS",
-          "sector": "",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-3 to T+3",
           "win_rate": 61.9,
@@ -63226,7 +63226,7 @@
         },
         {
           "symbol": "LTF",
-          "sector": "",
+          "sector": "NBFC & Fin Services",
           "direction": "LONG",
           "window": "T-1 to T+3",
           "win_rate": 61.8,
@@ -63244,7 +63244,7 @@
         },
         {
           "symbol": "PETRONET",
-          "sector": "",
+          "sector": "Oil & Gas",
           "direction": "LONG",
           "window": "T-2 to T+5",
           "win_rate": 61.7,
@@ -63262,7 +63262,7 @@
         },
         {
           "symbol": "ADANIGREEN",
-          "sector": "",
+          "sector": "Power & Utilities",
           "direction": "SHORT",
           "window": "T-7 to T+4",
           "win_rate": 61.7,
@@ -63280,7 +63280,7 @@
         },
         {
           "symbol": "BAJAJFINSV",
-          "sector": "Banking & Financials",
+          "sector": "NBFC & Fin Services",
           "direction": "LONG",
           "window": "T-1 to T+7",
           "win_rate": 61.4,
@@ -63316,7 +63316,7 @@
         },
         {
           "symbol": "ULTRACEMCO",
-          "sector": "Cement & Construction",
+          "sector": "Cement",
           "direction": "LONG",
           "window": "T-4 to T+6",
           "win_rate": 61.4,
@@ -63352,7 +63352,7 @@
         },
         {
           "symbol": "BOSCHLTD",
-          "sector": "",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-6 to T+1",
           "win_rate": 61.4,
@@ -63370,7 +63370,7 @@
         },
         {
           "symbol": "GODREJCP",
-          "sector": "",
+          "sector": "FMCG",
           "direction": "LONG",
           "window": "T-1 to T+6",
           "win_rate": 61.4,
@@ -63388,7 +63388,7 @@
         },
         {
           "symbol": "GAIL",
-          "sector": "",
+          "sector": "Oil & Gas",
           "direction": "LONG",
           "window": "T-2 to T+5",
           "win_rate": 61.4,
@@ -63406,7 +63406,7 @@
         },
         {
           "symbol": "LICHSGFIN",
-          "sector": "",
+          "sector": "NBFC & Fin Services",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "win_rate": 61.4,
@@ -63424,7 +63424,7 @@
         },
         {
           "symbol": "TMPV",
-          "sector": "Automobile & Auto Components",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-3 to T+4",
           "win_rate": 61.4,
@@ -63442,7 +63442,7 @@
         },
         {
           "symbol": "SIEMENS",
-          "sector": "",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-3 to T+3",
           "win_rate": 61.4,
@@ -63460,7 +63460,7 @@
         },
         {
           "symbol": "PHOENIXLTD",
-          "sector": "",
+          "sector": "Realty & Infra",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "win_rate": 61.3,
@@ -63478,7 +63478,7 @@
         },
         {
           "symbol": "ADANIPOWER",
-          "sector": "",
+          "sector": "Power & Utilities",
           "direction": "SHORT",
           "window": "T-1 to T+2",
           "win_rate": 61.2,
@@ -63496,7 +63496,7 @@
         },
         {
           "symbol": "NHPC",
-          "sector": "",
+          "sector": "Power & Utilities",
           "direction": "SHORT",
           "window": "T-1 to T+4",
           "win_rate": 61.2,
@@ -63532,7 +63532,7 @@
         },
         {
           "symbol": "CDSL",
-          "sector": "",
+          "sector": "Capital Markets & AMCs",
           "direction": "LONG",
           "window": "T-6 to T+6",
           "win_rate": 61.1,
@@ -63550,7 +63550,7 @@
         },
         {
           "symbol": "FORCEMOT",
-          "sector": "",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-2 to T+5",
           "win_rate": 61.0,
@@ -63568,7 +63568,7 @@
         },
         {
           "symbol": "RADICO",
-          "sector": "",
+          "sector": "FMCG",
           "direction": "LONG",
           "window": "T-1 to T+6",
           "win_rate": 60.7,
@@ -63586,7 +63586,7 @@
         },
         {
           "symbol": "RELIANCE",
-          "sector": "Oil, Gas & Energy",
+          "sector": "Oil & Gas",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "win_rate": 60.7,
@@ -63604,7 +63604,7 @@
         },
         {
           "symbol": "BPCL",
-          "sector": "Oil, Gas & Energy",
+          "sector": "Oil & Gas",
           "direction": "LONG",
           "window": "T-3 to T+6",
           "win_rate": 60.7,
@@ -63622,7 +63622,7 @@
         },
         {
           "symbol": "BAJAJ-AUTO",
-          "sector": "Automobile & Auto Components",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-6 to T+4",
           "win_rate": 60.7,
@@ -63640,7 +63640,7 @@
         },
         {
           "symbol": "ADANIPORTS",
-          "sector": "Telecom & Logistics",
+          "sector": "Logistics, Ports & Aviation",
           "direction": "LONG",
           "window": "T-6 to T+2",
           "win_rate": 60.7,
@@ -63658,7 +63658,7 @@
         },
         {
           "symbol": "BHARATFORG",
-          "sector": "",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-1 to T+5",
           "win_rate": 60.7,
@@ -63676,7 +63676,7 @@
         },
         {
           "symbol": "PIDILITIND",
-          "sector": "",
+          "sector": "Chemicals & Agro",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "win_rate": 60.7,
@@ -63694,7 +63694,7 @@
         },
         {
           "symbol": "HAVELLS",
-          "sector": "",
+          "sector": "Consumer Durables & Retail",
           "direction": "LONG",
           "window": "T-3 to T+6",
           "win_rate": 60.7,
@@ -63712,7 +63712,7 @@
         },
         {
           "symbol": "BIOCON",
-          "sector": "",
+          "sector": "Pharma & Healthcare",
           "direction": "SHORT",
           "window": "T-8 to T+4",
           "win_rate": 60.6,
@@ -63730,7 +63730,7 @@
         },
         {
           "symbol": "FORTIS",
-          "sector": "",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-3 to T+2",
           "win_rate": 60.5,
@@ -63748,7 +63748,7 @@
         },
         {
           "symbol": "ICICIGI",
-          "sector": "",
+          "sector": "Insurance",
           "direction": "SHORT",
           "window": "T-4 to T+4",
           "win_rate": 60.4,
@@ -63766,7 +63766,7 @@
         },
         {
           "symbol": "PAGEIND",
-          "sector": "",
+          "sector": "Consumer Durables & Retail",
           "direction": "LONG",
           "window": "T-4 to T+5",
           "win_rate": 60.3,
@@ -63784,7 +63784,7 @@
         },
         {
           "symbol": "SHREECEM",
-          "sector": "",
+          "sector": "Cement",
           "direction": "LONG",
           "window": "T-5 to T+1",
           "win_rate": 60.0,
@@ -63802,7 +63802,7 @@
         },
         {
           "symbol": "TRENT",
-          "sector": "Other / Diversified",
+          "sector": "Consumer Durables & Retail",
           "direction": "LONG",
           "window": "T-2 to T+8",
           "win_rate": 60.0,
@@ -63820,7 +63820,7 @@
         },
         {
           "symbol": "AXISBANK",
-          "sector": "Banking & Financials",
+          "sector": "Private Banks",
           "direction": "LONG",
           "window": "T-3 to T+5",
           "win_rate": 60.0,
@@ -63838,7 +63838,7 @@
         },
         {
           "symbol": "SRF",
-          "sector": "",
+          "sector": "Chemicals & Agro",
           "direction": "LONG",
           "window": "T-8 to T+6",
           "win_rate": 60.0,
@@ -63856,7 +63856,7 @@
         },
         {
           "symbol": "YESBANK",
-          "sector": "",
+          "sector": "Private Banks",
           "direction": "LONG",
           "window": "T-2 to T+1",
           "win_rate": 59.7,
@@ -63874,7 +63874,7 @@
         },
         {
           "symbol": "DLF",
-          "sector": "",
+          "sector": "Realty & Infra",
           "direction": "SHORT",
           "window": "T-4 to T+1",
           "win_rate": 59.7,
@@ -63892,7 +63892,7 @@
         },
         {
           "symbol": "ADANIENSOL",
-          "sector": "",
+          "sector": "Power & Utilities",
           "direction": "LONG",
           "window": "T-3 to T+7",
           "win_rate": 59.4,
@@ -63910,7 +63910,7 @@
         },
         {
           "symbol": "INOXWIND",
-          "sector": "",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-6 to T+4",
           "win_rate": 59.4,
@@ -63928,7 +63928,7 @@
         },
         {
           "symbol": "CIPLA",
-          "sector": "Healthcare & Pharma",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-2 to T+7",
           "win_rate": 59.3,
@@ -63946,7 +63946,7 @@
         },
         {
           "symbol": "IOC",
-          "sector": "",
+          "sector": "Oil & Gas",
           "direction": "LONG",
           "window": "T-3 to T+6",
           "win_rate": 59.3,
@@ -63964,7 +63964,7 @@
         },
         {
           "symbol": "BANKINDIA",
-          "sector": "",
+          "sector": "PSU Banks",
           "direction": "SHORT",
           "window": "T-4 to T+7",
           "win_rate": 59.3,
@@ -63982,7 +63982,7 @@
         },
         {
           "symbol": "CONCOR",
-          "sector": "",
+          "sector": "Logistics, Ports & Aviation",
           "direction": "SHORT",
           "window": "T-4 to T+6",
           "win_rate": 59.3,
@@ -64000,7 +64000,7 @@
         },
         {
           "symbol": "MOTILALOFS",
-          "sector": "",
+          "sector": "Capital Markets & AMCs",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "win_rate": 59.3,
@@ -64018,7 +64018,7 @@
         },
         {
           "symbol": "FEDERALBNK",
-          "sector": "",
+          "sector": "Private Banks",
           "direction": "LONG",
           "window": "T-4 to T+5",
           "win_rate": 59.3,
@@ -64036,7 +64036,7 @@
         },
         {
           "symbol": "BRITANNIA",
-          "sector": "FMCG & Consumption",
+          "sector": "FMCG",
           "direction": "SHORT",
           "window": "T-2 to T+1",
           "win_rate": 59.3,
@@ -64054,7 +64054,7 @@
         },
         {
           "symbol": "PFC",
-          "sector": "",
+          "sector": "NBFC & Fin Services",
           "direction": "LONG",
           "window": "T-3 to T+6",
           "win_rate": 58.7,
@@ -64072,7 +64072,7 @@
         },
         {
           "symbol": "CGPOWER",
-          "sector": "",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "win_rate": 58.6,
@@ -64090,7 +64090,7 @@
         },
         {
           "symbol": "DABUR",
-          "sector": "",
+          "sector": "FMCG",
           "direction": "LONG",
           "window": "T-8 to T+4",
           "win_rate": 58.6,
@@ -64108,7 +64108,7 @@
         },
         {
           "symbol": "ASHOKLEY",
-          "sector": "",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-4 to T+5",
           "win_rate": 58.6,
@@ -64126,7 +64126,7 @@
         },
         {
           "symbol": "HDFCBANK",
-          "sector": "Banking & Financials",
+          "sector": "Private Banks",
           "direction": "SHORT",
           "window": "T-4 to T+1",
           "win_rate": 58.6,
@@ -64144,7 +64144,7 @@
         },
         {
           "symbol": "NMDC",
-          "sector": "",
+          "sector": "Metals & Mining",
           "direction": "LONG",
           "window": "T-3 to T+5",
           "win_rate": 58.6,
@@ -64162,7 +64162,7 @@
         },
         {
           "symbol": "SUPREMEIND",
-          "sector": "",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-8 to T+8",
           "win_rate": 58.6,
@@ -64180,7 +64180,7 @@
         },
         {
           "symbol": "BEL",
-          "sector": "Other / Diversified",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-2 to T+8",
           "win_rate": 58.6,
@@ -64198,7 +64198,7 @@
         },
         {
           "symbol": "BHEL",
-          "sector": "",
+          "sector": "Capital Goods & Defence",
           "direction": "SHORT",
           "window": "T-4 to T+5",
           "win_rate": 58.6,
@@ -64216,7 +64216,7 @@
         },
         {
           "symbol": "SBIN",
-          "sector": "Banking & Financials",
+          "sector": "PSU Banks",
           "direction": "LONG",
           "window": "T-3 to T+5",
           "win_rate": 58.6,
@@ -64234,7 +64234,7 @@
         },
         {
           "symbol": "NTPC",
-          "sector": "Oil, Gas & Energy",
+          "sector": "Power & Utilities",
           "direction": "LONG",
           "window": "T-1 to T+8",
           "win_rate": 58.5,
@@ -64252,7 +64252,7 @@
         },
         {
           "symbol": "POWERGRID",
-          "sector": "Oil, Gas & Energy",
+          "sector": "Power & Utilities",
           "direction": "SHORT",
           "window": "T-8 to T+5",
           "win_rate": 58.5,
@@ -64270,7 +64270,7 @@
         },
         {
           "symbol": "JUBLFOOD",
-          "sector": "",
+          "sector": "Consumer Durables & Retail",
           "direction": "LONG",
           "window": "T-2 to T+4",
           "win_rate": 58.4,
@@ -64288,7 +64288,7 @@
         },
         {
           "symbol": "OBEROIRLTY",
-          "sector": "",
+          "sector": "Realty & Infra",
           "direction": "LONG",
           "window": "T-5 to T+2",
           "win_rate": 58.3,
@@ -64306,7 +64306,7 @@
         },
         {
           "symbol": "PGEL",
-          "sector": "",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-7 to T+5",
           "win_rate": 58.0,
@@ -64324,7 +64324,7 @@
         },
         {
           "symbol": "COFORGE",
-          "sector": "",
+          "sector": "Information Technology",
           "direction": "LONG",
           "window": "T-3 to T+8",
           "win_rate": 58.0,
@@ -64342,7 +64342,7 @@
         },
         {
           "symbol": "MOTHERSON",
-          "sector": "",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-2 to T+1",
           "win_rate": 57.9,
@@ -64360,7 +64360,7 @@
         },
         {
           "symbol": "MFSL",
-          "sector": "",
+          "sector": "Insurance",
           "direction": "LONG",
           "window": "T-2 to T+3",
           "win_rate": 57.9,
@@ -64378,7 +64378,7 @@
         },
         {
           "symbol": "TATACONSUM",
-          "sector": "FMCG & Consumption",
+          "sector": "FMCG",
           "direction": "LONG",
           "window": "T-1 to T+8",
           "win_rate": 57.9,
@@ -64396,7 +64396,7 @@
         },
         {
           "symbol": "CHOLAFIN",
-          "sector": "",
+          "sector": "NBFC & Fin Services",
           "direction": "LONG",
           "window": "T-8 to T+6",
           "win_rate": 57.9,
@@ -64414,7 +64414,7 @@
         },
         {
           "symbol": "COLPAL",
-          "sector": "",
+          "sector": "FMCG",
           "direction": "LONG",
           "window": "T-6 to T+7",
           "win_rate": 57.9,
@@ -64432,7 +64432,7 @@
         },
         {
           "symbol": "LT",
-          "sector": "Cement & Construction",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-3 to T+3",
           "win_rate": 57.9,
@@ -64450,7 +64450,7 @@
         },
         {
           "symbol": "ICICIBANK",
-          "sector": "Banking & Financials",
+          "sector": "Private Banks",
           "direction": "LONG",
           "window": "T-3 to T+8",
           "win_rate": 57.9,
@@ -64468,7 +64468,7 @@
         },
         {
           "symbol": "HINDUNILVR",
-          "sector": "FMCG & Consumption",
+          "sector": "FMCG",
           "direction": "LONG",
           "window": "T-3 to T+2",
           "win_rate": 57.9,
@@ -64486,7 +64486,7 @@
         },
         {
           "symbol": "RECLTD",
-          "sector": "",
+          "sector": "NBFC & Fin Services",
           "direction": "LONG",
           "window": "T-2 to T+2",
           "win_rate": 57.8,
@@ -64504,7 +64504,7 @@
         },
         {
           "symbol": "GODREJPROP",
-          "sector": "",
+          "sector": "Realty & Infra",
           "direction": "SHORT",
           "window": "T-7 to T+8",
           "win_rate": 57.8,
@@ -64522,7 +64522,7 @@
         },
         {
           "symbol": "JSWENERGY",
-          "sector": "",
+          "sector": "Power & Utilities",
           "direction": "LONG",
           "window": "T-1 to T+1",
           "win_rate": 57.8,
@@ -64540,7 +64540,7 @@
         },
         {
           "symbol": "TATAELXSI",
-          "sector": "",
+          "sector": "Information Technology",
           "direction": "LONG",
           "window": "T-2 to T+2",
           "win_rate": 57.6,
@@ -64558,7 +64558,7 @@
         },
         {
           "symbol": "OIL",
-          "sector": "",
+          "sector": "Oil & Gas",
           "direction": "SHORT",
           "window": "T-6 to T+1",
           "win_rate": 57.3,
@@ -64576,7 +64576,7 @@
         },
         {
           "symbol": "GODFRYPHLP",
-          "sector": "",
+          "sector": "FMCG",
           "direction": "LONG",
           "window": "T-1 to T+6",
           "win_rate": 57.1,
@@ -64594,7 +64594,7 @@
         },
         {
           "symbol": "HINDPETRO",
-          "sector": "",
+          "sector": "Oil & Gas",
           "direction": "LONG",
           "window": "T-3 to T+6",
           "win_rate": 57.1,
@@ -64612,7 +64612,7 @@
         },
         {
           "symbol": "NATIONALUM",
-          "sector": "",
+          "sector": "Metals & Mining",
           "direction": "SHORT",
           "window": "T-6 to T+3",
           "win_rate": 57.1,
@@ -64630,7 +64630,7 @@
         },
         {
           "symbol": "SHRIRAMFIN",
-          "sector": "Banking & Financials",
+          "sector": "NBFC & Fin Services",
           "direction": "LONG",
           "window": "T-3 to T+3",
           "win_rate": 57.1,
@@ -64648,7 +64648,7 @@
         },
         {
           "symbol": "ABB",
-          "sector": "",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-1 to T+1",
           "win_rate": 57.1,
@@ -64666,7 +64666,7 @@
         },
         {
           "symbol": "BHARTIARTL",
-          "sector": "Telecom & Logistics",
+          "sector": "Telecom",
           "direction": "LONG",
           "window": "T-3 to T+3",
           "win_rate": 57.1,
@@ -64684,7 +64684,7 @@
         },
         {
           "symbol": "UPL",
-          "sector": "",
+          "sector": "Chemicals & Agro",
           "direction": "SHORT",
           "window": "T-4 to T+2",
           "win_rate": 57.1,
@@ -64720,7 +64720,7 @@
         },
         {
           "symbol": "ITC",
-          "sector": "FMCG & Consumption",
+          "sector": "FMCG",
           "direction": "LONG",
           "window": "T-5 to T+6",
           "win_rate": 56.4,
@@ -64738,7 +64738,7 @@
         },
         {
           "symbol": "KEI",
-          "sector": "",
+          "sector": "Capital Goods & Defence",
           "direction": "SHORT",
           "window": "T-4 to T+2",
           "win_rate": 56.3,
@@ -64756,7 +64756,7 @@
         },
         {
           "symbol": "CANBK",
-          "sector": "",
+          "sector": "PSU Banks",
           "direction": "LONG",
           "window": "T-5 to T+5",
           "win_rate": 55.8,
@@ -64774,7 +64774,7 @@
         },
         {
           "symbol": "GLENMARK",
-          "sector": "",
+          "sector": "Pharma & Healthcare",
           "direction": "SHORT",
           "window": "T-1 to T+8",
           "win_rate": 55.7,
@@ -64792,7 +64792,7 @@
         },
         {
           "symbol": "INDHOTEL",
-          "sector": "",
+          "sector": "Consumer Durables & Retail",
           "direction": "LONG",
           "window": "T-2 to T+5",
           "win_rate": 55.7,
@@ -64810,7 +64810,7 @@
         },
         {
           "symbol": "UNITDSPR",
-          "sector": "",
+          "sector": "FMCG",
           "direction": "LONG",
           "window": "T-2 to T+7",
           "win_rate": 55.7,
@@ -64828,7 +64828,7 @@
         },
         {
           "symbol": "INDIANB",
-          "sector": "",
+          "sector": "PSU Banks",
           "direction": "SHORT",
           "window": "T-1 to T+1",
           "win_rate": 55.4,
@@ -64846,7 +64846,7 @@
         },
         {
           "symbol": "UNOMINDA",
-          "sector": "",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-5 to T+6",
           "win_rate": 55.4,
@@ -64864,7 +64864,7 @@
         },
         {
           "symbol": "GMRAIRPORT",
-          "sector": "",
+          "sector": "Logistics, Ports & Aviation",
           "direction": "SHORT",
           "window": "T-1 to T+6",
           "win_rate": 55.3,
@@ -64882,7 +64882,7 @@
         },
         {
           "symbol": "UNIONBANK",
-          "sector": "",
+          "sector": "PSU Banks",
           "direction": "SHORT",
           "window": "T-4 to T+7",
           "win_rate": 55.0,
@@ -64900,7 +64900,7 @@
         },
         {
           "symbol": "PNB",
-          "sector": "",
+          "sector": "PSU Banks",
           "direction": "LONG",
           "window": "T-5 to T+4",
           "win_rate": 55.0,
@@ -64918,7 +64918,7 @@
         },
         {
           "symbol": "GVT&D",
-          "sector": "",
+          "sector": "Capital Goods & Defence",
           "direction": "SHORT",
           "window": "T-1 to T+3",
           "win_rate": 46.0,
@@ -64936,7 +64936,7 @@
         },
         {
           "symbol": "NESTLEIND",
-          "sector": "FMCG & Consumption",
+          "sector": "FMCG",
           "direction": "LONG",
           "window": "T-2 to T+7",
           "win_rate": 45.0,
@@ -64954,7 +64954,7 @@
         },
         {
           "symbol": "ATHERENERG",
-          "sector": "F&O",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "win_rate": 100.0,
@@ -64973,7 +64973,7 @@
         },
         {
           "symbol": "COROMANDEL",
-          "sector": "F&O",
+          "sector": "Chemicals & Agro",
           "direction": "LONG",
           "window": "T-2 to T+1",
           "win_rate": 59.3,
@@ -64992,7 +64992,7 @@
         },
         {
           "symbol": "CUB",
-          "sector": "F&O",
+          "sector": "Private Banks",
           "direction": "LONG",
           "window": "T-2 to T+6",
           "win_rate": 60.7,
@@ -65011,7 +65011,7 @@
         },
         {
           "symbol": "DATAPATTNS",
-          "sector": "F&O",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-6 to T+3",
           "win_rate": 61.3,
@@ -65030,7 +65030,7 @@
         },
         {
           "symbol": "DELHIVERY",
-          "sector": "F&O",
+          "sector": "Logistics, Ports & Aviation",
           "direction": "LONG",
           "window": "T-5 to T+3",
           "win_rate": 71.4,
@@ -65049,7 +65049,7 @@
         },
         {
           "symbol": "ENRIN",
-          "sector": "F&O",
+          "sector": "Capital Goods & Defence",
           "direction": "SHORT",
           "window": "T-1 to T+1",
           "win_rate": 77.8,
@@ -65068,7 +65068,7 @@
         },
         {
           "symbol": "HYUNDAI",
-          "sector": "F&O",
+          "sector": "Auto & Ancillaries",
           "direction": "LONG",
           "window": "T-7 to T+8",
           "win_rate": 69.2,
@@ -65087,7 +65087,7 @@
         },
         {
           "symbol": "ICICILIFE",
-          "sector": "F&O",
+          "sector": "Insurance",
           "direction": "SHORT",
           "window": "T-8 to T+1",
           "win_rate": 59.6,
@@ -65106,7 +65106,7 @@
         },
         {
           "symbol": "IREDA",
-          "sector": "F&O",
+          "sector": "NBFC & Fin Services",
           "direction": "SHORT",
           "window": "T-6 to T+1",
           "win_rate": 63.2,
@@ -65125,7 +65125,7 @@
         },
         {
           "symbol": "JIOFIN",
-          "sector": "F&O",
+          "sector": "NBFC & Fin Services",
           "direction": "LONG",
           "window": "T-5 to T+6",
           "win_rate": 80.0,
@@ -65144,7 +65144,7 @@
         },
         {
           "symbol": "KARURVYSYA",
-          "sector": "F&O",
+          "sector": "Private Banks",
           "direction": "LONG",
           "window": "T-3 to T+8",
           "win_rate": 57.9,
@@ -65163,7 +65163,7 @@
         },
         {
           "symbol": "KAYNES",
-          "sector": "F&O",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-7 to T+4",
           "win_rate": 72.0,
@@ -65182,7 +65182,7 @@
         },
         {
           "symbol": "KFINTECH",
-          "sector": "F&O",
+          "sector": "Capital Markets & AMCs",
           "direction": "LONG",
           "window": "T-3 to T+8",
           "win_rate": 75.0,
@@ -65201,7 +65201,7 @@
         },
         {
           "symbol": "LICI",
-          "sector": "F&O",
+          "sector": "Insurance",
           "direction": "LONG",
           "window": "T-2 to T+1",
           "win_rate": 64.3,
@@ -65220,7 +65220,7 @@
         },
         {
           "symbol": "MANKIND",
-          "sector": "F&O",
+          "sector": "Pharma & Healthcare",
           "direction": "LONG",
           "window": "T-3 to T+7",
           "win_rate": 63.6,
@@ -65239,7 +65239,7 @@
         },
         {
           "symbol": "NAVINFLUOR",
-          "sector": "F&O",
+          "sector": "Chemicals & Agro",
           "direction": "LONG",
           "window": "T-3 to T+8",
           "win_rate": 56.3,
@@ -65258,7 +65258,7 @@
         },
         {
           "symbol": "PREMIERENE",
-          "sector": "F&O",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-1 to T+1",
           "win_rate": 78.6,
@@ -65277,7 +65277,7 @@
         },
         {
           "symbol": "SAGILITY",
-          "sector": "F&O",
+          "sector": "Information Technology",
           "direction": "LONG",
           "window": "T-8 to T+7",
           "win_rate": 76.9,
@@ -65296,7 +65296,7 @@
         },
         {
           "symbol": "SWIGGY",
-          "sector": "F&O",
+          "sector": "Internet & New-age",
           "direction": "LONG",
           "window": "T-7 to T+8",
           "win_rate": 84.6,
@@ -65315,7 +65315,7 @@
         },
         {
           "symbol": "SYRMA",
-          "sector": "F&O",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-1 to T+8",
           "win_rate": 73.1,
@@ -65334,7 +65334,7 @@
         },
         {
           "symbol": "VMM",
-          "sector": "F&O",
+          "sector": "Consumer Durables & Retail",
           "direction": "LONG",
           "window": "T-7 to T+3",
           "win_rate": 75.0,
@@ -65353,7 +65353,7 @@
         },
         {
           "symbol": "WAAREEENER",
-          "sector": "F&O",
+          "sector": "Capital Goods & Defence",
           "direction": "LONG",
           "window": "T-4 to T+8",
           "win_rate": 69.2,
