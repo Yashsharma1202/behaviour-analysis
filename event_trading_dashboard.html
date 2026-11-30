@@ -4579,13 +4579,9 @@
       return m ? { lead: +m[1], hold: +m[2] } : { lead: 2, hold: 3 };
     }
     // An entry that falls on today is rolled to the next trading day (tomorrow).
+    // Entry = plain close of T-N (identical to RBI_Dec2026_AllFO_218_Positions.json). No roll-forward of today's / missed entries.
     function rbiRollEntry(anchor, lead) {
-      const en = rbiShiftTradingDays(anchor, -lead);
-      const RBI_SHIFT = { '2026-11-26': new Date(2026, 10, 27) };          // entry missed on 26-Nov -> taken 27-Nov
-      if (RBI_SHIFT[rbiIsoLocal(en)]) return { dt: RBI_SHIFT[rbiIsoLocal(en)], shifted: true };
-      const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      if (en.getTime() === today.getTime()) return { dt: rbiShiftTradingDays(today, 1), shifted: true };
-      return { dt: en, shifted: false };
+      return { dt: rbiShiftTradingDays(anchor, -lead), shifted: false };
     }
     function rbiStatusBadge(entryDt, exitDt) {
       const now = new Date();
