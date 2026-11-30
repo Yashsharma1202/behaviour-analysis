@@ -4837,9 +4837,8 @@
       const mw = Number(document.getElementById('rbi-allfo-wr')?.value || 0);
       const rows = d.all_stocks.map(s => {
         const w = rbiParseWindow(s.window), ex = rbiShiftTradingDays(anchor, w.hold);
-        // Entry missed on 30-Nov for these two -> taken on the next trading day (01-Dec); side, window and exit unchanged.
-        const RBI_ENTRY_OVR = { 'ULTRACEMCO': new Date(2026, 11, 1), 'HDFCBANK': new Date(2026, 11, 1) };
-        const r = RBI_ENTRY_OVR[s.symbol] ? { dt: RBI_ENTRY_OVR[s.symbol], shifted: true } : rbiRollEntry(anchor, w.lead);
+        // Entry / exit exactly as RBI_Dec2026_AllFO_218_Positions.json (plain T-N close, no roll-forward).
+        const r = { dt: rbiShiftTradingDays(anchor, -w.lead), shifted: false };
         return Object.assign({}, s, { _en: r.dt, _sh: r.shifted, _ex: ex, _passed: r.dt < today });
       }).filter(s => {
         if (q && !(s.symbol.toLowerCase().includes(q) || (s.sector || '').toLowerCase().includes(q))) return false;
