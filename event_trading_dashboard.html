@@ -2166,8 +2166,15 @@
               <div id="rbi-upcoming-dir-filters" style="display:flex; gap:0.35rem; align-items:center;">
                 <span style="font-size:0.78rem; color:var(--text-muted); font-weight:600;"><i class="fas fa-arrows-alt-v" style="margin-right:0.2rem;"></i> Bias:</span>
                 <button class="filter-pill active" onclick="setRbiUpcomingDirFilter('ALL', this)">All (50)</button>
-                <button class="filter-pill" onclick="setRbiUpcomingDirFilter('LONG', this)">🟢 LONG (33)</button>
-                <button class="filter-pill" onclick="setRbiUpcomingDirFilter('SHORT', this)">🔴 SHORT (17)</button>
+                <button class="filter-pill" onclick="setRbiUpcomingDirFilter('LONG', this)">🟢 LONG (42)</button>
+                <button class="filter-pill" onclick="setRbiUpcomingDirFilter('SHORT', this)">🔴 SHORT (8)</button>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:0.4rem;">
+                <span style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Entry date:</span>
+                <select id="rbi-top50-en" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="filterRbiUpcomingStockTable()"><option value="">All</option></select>
+                <span style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Exit date:</span>
+                <select id="rbi-top50-ex" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="filterRbiUpcomingStockTable()"><option value="">All</option></select>
               </div>
 
               <div style="display:flex; align-items:center; gap:0.35rem; font-size:0.78rem; color:var(--text-muted);">
@@ -4625,6 +4632,21 @@
       if (dirVal !== 'ALL') {
         stocks = stocks.filter(s => s.direction === dirVal);
       }
+      const t50En = document.getElementById('rbi-top50-en'), t50Ex = document.getElementById('rbi-top50-ex');
+      const fillT50 = (sel, isEntry) => {
+        if (!sel || sel.options.length > 1) return;
+        const m = {}; d.stocks.forEach(s => { const w = rbiParseWindow(s.window); const dt = isEntry ? rbiShiftTradingDays(rbiAnchor, -w.lead) : rbiShiftTradingDays(rbiAnchor, w.hold); const k = rbiIsoLocal(dt); (m[k] = m[k] || { dt: dt, n: 0 }).n++; });
+        Object.keys(m).sort().forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = rbiFmtDMY(m[k].dt) + ' (' + m[k].n + ')'; sel.appendChild(o); });
+      };
+      fillT50(t50En, true); fillT50(t50Ex, false);
+      if ((t50En && t50En.value) || (t50Ex && t50Ex.value)) {
+        stocks = stocks.filter(s => {
+          const w = rbiParseWindow(s.window);
+          if (t50En.value && rbiIsoLocal(rbiShiftTradingDays(rbiAnchor, -w.lead)) !== t50En.value) return false;
+          if (t50Ex.value && rbiIsoLocal(rbiShiftTradingDays(rbiAnchor, w.hold)) !== t50Ex.value) return false;
+          return true;
+        });
+      }
       if (rbiDateFrom || rbiDateTo) {
         stocks = stocks.filter(s => {
           const w = rbiParseWindow(s.window);
@@ -4639,7 +4661,8 @@
       }
 
       // Sort by win_rate desc, then avg_ret desc
-      stocks.sort((a,b) => (b.win_rate || 0) - (a.win_rate || 0) || (b.avg_ret || 0) - (a.avg_ret || 0));
+      // Order = Top 50 rank from RBI_Dec2026_AllFO_218_Positions.json (OOS win rate, then OOS avg return)
+      stocks.sort((a,b) => (a.rank || 999) - (b.rank || 999) || (b.win_rate || 0) - (a.win_rate || 0));
 
       // Build FO lookup map for lot and margin
       const foMap = {};
@@ -4649,8 +4672,8 @@
 
       tbody.innerHTML = stocks.map((s, idx) => {
         const fo = foMap[s.symbol] || {};
-        const lotSize = fo.lot_size || (s.lot || 500);
-        const marginVal = fo.margin_20pct || (s.margin || 125000);
+        const lotSize = s.lot || fo.lot_size || 500;
+        const marginVal = s.margin || fo.margin_20pct || 125000;
         const compName = fo.name || s.symbol;
         const isLong = s.direction === 'LONG';
         const dirBadge = isLong 
