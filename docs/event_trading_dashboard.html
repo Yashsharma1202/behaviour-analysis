@@ -2221,7 +2221,7 @@
             </div>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
               <select id="rbi-allfo-filter" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="renderRbiAllFo()">
-                <option value="ALL">All stocks</option><option value="TOP50">Top 50 only</option><option value="LONG">LONG only</option><option value="SHORT">SHORT only</option><option value="PASSED">Entry already passed</option>
+                <option value="ALL">All stocks</option><option value="TOP50">Top 50 only</option><option value="LONG">LONG only</option><option value="SHORT">SHORT only</option><option value="TODAY">Entry today</option><option value="PASSED">Entry already passed</option>
               </select>
               <select id="rbi-allfo-univ" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="renderRbiAllFo()"><option value="ALL">Universe: All F&amp;O</option><option value="N50">Nifty 50 stocks</option><option value="BN">Bank Nifty stocks</option></select>
               <select id="rbi-allfo-wr" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border); padding:0.35rem 0.75rem; font-size:0.8rem;" onchange="renderRbiAllFo()"><option value="0">Win rate: any</option><option value="55">Win rate &ge; 55%</option><option value="60">Win rate &ge; 60%</option><option value="65">Win rate &ge; 65%</option><option value="70">Win rate &ge; 70%</option><option value="75">Win rate &ge; 75%</option><option value="80">Win rate &ge; 80%</option></select>
@@ -4839,13 +4839,13 @@
         const w = rbiParseWindow(s.window), ex = rbiShiftTradingDays(anchor, w.hold);
         // Entry / exit exactly as RBI_Dec2026_AllFO_218_Positions.json (plain T-N close, no roll-forward).
         const r = { dt: rbiShiftTradingDays(anchor, -w.lead), shifted: false };
-        return Object.assign({}, s, { _en: r.dt, _sh: r.shifted, _ex: ex, _passed: r.dt < today });
+        return Object.assign({}, s, { _en: r.dt, _sh: r.shifted, _ex: ex, _passed: r.dt < today, _today: r.dt.getTime() === today.getTime() });
       }).filter(s => {
         if (q && !(s.symbol.toLowerCase().includes(q) || (s.sector || '').toLowerCase().includes(q))) return false;
         if (uv === 'N50' && !s.nifty50) return false; if (uv === 'BN' && !s.banknifty) return false;
         if (s.win_rate < mw) return false;
         if (f === 'TOP50') return s.top50 > 0; if (f === 'LONG' || f === 'SHORT') return s.direction === f;
-        if (f === 'PASSED') return s._passed; return true;
+        if (f === 'PASSED') return s._passed; if (f === 'TODAY') return s._today; return true;
       });
       const cnt = document.getElementById('rbi-allfo-count'); if (cnt) cnt.textContent = `Showing ${rows.length} of ${d.all_stocks.length} F&O stocks \u2022 ${d.all_stocks.filter(s => s.top50 > 0).length} in Top 50`;
       const bt = document.getElementById('rbi-allfo-bt');
@@ -4863,7 +4863,7 @@
       }
       tb.innerHTML = rows.map((s, i) => {
         const L = s.direction === 'LONG';
-        const st = (s._passed ? '<span style="color:#94A3B8;font-size:0.66rem;font-weight:800;border:1px solid #475569;border-radius:4px;padding:1px 5px;">ENTRY PASSED</span>' : '<span style="color:#60A5FA;font-size:0.66rem;font-weight:800;border:1px solid #334155;border-radius:4px;padding:1px 5px;">UPCOMING</span>');
+        const st = (s._today ? '<span style="color:#FBBF24;font-size:0.66rem;font-weight:800;border:1px solid #FBBF24;border-radius:4px;padding:1px 5px;">ENTRY TODAY</span>' : s._passed ? '<span style="color:#94A3B8;font-size:0.66rem;font-weight:800;border:1px solid #475569;border-radius:4px;padding:1px 5px;">ENTRY PASSED</span>' : '<span style="color:#60A5FA;font-size:0.66rem;font-weight:800;border:1px solid #334155;border-radius:4px;padding:1px 5px;">UPCOMING</span>');
         const wc = s.win_rate >= 75 ? '#34D399' : (s.win_rate >= 60 ? '#FBBF24' : '#F87171');
         return `<tr style="${s.top50 ? 'background:rgba(139,92,246,0.07);' : ''}">
           <td style="text-align:center;color:var(--text-muted);font-size:0.75rem;">${i + 1}</td>
