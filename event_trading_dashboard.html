@@ -1920,6 +1920,7 @@
             <button id="fopill-short" class="filter-pill" onclick="setFoHolidayFilter('SHORT', this)">🔴 SHORT</button>
             <button id="fosort-rank" class="filter-pill active" onclick="setFoHolidaySort('rank', this)">↕ Rank (model)</button>
             <button id="fosort-wr" class="filter-pill" onclick="setFoHolidaySort('winrate', this)">🏆 Rank by Win Rate</button>
+            <button id="fotop50" class="filter-pill" style="display:none;" onclick="toggleFoTop50(this)">⭐ Top 50</button>
           </div>
           <div class="table-container" id="fo-std-wrap">
             <table id="fo-holiday-table">
@@ -1931,6 +1932,8 @@
                   <th>Nifty 50</th>
                   <th>Direction</th>
                   <th>Window</th>
+                  <th class="fo-date-col" style="display:none;">Entry Date (09:20 AM)</th>
+                  <th class="fo-date-col" style="display:none;">Exit Date (03:15 PM)</th>
                   <th>4-Yr Win Rate</th>
                   <th>Total 4-Yr PnL (₹)</th>
                   <th>Lot Size</th>
@@ -4266,6 +4269,66 @@
       }).join('');
     }
 
+    // Christmas F&O table: T-n / T+m counted in NSE trading days around 25-Dec-2026 (weekends + the 25-Dec closure skipped),
+    // the same convention as the 8x8 playbook (T-1 = 24-Dec, T+1 = 28-Dec, T+5 = 01-Jan-2027).
+    function foXmasDate(offset) {
+      const d = new Date(2026, 11, 25), step = offset < 0 ? -1 : 1;
+      for (let left = Math.abs(offset); left > 0; ) { d.setDate(d.getDate() + step); if (d.getDay() % 6 !== 0) left--; }
+      return d;
+    }
+    function foXmasDateCells(win) {
+      const m = /T-(\d+)\s*to\s*T\+(\d+)/.exec(win);
+      if (!m) return '<td class="fo-date-col">—</td><td class="fo-date-col">—</td>';
+      const M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], W = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      const fmt = d => String(d.getDate()).padStart(2, '0') + '-' + M[d.getMonth()] + '-' + d.getFullYear() + ' (' + W[d.getDay()] + ')';
+      const en = foXmasDate(-Number(m[1])), ex = foXmasDate(Number(m[2]));
+      return '<td class="fo-date-col"><strong>' + fmt(en) + '</strong></td><td class="fo-date-col"><strong>' + fmt(ex) + '</strong></td>';
+    }
+
+    // Christmas "All F&O": complete the list to every current F&O symbol, keeping the existing windows untouched.
+    let foTop50Only = false;
+    function toggleFoTop50(el) { foTop50Only = !foTop50Only; el.classList.toggle('active', foTop50Only); renderFoHolidayTable(); }
+    // Symbols absent from the 4-year table that do have a window on the project 8x8 Christmas grid (Christmas_FO_All_Stocks_Data_8x8.json).
+    const FO_XMAS_8X8_EXTRA = { UJJIVANSFB: { window: 'T-6 to T+4', direction: 'SHORT', win_rate: 100, years: 7 } };
+    function foXmasComplete(list) {
+      const uni = window.FO_STOCKS_211 || [];
+      if (!uni.length) return list;
+      const current = new Set(uni.map(u => u.symbol)), have = new Set(list.map(s => s.symbol));
+      const out = list.map(s => current.has(s.symbol) ? s : Object.assign({}, s, { retired: true }));
+      uni.filter(u => !have.has(u.symbol)).forEach(u => {
+        const g = FO_XMAS_8X8_EXTRA[u.symbol];
+        out.push(Object.assign({ symbol: u.symbol, name: u.name, is_nifty50: u.is_nifty50, lot_size: u.lot_size }, g ? Object.assign({ grid8: true }, g) : { noGrid: true }));
+      });
+      return out;
+    }
+
+    // One call per stock: Nifty 50 names take side / window / win rate from the Nifty 50 Christmas playbook, so the two tables
+    // never disagree. Sorting and Top 50 membership still use the row's own 4-year values (win_rate / total_4y_pnl / rank).
+    function foXmasFollowNifty(list) {
+      const h = (typeof dashboardData !== 'undefined' && dashboardData && dashboardData.holidays || []).find(x => x.id === 'christmas_2026');
+      const nifty = new Map(((h && h.stocks) || []).map(x => [x.symbol, x]));
+      if (!nifty.size) return list;
+      return list.map(s => {
+        const n = nifty.get(s.symbol);
+        return n ? Object.assign({}, s, { n50: n, direction: n.direction, window: n.window, is_nifty50: 'YES', noGrid: false })
+                 : Object.assign({}, s, { is_nifty50: 'NO' });
+      });
+    }
+
+    // Christmas 4-year figures rebuilt by build_christmas_fo_rebuilt.py (entry on the labelled T-n day, current lot sizes).
+    let FO_XMAS_FIX = null, FO_XMAS_FIX_REQ = null;
+    function loadXmasFix() {
+      if (!FO_XMAS_FIX_REQ) FO_XMAS_FIX_REQ = fetch('dashboard_data/christmas_2026_fo_rebuilt.json?t=' + Date.now())
+        .then(r => { if (!r.ok) throw new Error('missing'); return r.json(); }).then(j => (FO_XMAS_FIX = j.stocks));
+      return FO_XMAS_FIX_REQ;
+    }
+    function foXmasRebuilt(list) {
+      return list.map(s => {
+        const f = FO_XMAS_FIX[s.symbol];
+        return f ? Object.assign({}, s, { win_rate: f.win_rate, total_4y_pnl: f.total_4y_pnl, lot_size: f.lot_size, rank: f.rank, yrs4: f.years, wins4: f.wins }) : s;
+      });
+    }
+
     function renderFoHolidayTable() {
       const tbody = document.getElementById('fo-holiday-tbody');
       if (!tbody) return;
@@ -4286,7 +4349,21 @@
       const h = HOLIDAYS_DATASET.find(x => x.id === wantId);
       const list = (h && h.top_stocks) ? h.top_stocks.slice() : [];
       const q = (document.getElementById('fo-h-search')?.value || '').toUpperCase();
-      let rows = list.filter(s => {
+      const xmas = wantId === 'christmas';
+      const topBtn = document.getElementById('fotop50'); if (topBtn) topBtn.style.display = xmas ? '' : 'none';
+      // never show the old Christmas figures: wait for the rebuilt file
+      if (xmas && !FO_XMAS_FIX) {
+        tbody.innerHTML = '<tr><td colspan="12" style="text-align:center; color:#94A3B8; padding:1rem;">Loading rebuilt Christmas figures…</td></tr>';
+        loadXmasFix().then(renderFoHolidayTable).catch(() => { tbody.innerHTML = '<tr><td colspan="12" style="text-align:center; color:#F87171; padding:1rem;">Rebuilt Christmas figures could not be loaded.</td></tr>'; });
+        return;
+      }
+      const all = xmas ? foXmasRebuilt(foXmasComplete(list)) : list;
+      // Top 50 is picked from the whole list (current F&O symbols with a 4-year window) in the chosen sort order, then the other pills apply.
+      const byWr = (a, b) => (Number(b.win_rate || 0) - Number(a.win_rate || 0)) || (Number(b.total_4y_pnl || 0) - Number(a.total_4y_pnl || 0));
+      const top50 = new Set(all.filter(s => !s.noGrid && !s.retired && !s.grid8 && (!xmas || s.yrs4 === 4))
+        .sort(currentFoHolidaySort === 'winrate' ? byWr : (a, b) => (a.rank || 9999) - (b.rank || 9999)).slice(0, 50).map(s => s.symbol));
+      let rows = (xmas ? foXmasFollowNifty(all) : all).filter(s => {
+        if (xmas && foTop50Only && !top50.has(s.symbol)) return false;
         const n50 = String(s.is_nifty50 || '').toUpperCase() === 'YES';
         const dir = String(s.direction || '').toUpperCase();
         if (currentFoHolidayFilter === 'nifty50' && !n50) return false;
@@ -4306,28 +4383,39 @@
         return;
       }
       tbody.innerHTML = rows.map((s, idx) => {
+        if (s.noGrid) return `<tr style="opacity:0.7;"><td>—</td><td><strong>${s.symbol}</strong></td><td style="color:#CBD5E1">${s.name || ''}</td><td>${niftyBadge(s.symbol)}</td>
+          <td><span style="color:#94A3B8;font-weight:700;">NO CALL</span></td><td>—</td><td class="fo-date-col">—</td><td class="fo-date-col">—</td>
+          <td>—</td><td>—</td><td style="color:#94A3B8">${Number(s.lot_size || 0).toLocaleString('en-IN')}</td><td style="color:#94A3B8">Insufficient history — no window</td></tr>`;
         const dir = String(s.direction || '').toUpperCase();
         const dirBadge = dir.includes('LONG') ? `<span class="badge-long">▲ LONG</span>` : `<span class="badge-short">▼ SHORT</span>`;
-        const rankLabel = currentFoHolidaySort === 'winrate' ? idx + 1 : (s.rank || '');
+        const rankLabel = s.grid8 ? '—' : (currentFoHolidaySort === 'winrate' ? idx + 1 : (s.rank || ''));
+        const flag = s.n50 && s.n50.confidence_flag && s.n50.confidence_flag !== 'OK' ? s.n50.confidence_flag : '';
+        const note = s.n50 ? `<br><small style="color:#60A5FA;">Same as Nifty 50 table</small>${flag ? ` <small style="color:#FBBF24;font-weight:800;">⚠ ${flag}</small>` : ''}`
+          : s.grid8 ? `<br><small style="color:#FBBF24;">8×8 grid, ${s.years} yrs, no walk-forward</small>`
+          : (s.retired ? '<br><small style="color:#FBBF24;">Not in current F&amp;O list</small>' : '');
         const action = dir.includes('LONG')
           ? `<span class="action-tag action-buy-call">BUY CALL (Risk Capped)</span>`
           : `<span class="action-tag action-buy-put">BUY PUT (Risk Capped)</span>`;
         const wr = Number(s.win_rate || 0);
+        const wrYrs = xmas && s.yrs4 !== undefined ? `<br><small style="color:${s.yrs4 === 4 ? '#94A3B8' : '#FBBF24'};">${s.wins4} of ${s.yrs4} yrs</small>`
+          + (s.n50 ? `<br><small style="color:#60A5FA;">long history ${Number(s.n50.full_19y_wr).toFixed(1)}% (${s.n50.n_years} yrs)</small>` : '') : '';
         const pnl = Number(s.total_4y_pnl || 0);
         const win = s.window || ('T-' + (s.entry_lead_days || 2) + ' to T+' + (s.exit_hold_days || 3));
         return `<tr>
           <td><strong>Rank ${rankLabel}</strong></td>
           <td><strong>${s.symbol}</strong></td>
-          <td style="color:#CBD5E1">${s.name || ''}</td>
+          <td style="color:#CBD5E1">${s.name || ''}${note}</td>
           <td>${niftyBadge(s.symbol)}</td>
           <td>${dirBadge}</td>
           <td><span class="window-pill">${win}</span></td>
-          <td><strong style="color:${wr >= 80 ? '#FBBF24' : '#E2E8F0'}">${wr.toFixed(1)}%</strong></td>
-          <td style="color:${pnl >= 0 ? '#34D399' : '#F87171'}">${pnl >= 0 ? '+' : ''}₹${Math.round(pnl).toLocaleString('en-IN')}</td>
+          ${foXmasDateCells(win)}
+          <td><strong style="color:${wr >= 80 ? '#FBBF24' : '#E2E8F0'}">${s.win_rate === null ? '—' : wr.toFixed(1) + '%'}</strong>${wrYrs}</td>
+          <td style="color:${pnl >= 0 ? '#34D399' : '#F87171'}">${(s.grid8 || s.total_4y_pnl === null) ? '—' : (pnl >= 0 ? '+' : '') + '₹' + Math.round(pnl).toLocaleString('en-IN')}</td>
           <td style="color:#94A3B8">${Number(s.lot_size || 0).toLocaleString('en-IN')}</td>
           <td>${action}</td>
         </tr>`;
       }).join('');
+      document.querySelectorAll('#fo-holiday-table .fo-date-col').forEach(c => { c.style.display = xmas ? '' : 'none'; });
     }
 
     let HOLBT_DATA = null;
