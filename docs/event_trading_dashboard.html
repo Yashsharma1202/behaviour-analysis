@@ -1858,6 +1858,14 @@
             <button id="hsub-nifty" class="filter-pill active" onclick="setHolidaySubtab('nifty50', this)">🎯 Nifty 50 (50)</button>
             <button id="hsub-fo" class="filter-pill" onclick="setHolidaySubtab('fo', this)">📊 F&amp;O — All (218)</button>
           </div>
+          <div class="filter-bar" id="hwr-bar" style="margin-bottom:0.6rem; align-items:center;">
+            <label style="font-size:0.78rem; color:#94A3B8; font-weight:700;">Win rate
+              <select id="hwr-min" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border);" onchange="setHolWrFilter()"></select></label>
+            <label style="font-size:0.78rem; color:#94A3B8; font-weight:700;">Walk-forward win rate
+              <select id="hwf-min" class="filter-pill" style="background:var(--surface-light); color:#FFF; border:1px solid var(--surface-border);" onchange="setHolWrFilter()"></select></label>
+            <span id="hwr-count" style="font-size:0.8rem; color:#E2E8F0; font-weight:700;"></span>
+            <span id="hwr-note" style="font-size:0.74rem; color:#FBBF24;"></span>
+          </div>
           <div class="filter-bar">
             <input type="text" id="h-search" class="search-input" placeholder="Search Holiday Symbol..." oninput="filterHolidayTable()">
             <select id="h-sector-filter" class="search-input" style="padding:0.4rem 0.8rem; background:var(--surface-bg); color:var(--text-primary); border:1px solid var(--surface-border); border-radius:6px; cursor:pointer;" onchange="filterHolidayTable()">
@@ -4249,6 +4257,9 @@
         if (q && !String(s.s).toUpperCase().includes(q) && !String(s.n || '').toUpperCase().includes(q)) return false;
         return true;
       });
+      const gnBase = rows.length;
+      rows = rows.filter(s => holWrPass(s.wr, s.wf, true));
+      if (document.getElementById('fo-holiday-view')?.style.display !== 'none') holWrStatus(rows.length, gnBase, true);
       if (currentFoHolidaySort === 'winrate') rows.sort((a, b) => (b.wr - a.wr) || (b.avg - a.avg)); else rows.sort((a, b) => a.rank - b.rank);
       const cnt = document.getElementById('fo-gn-count'); if (cnt) cnt.textContent = 'Showing ' + rows.length + ' stocks (' + rows.filter(s => s.pos).length + ' in position)';
       if (!rows.length) { tb.innerHTML = '<tr><td colspan="16" style="text-align:center; color:#94A3B8; padding:1rem;">No F&amp;O stocks match this filter.</td></tr>'; return; }
@@ -4332,6 +4343,33 @@
       });
     }
 
+    // ---- Holiday tables: minimum win rate and minimum walk-forward win rate (both must pass) ----
+    let holWrMin = 0, holWfMin = 0;
+    (function () {
+      const opts = '<option value="0">any</option>' + [50, 55, 60, 65, 70, 75, 80, 85, 90].map(v => `<option value="${v}">${v}% or more</option>`).join('');
+      ['hwr-min', 'hwf-min'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = opts; });
+    })();
+    function setHolWrFilter() {
+      holWrMin = Number(document.getElementById('hwr-min')?.value || 0);
+      holWfMin = Number(document.getElementById('hwf-min')?.value || 0);
+      renderHolidayTable();
+      renderFoHolidayTable();
+    }
+    // wr / wf = the figures shown in the row; hasWf = false when this list carries no walk-forward figure at all
+    function holWrPass(wr, wf, hasWf) {
+      const none = v => v === null || v === undefined || v === '';
+      if (holWrMin > 0 && (none(wr) || Number(wr) < holWrMin)) return false;
+      if (hasWf && holWfMin > 0 && (none(wf) || Number(wf) < holWfMin)) return false;
+      return true;
+    }
+    function holWrStatus(shown, total, hasWf) {
+      const wfSel = document.getElementById('hwf-min');
+      if (wfSel) wfSel.disabled = !hasWf;
+      const c = document.getElementById('hwr-count'), n = document.getElementById('hwr-note');
+      if (c) c.textContent = (holWrMin > 0 || (hasWf && holWfMin > 0)) ? `${shown} of ${total} stocks pass` : '';
+      if (n) n.textContent = hasWf ? '' : 'This list has no walk-forward figures, so only the win rate filter applies.';
+    }
+
     function renderFoHolidayTable() {
       const tbody = document.getElementById('fo-holiday-tbody');
       if (!tbody) return;
@@ -4378,6 +4416,9 @@
         if (q && !String(s.symbol).toUpperCase().includes(q) && !String(s.name || '').toUpperCase().includes(q)) return false;
         return true;
       });
+      const foBase = rows.length;
+      rows = rows.filter(s => holWrPass(s.noGrid ? null : s.win_rate, s.wfN ? s.wfWr : null, xmas));
+      if (document.getElementById('fo-holiday-view')?.style.display !== 'none') holWrStatus(rows.length, foBase, xmas);
       if (currentFoHolidaySort === 'winrate' && !xmas) {
         rows.sort((a, b) => (Number(b.win_rate || 0) - Number(a.win_rate || 0)) || (Number(b.total_4y_pnl || 0) - Number(a.total_4y_pnl || 0)));
       } else {
@@ -4476,6 +4517,7 @@
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
+      const hasWf = !!h.hist_years || h.stocks.some(s => s.wf_oos_win_rate !== null && s.wf_oos_win_rate !== undefined);
       let renderedIdx = 0;
       h.stocks.forEach((s) => {
         // NOTE: no isNifty50() filter here — each holiday's own stocks[] array is
@@ -4496,6 +4538,7 @@
         if (selectedSec !== 'ALL' && s.sector !== selectedSec) return;
         if (query && !s.symbol.includes(query) && !s.name.toUpperCase().includes(query)) return;
         if (!inDateFilterRange(sDt, sExitDt, hDateFrom, hDateTo)) return;
+        if (!holWrPass(s.full_19y_wr ?? 75, s.wf_oos_win_rate, hasWf)) return;
 
         renderedIdx++;
         const tr = document.createElement('tr');
@@ -4549,7 +4592,7 @@
           <td><span class="window-pill">${winPill}</span></td>
           <td>${enDateBadge}</td>
           <td>${exDateBadge}</td>
-          <td><strong style="color:${wrVal >= 80 ? '#FBBF24' : '#E2E8F0'}">${wrVal.toFixed(1)}%</strong>${(h.hist_years && s.wf_oos_win_rate !== null && s.wf_oos_win_rate !== undefined) ? `<br><small style="color:#94A3B8;" title="Walk-forward out-of-sample: window chosen only from earlier years">OOS ${Number(s.wf_oos_win_rate).toFixed(0)}% (${s.wf_oos_trades}y)</small>` : ''}</td>
+          <td><strong style="color:${wrVal >= 80 ? '#FBBF24' : '#E2E8F0'}">${wrVal.toFixed(1)}%</strong>${(s.wf_oos_win_rate !== null && s.wf_oos_win_rate !== undefined) ? `<br><small style="color:#94A3B8;" title="Walk-forward out-of-sample: window chosen only from earlier years">OOS ${Number(s.wf_oos_win_rate).toFixed(0)}% (${s.wf_oos_trades}y)</small>` : ''}</td>
           <td style="color:${retVal > 0 ? '#34D399' : '#F87171'}">${retVal > 0 ? '+' : ''}${retVal.toFixed(2)}%</td>
           <td style="color:#94A3B8">${Number(s.lot).toLocaleString()}</td>
           <td>${actionTag}</td>
@@ -4561,6 +4604,7 @@
       if (_thw) _thw.textContent = (h.hist_years || 19) + 'Y Win Rate' + (h.hist_years ? ' (net)' : '');
       if (_thr) _thr.textContent = (h.hist_years || 19) + 'Y Avg Ret';
       updateHolidayFilterPills(h);
+      if (document.getElementById('fo-holiday-view')?.style.display === 'none') holWrStatus(renderedIdx, h.stocks.length, hasWf);
     }
 
     let currentRbiCatFilter = 'ALL';
