@@ -1920,7 +1920,7 @@
             <button id="fopill-short" class="filter-pill" onclick="setFoHolidayFilter('SHORT', this)">🔴 SHORT</button>
             <button id="fosort-rank" class="filter-pill active" onclick="setFoHolidaySort('rank', this)">↕ Rank (model)</button>
             <button id="fosort-wr" class="filter-pill" onclick="setFoHolidaySort('winrate', this)">🏆 Rank by Win Rate</button>
-            <button id="fotop50" class="filter-pill" style="display:none;" onclick="toggleFoTop50(this)">⭐ Top Picks</button>
+            <button id="fotop50" class="filter-pill" style="display:none;" onclick="toggleFoTop50(this)">⭐ Top 50</button>
           </div>
           <div class="table-container" id="fo-std-wrap">
             <table id="fo-holiday-table">
@@ -4353,7 +4353,7 @@
       const list = (h && h.top_stocks) ? h.top_stocks.slice() : [];
       const q = (document.getElementById('fo-h-search')?.value || '').toUpperCase();
       const xmas = wantId === 'christmas';
-      // Christmas has ONE list and ONE order: the two ranking buttons are hidden and "Top Picks" replaces them.
+      // Christmas has ONE list and ONE order: the two ranking buttons are hidden and "Top 50" replaces them.
       const topBtn = document.getElementById('fotop50'); if (topBtn) topBtn.style.display = xmas ? '' : 'none';
       ['fosort-rank', 'fosort-wr'].forEach(id => { const b = document.getElementById(id); if (b) b.style.display = xmas ? 'none' : ''; });
       // never show the old Christmas figures: wait for the rebuilt file
@@ -4363,14 +4363,10 @@
         return;
       }
       const all = xmas ? foXmasRebuilt(foXmasComplete(list)) : list;
-      // Top Picks = only the stocks that are in BOTH top-50 lists (model ranking and win-rate ranking), so the two never disagree.
-      const byWr = (a, b) => (Number(b.win_rate || 0) - Number(a.win_rate || 0)) || (Number(b.total_4y_pnl || 0) - Number(a.total_4y_pnl || 0));
-      const byModel = (a, b) => (a.rank || 9999) - (b.rank || 9999);
-      const eligible = all.filter(s => !s.noGrid && !s.retired && !s.grid8 && (!xmas || s.yrsN >= 4));
-      const first50 = cmp => eligible.slice().sort(cmp).slice(0, 50).map(s => s.symbol);
-      const inWr = new Set(first50(byWr));
-      const top50 = new Set(first50(byModel).filter(sym => inWr.has(sym)));
-      if (topBtn) topBtn.textContent = '⭐ Top Picks (' + top50.size + ')';
+      // Top 50 = first 50 of the whole list by the model ranking (one fixed list, one order), then the other pills apply.
+      const top50 = new Set(all.filter(s => !s.noGrid && !s.retired && !s.grid8 && (!xmas || s.yrsN >= 4))
+        .sort((a, b) => (a.rank || 9999) - (b.rank || 9999)).slice(0, 50).map(s => s.symbol));
+      if (topBtn) topBtn.textContent = '⭐ Top 50';
       let rows = (xmas ? foXmasFollowNifty(all) : all).filter(s => {
         if (xmas && foTop50Only && !top50.has(s.symbol)) return false;
         const n50 = String(s.is_nifty50 || '').toUpperCase() === 'YES';
