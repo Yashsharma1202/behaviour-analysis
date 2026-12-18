@@ -59167,18 +59167,20 @@
           "full_19y_avg_ret": 4.51,
           "last_4y_wr": null,
           "last_4y_avg_ret": 5.6,
-          "lot": 1575,
-          "margin": 92925.0,
-          "fut_action": "BUY FUTURES (LONG 1575 qty)",
+          "lot": 1675,
+          "margin": 98825.0,
+          "fut_action": "BUY FUTURES (LONG 1675 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +4.51% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 83% win over 12 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +4.51% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 83% win over 12 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 93%, avg +4.59%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 83.3,
           "wf_oos_trades": 12,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 93.3,
+          "avg_open_entry": 4.59
         },
         {
           "symbol": "JINDALSTEL",
@@ -59200,13 +59202,15 @@
           "fut_action": "BUY FUTURES (LONG 625 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-3 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 100% over 15 yrs, avg +2.97% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 89% win over 9 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-3 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 100% over 15 yrs, avg +2.97% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 89% win over 9 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 73%, avg +1.71%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 88.9,
           "wf_oos_trades": 9,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 73.3,
+          "avg_open_entry": 1.71
         },
         {
           "symbol": "HAVELLS",
@@ -59228,13 +59232,15 @@
           "fut_action": "BUY FUTURES (LONG 500 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +2.10% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 86% win over 14 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +2.10% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 86% win over 14 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 80%, avg +2.01%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 85.7,
           "wf_oos_trades": 14,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 80.0,
+          "avg_open_entry": 2.01
         },
         {
           "symbol": "PFC",
@@ -59251,18 +59257,20 @@
           "full_19y_avg_ret": 2.77,
           "last_4y_wr": null,
           "last_4y_avg_ret": 4.02,
-          "lot": 1300,
-          "margin": 84162.0,
-          "fut_action": "BUY FUTURES (LONG 1300 qty)",
+          "lot": 1525,
+          "margin": 98728.5,
+          "fut_action": "BUY FUTURES (LONG 1525 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-2 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +2.77% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 91% win over 11 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-2 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +2.77% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 91% win over 11 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 80%, avg +2.40%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 90.9,
           "wf_oos_trades": 11,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 80.0,
+          "avg_open_entry": 2.4
         },
         {
           "symbol": "ASHOKLEY",
@@ -59284,13 +59292,15 @@
           "fut_action": "BUY FUTURES (LONG 5000 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-3 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +4.19% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 87% win over 15 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-3 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +4.19% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 87% win over 15 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 93%, avg +4.08%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 86.7,
           "wf_oos_trades": 15,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 93.3,
+          "avg_open_entry": 4.08
         },
         {
           "symbol": "TMPV",
@@ -59307,18 +59317,20 @@
           "full_19y_avg_ret": 2.08,
           "last_4y_wr": null,
           "last_4y_avg_ret": 3.24,
-          "lot": 1600,
-          "margin": 100000.0,
-          "fut_action": "BUY FUTURES (LONG 1600 qty)",
+          "lot": 1750,
+          "margin": 109375.0,
+          "fut_action": "BUY FUTURES (LONG 1750 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Automobile & Auto Components",
-          "direction_basis": "New Year 1-Jan-2027: best window T-2 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +2.08% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 67% win over 9 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-2 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +2.08% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 67% win over 9 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 87%, avg +2.34%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 66.7,
           "wf_oos_trades": 9,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 86.7,
+          "avg_open_entry": 2.34
         },
         {
           "symbol": "TRENT",
@@ -59340,13 +59352,15 @@
           "fut_action": "BUY FUTURES (LONG 225 qty)",
           "opt_action": "BUY DEC CALL OPTION",
           "sector": "Other / Diversified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T-1. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +3.06% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 86% win over 7 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T-1. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +3.06% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 86% win over 7 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 80%, avg +3.44%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 85.7,
           "wf_oos_trades": 7,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 80.0,
+          "avg_open_entry": 3.44
         },
         {
           "symbol": "OIL",
@@ -59368,13 +59382,15 @@
           "fut_action": "BUY FUTURES (LONG 1400 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-7 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +3.65% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 86% win over 7 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-7 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +3.65% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 86% win over 7 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 80%, avg +3.47%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 85.7,
           "wf_oos_trades": 7,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 80.0,
+          "avg_open_entry": 3.47
         },
         {
           "symbol": "MAHABANK",
@@ -59396,13 +59412,15 @@
           "fut_action": "BUY FUTURES (LONG 6500 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-1 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +2.76% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 73% win over 15 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-1 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +2.76% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 73% win over 15 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 73%, avg +2.75%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 73.3,
           "wf_oos_trades": 15,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 73.3,
+          "avg_open_entry": 2.75
         },
         {
           "symbol": "UNIONBANK",
@@ -59424,13 +59442,15 @@
           "fut_action": "BUY FUTURES (LONG 4425 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-1 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +1.20% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years).",
+          "direction_basis": "New Year 1-Jan-2027: best window T-1 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +1.20% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years). Entering at the 09:20 open instead of the prior close (as the backtest does): win 67%, avg +1.41%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": null,
           "wf_oos_trades": 5,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 66.7,
+          "avg_open_entry": 1.41
         },
         {
           "symbol": "CONCOR",
@@ -59452,13 +59472,15 @@
           "fut_action": "BUY FUTURES (LONG 1250 qty)",
           "opt_action": "BUY DEC CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-3 to T-1. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +1.34% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 91% win over 11 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-3 to T-1. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +1.34% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 91% win over 11 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 73%, avg +0.88%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 90.9,
           "wf_oos_trades": 11,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 73.3,
+          "avg_open_entry": 0.88
         },
         {
           "symbol": "RADICO",
@@ -59480,13 +59502,15 @@
           "fut_action": "BUY FUTURES (LONG 150 qty)",
           "opt_action": "BUY DEC CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T-1. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +2.76% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 67% win over 12 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T-1. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +2.76% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 67% win over 12 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 87%, avg +2.11%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 66.7,
           "wf_oos_trades": 12,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 86.7,
+          "avg_open_entry": 2.11
         },
         {
           "symbol": "TECHM",
@@ -59503,18 +59527,20 @@
           "full_19y_avg_ret": 1.77,
           "last_4y_wr": null,
           "last_4y_avg_ret": 1.69,
-          "lot": 600,
-          "margin": 175788.0,
-          "fut_action": "BUY FUTURES (LONG 600 qty)",
+          "lot": 1200,
+          "margin": 351576.0,
+          "fut_action": "BUY FUTURES (LONG 1200 qty)",
           "opt_action": "BUY DEC CALL OPTION",
           "sector": "Information Technology",
-          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T-2. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +1.77% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years).",
+          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T-2. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +1.77% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years). Entering at the 09:20 open instead of the prior close (as the backtest does): win 73%, avg +1.28%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": null,
           "wf_oos_trades": 0,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 73.3,
+          "avg_open_entry": 1.28
         },
         {
           "symbol": "NMDC",
@@ -59536,13 +59562,15 @@
           "fut_action": "BUY FUTURES (LONG 6750 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-3 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +3.99% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 75% win over 12 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-3 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +3.99% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 75% win over 12 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 87%, avg +2.74%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 75.0,
           "wf_oos_trades": 12,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 86.7,
+          "avg_open_entry": 2.74
         },
         {
           "symbol": "UPL",
@@ -59564,13 +59592,15 @@
           "fut_action": "BUY FUTURES (LONG 1355 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-3 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +2.44% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 80% win over 15 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-3 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +2.44% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 80% win over 15 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 87%, avg +2.46%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 80.0,
           "wf_oos_trades": 15,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 86.7,
+          "avg_open_entry": 2.46
         },
         {
           "symbol": "OBEROIRLTY",
@@ -59592,13 +59622,15 @@
           "fut_action": "BUY FUTURES (LONG 350 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +2.81% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years).",
+          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +2.81% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years). Entering at the 09:20 open instead of the prior close (as the backtest does): win 80%, avg +2.49%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": null,
           "wf_oos_trades": 0,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 80.0,
+          "avg_open_entry": 2.49
         },
         {
           "symbol": "BHARTIARTL",
@@ -59620,13 +59652,15 @@
           "fut_action": "BUY FUTURES (LONG 475 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Telecom & Logistics",
-          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +2.15% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 50% win over 10 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +2.15% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 50% win over 10 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 73%, avg +1.88%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 50.0,
           "wf_oos_trades": 10,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 73.3,
+          "avg_open_entry": 1.88
         },
         {
           "symbol": "MUTHOOTFIN",
@@ -59648,13 +59682,15 @@
           "fut_action": "BUY FUTURES (LONG 275 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-7 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +3.60% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 83% win over 6 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-7 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +3.60% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 83% win over 6 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 80%, avg +3.26%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 83.3,
           "wf_oos_trades": 6,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 80.0,
+          "avg_open_entry": 3.26
         },
         {
           "symbol": "PETRONET",
@@ -59676,13 +59712,15 @@
           "fut_action": "BUY FUTURES (LONG 1900 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-1 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +0.76% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years).",
+          "direction_basis": "New Year 1-Jan-2027: best window T-1 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +0.76% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years). Entering at the 09:20 open instead of the prior close (as the backtest does): win 73%, avg +0.75%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": null,
           "wf_oos_trades": 3,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 73.3,
+          "avg_open_entry": 0.75
         },
         {
           "symbol": "LT",
@@ -59704,13 +59742,15 @@
           "fut_action": "BUY FUTURES (LONG 175 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Cement & Construction",
-          "direction_basis": "New Year 1-Jan-2027: best window T-1 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +0.67% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 78% win over 9 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-1 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +0.67% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 78% win over 9 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 73%, avg +0.52%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 77.8,
           "wf_oos_trades": 9,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 73.3,
+          "avg_open_entry": 0.52
         },
         {
           "symbol": "INDHOTEL",
@@ -59732,13 +59772,15 @@
           "fut_action": "BUY FUTURES (LONG 1000 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-7 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +2.99% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 70% win over 10 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-7 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +2.99% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 70% win over 10 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 73%, avg +2.57%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 70.0,
           "wf_oos_trades": 10,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 73.3,
+          "avg_open_entry": 2.57
         },
         {
           "symbol": "GMRAIRPORT",
@@ -59760,13 +59802,15 @@
           "fut_action": "BUY FUTURES (LONG 6975 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +4.56% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 64% win over 14 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +4.56% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 64% win over 14 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 80%, avg +4.62%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 64.3,
           "wf_oos_trades": 14,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 80.0,
+          "avg_open_entry": 4.62
         },
         {
           "symbol": "TATAPOWER",
@@ -59788,13 +59832,15 @@
           "fut_action": "BUY FUTURES (LONG 1450 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +2.92% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 67% win over 15 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +2.92% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 67% win over 15 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 73%, avg +2.98%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 66.7,
           "wf_oos_trades": 15,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 73.3,
+          "avg_open_entry": 2.98
         },
         {
           "symbol": "BANKINDIA",
@@ -59816,13 +59862,15 @@
           "fut_action": "BUY FUTURES (LONG 5200 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-2 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +3.34% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 67% win over 15 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-2 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +3.34% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 67% win over 15 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 80%, avg +2.84%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 66.7,
           "wf_oos_trades": 15,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 80.0,
+          "avg_open_entry": 2.84
         },
         {
           "symbol": "FORTIS",
@@ -59844,13 +59892,15 @@
           "fut_action": "BUY FUTURES (LONG 775 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+3. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +4.39% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 100% win over 6 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+3. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +4.39% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 100% win over 6 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 93%, avg +4.15%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 100.0,
           "wf_oos_trades": 6,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 93.3,
+          "avg_open_entry": 4.15
         },
         {
           "symbol": "FEDERALBNK",
@@ -59872,13 +59922,15 @@
           "fut_action": "BUY FUTURES (LONG 2500 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-4 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +1.86% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years).",
+          "direction_basis": "New Year 1-Jan-2027: best window T-4 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +1.86% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years). Entering at the 09:20 open instead of the prior close (as the backtest does): win 87%, avg +2.17%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": null,
           "wf_oos_trades": 0,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 86.7,
+          "avg_open_entry": 2.17
         },
         {
           "symbol": "HINDZINC",
@@ -59900,13 +59952,15 @@
           "fut_action": "BUY FUTURES (LONG 1225 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-3 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +2.45% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years).",
+          "direction_basis": "New Year 1-Jan-2027: best window T-3 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +2.45% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years). Entering at the 09:20 open instead of the prior close (as the backtest does): win 67%, avg +1.41%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": null,
           "wf_oos_trades": 0,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 66.7,
+          "avg_open_entry": 1.41
         },
         {
           "symbol": "SUNPHARMA",
@@ -59928,13 +59982,15 @@
           "fut_action": "BUY FUTURES (LONG 350 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Healthcare & Pharma",
-          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +2.33% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 67% win over 6 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +2.33% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 67% win over 6 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 80%, avg +2.35%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 66.7,
           "wf_oos_trades": 6,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 80.0,
+          "avg_open_entry": 2.35
         },
         {
           "symbol": "LICHSGFIN",
@@ -59956,13 +60012,15 @@
           "fut_action": "BUY FUTURES (LONG 1000 qty)",
           "opt_action": "BUY DEC CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T-3. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +1.72% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 79% win over 14 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T-3. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +1.72% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 79% win over 14 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 67%, avg +1.31%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 78.6,
           "wf_oos_trades": 14,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 66.7,
+          "avg_open_entry": 1.31
         },
         {
           "symbol": "SUZLON",
@@ -59984,13 +60042,15 @@
           "fut_action": "BUY FUTURES (LONG 12700 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-2 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +3.91% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 73% win over 11 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-2 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +3.91% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 73% win over 11 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 73%, avg +4.09%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 72.7,
           "wf_oos_trades": 11,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 73.3,
+          "avg_open_entry": 4.09
         },
         {
           "symbol": "BPCL",
@@ -60012,13 +60072,15 @@
           "fut_action": "BUY FUTURES (LONG 1975 qty)",
           "opt_action": "BUY DEC CALL OPTION",
           "sector": "Oil, Gas & Energy",
-          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T-4. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +0.74% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years).",
+          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T-4. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +0.74% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years). Entering at the 09:20 open instead of the prior close (as the backtest does): win 67%, avg +0.15%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": null,
           "wf_oos_trades": 0,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 66.7,
+          "avg_open_entry": 0.15
         },
         {
           "symbol": "BHEL",
@@ -60035,18 +60097,20 @@
           "full_19y_avg_ret": 2.68,
           "last_4y_wr": null,
           "last_4y_avg_ret": 3.36,
-          "lot": 2625,
-          "margin": 225540.0,
-          "fut_action": "BUY FUTURES (LONG 2625 qty)",
+          "lot": 1250,
+          "margin": 107400.0,
+          "fut_action": "BUY FUTURES (LONG 1250 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-2 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +2.68% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 75% win over 12 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-2 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +2.68% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 75% win over 12 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 87%, avg +2.88%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 75.0,
           "wf_oos_trades": 12,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 86.7,
+          "avg_open_entry": 2.88
         },
         {
           "symbol": "MOTHERSON",
@@ -60068,13 +60132,15 @@
           "fut_action": "BUY FUTURES (LONG 6150 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-4 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +2.10% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years).",
+          "direction_basis": "New Year 1-Jan-2027: best window T-4 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +2.10% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years). Entering at the 09:20 open instead of the prior close (as the backtest does): win 80%, avg +2.32%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": null,
           "wf_oos_trades": 0,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 80.0,
+          "avg_open_entry": 2.32
         },
         {
           "symbol": "GVT&D",
@@ -60096,13 +60162,15 @@
           "fut_action": "BUY FUTURES (LONG 125 qty)",
           "opt_action": "BUY DEC CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T-5. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +1.51% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years).",
+          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T-5. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +1.51% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years). Entering at the 09:20 open instead of the prior close (as the backtest does): win 73%, avg +1.86%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": null,
           "wf_oos_trades": 0,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 73.3,
+          "avg_open_entry": 1.86
         },
         {
           "symbol": "EICHERMOT",
@@ -60124,13 +60192,15 @@
           "fut_action": "BUY FUTURES (LONG 100 qty)",
           "opt_action": "BUY DEC CALL OPTION",
           "sector": "Automobile & Auto Components",
-          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T-1. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +2.63% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 78% win over 9 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T-1. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +2.63% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 78% win over 9 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 80%, avg +1.96%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 77.8,
           "wf_oos_trades": 9,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 80.0,
+          "avg_open_entry": 1.96
         },
         {
           "symbol": "BEL",
@@ -60152,13 +60222,15 @@
           "fut_action": "BUY FUTURES (LONG 1425 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Other / Diversified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +4.35% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 92% win over 12 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +4.35% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 92% win over 12 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 80%, avg +4.06%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 91.7,
           "wf_oos_trades": 12,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 80.0,
+          "avg_open_entry": 4.06
         },
         {
           "symbol": "MANAPPURAM",
@@ -60180,13 +60252,15 @@
           "fut_action": "BUY FUTURES (LONG 3000 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +5.17% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years).",
+          "direction_basis": "New Year 1-Jan-2027: best window T-6 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 93% over 15 yrs, avg +5.17% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years). Entering at the 09:20 open instead of the prior close (as the backtest does): win 93%, avg +5.95%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": null,
           "wf_oos_trades": 0,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 93.3,
+          "avg_open_entry": 5.95
         },
         {
           "symbol": "BIOCON",
@@ -60208,13 +60282,15 @@
           "fut_action": "BUY FUTURES (LONG 2500 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-4 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +2.53% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 67% win over 12 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-4 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +2.53% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 67% win over 12 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 67%, avg +2.52%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 66.7,
           "wf_oos_trades": 12,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 66.7,
+          "avg_open_entry": 2.52
         },
         {
           "symbol": "BLUESTARCO",
@@ -60231,18 +60307,20 @@
           "full_19y_avg_ret": 3.1,
           "last_4y_wr": null,
           "last_4y_avg_ret": 2.28,
-          "lot": 325,
-          "margin": 98735.0,
-          "fut_action": "BUY FUTURES (LONG 325 qty)",
+          "lot": 350,
+          "margin": 106330.0,
+          "fut_action": "BUY FUTURES (LONG 350 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-3 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +3.10% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 69% win over 13 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-3 to T. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +3.10% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 69% win over 13 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 73%, avg +2.45%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 69.2,
           "wf_oos_trades": 13,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 73.3,
+          "avg_open_entry": 2.45
         },
         {
           "symbol": "NHPC",
@@ -60264,13 +60342,15 @@
           "fut_action": "BUY FUTURES (LONG 6950 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +3.39% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years).",
+          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +3.39% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years). Entering at the 09:20 open instead of the prior close (as the backtest does): win 80%, avg +3.49%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": null,
           "wf_oos_trades": 0,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 80.0,
+          "avg_open_entry": 3.49
         },
         {
           "symbol": "MARICO",
@@ -60292,13 +60372,15 @@
           "fut_action": "BUY FUTURES (LONG 1200 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+3. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +2.67% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years).",
+          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+3. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +2.67% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years). Entering at the 09:20 open instead of the prior close (as the backtest does): win 73%, avg +1.81%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": null,
           "wf_oos_trades": 0,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 73.3,
+          "avg_open_entry": 1.81
         },
         {
           "symbol": "DIVISLAB",
@@ -60320,13 +60402,15 @@
           "fut_action": "BUY FUTURES (LONG 100 qty)",
           "opt_action": "BUY DEC CALL OPTION",
           "sector": "Healthcare & Pharma",
-          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T-1. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +2.13% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 67% win over 15 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T-1. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +2.13% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 67% win over 15 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 67%, avg +0.82%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 66.7,
           "wf_oos_trades": 15,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 66.7,
+          "avg_open_entry": 0.82
         },
         {
           "symbol": "SOLARINDS",
@@ -60343,18 +60427,20 @@
           "full_19y_avg_ret": 2.67,
           "last_4y_wr": null,
           "last_4y_avg_ret": 2.65,
-          "lot": 50,
-          "margin": 198700.0,
-          "fut_action": "BUY FUTURES (LONG 50 qty)",
+          "lot": 25,
+          "margin": 99350.0,
+          "fut_action": "BUY FUTURES (LONG 25 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-2 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +2.67% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years).",
+          "direction_basis": "New Year 1-Jan-2027: best window T-2 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +2.67% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years). Entering at the 09:20 open instead of the prior close (as the backtest does): win 67%, avg +2.14%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": null,
           "wf_oos_trades": 0,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 66.7,
+          "avg_open_entry": 2.14
         },
         {
           "symbol": "ONGC",
@@ -60376,13 +60462,15 @@
           "fut_action": "BUY FUTURES (LONG 2250 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Oil, Gas & Energy",
-          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +2.52% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years).",
+          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +2.52% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years). Entering at the 09:20 open instead of the prior close (as the backtest does): win 73%, avg +2.23%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": null,
           "wf_oos_trades": 2,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 73.3,
+          "avg_open_entry": 2.23
         },
         {
           "symbol": "SAIL",
@@ -60404,13 +60492,15 @@
           "fut_action": "BUY FUTURES (LONG 4700 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-3 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +5.58% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 87% win over 15 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-3 to T+2. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +5.58% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 87% win over 15 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 80%, avg +5.22%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 86.7,
           "wf_oos_trades": 15,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 80.0,
+          "avg_open_entry": 5.22
         },
         {
           "symbol": "ADANIPOWER",
@@ -60432,13 +60522,15 @@
           "fut_action": "BUY FUTURES (LONG 3550 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +4.24% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years).",
+          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +4.24% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years). Entering at the 09:20 open instead of the prior close (as the backtest does): win 80%, avg +4.80%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": null,
           "wf_oos_trades": 0,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 80.0,
+          "avg_open_entry": 4.8
         },
         {
           "symbol": "BOSCHLTD",
@@ -60455,18 +60547,20 @@
           "full_19y_avg_ret": 2.86,
           "last_4y_wr": null,
           "last_4y_avg_ret": 2.89,
-          "lot": 25,
-          "margin": 215775.0,
-          "fut_action": "BUY FUTURES (LONG 25 qty)",
+          "lot": 15,
+          "margin": 129465.0,
+          "fut_action": "BUY FUTURES (LONG 15 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +2.86% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 73% win over 15 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +2.86% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 73% win over 15 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 73%, avg +3.07%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 73.3,
           "wf_oos_trades": 15,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 73.3,
+          "avg_open_entry": 3.07
         },
         {
           "symbol": "NATIONALUM",
@@ -60488,13 +60582,15 @@
           "fut_action": "BUY FUTURES (LONG 1875 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-3 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +5.38% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years).",
+          "direction_basis": "New Year 1-Jan-2027: best window T-3 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +5.38% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years). Entering at the 09:20 open instead of the prior close (as the backtest does): win 80%, avg +4.82%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": null,
           "wf_oos_trades": 5,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 80.0,
+          "avg_open_entry": 4.82
         },
         {
           "symbol": "AMBUJACEM",
@@ -60516,13 +60612,15 @@
           "fut_action": "BUY FUTURES (LONG 1200 qty)",
           "opt_action": "BUY DEC CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T-3. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +0.91% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years).",
+          "direction_basis": "New Year 1-Jan-2027: best window T-5 to T-3. Last 15 yrs (2012-2026), net of 0.10% cost: win 80% over 15 yrs, avg +0.91% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): n/a (fewer than 6 test years). Entering at the 09:20 open instead of the prior close (as the backtest does): win 73%, avg +0.97%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": null,
           "wf_oos_trades": 1,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 73.3,
+          "avg_open_entry": 0.97
         },
         {
           "symbol": "CGPOWER",
@@ -60544,13 +60642,15 @@
           "fut_action": "BUY FUTURES (LONG 850 qty)",
           "opt_action": "BUY JAN CALL OPTION",
           "sector": "Unclassified",
-          "direction_basis": "New Year 1-Jan-2027: best window T-7 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +4.68% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 70% win over 10 traded yrs.",
+          "direction_basis": "New Year 1-Jan-2027: best window T-7 to T+1. Last 15 yrs (2012-2026), net of 0.10% cost: win 87% over 15 yrs, avg +4.68% (in-sample for this window). Genuine out-of-sample (walk-forward, window chosen only from earlier years): 70% win over 10 traded yrs. Entering at the 09:20 open instead of the prior close (as the backtest does): win 73%, avg +4.66%.",
           "n_years": 15,
           "conviction": "STRONG",
           "wf_oos_win_rate": 70.0,
           "wf_oos_trades": 10,
           "confidence_flag": "OK",
-          "confidence_note": ""
+          "confidence_note": "",
+          "wr_open_entry": 73.3,
+          "avg_open_entry": 4.66
         }
       ]
     }

@@ -3777,7 +3777,7 @@
         const hObj = dashboardData.holidays.find(x => x.id === hId);
         if (hObj) {
           if (heading) heading.innerHTML = `${hObj.name} (${hObj.date || '2026'}) &mdash; 50-Stock Position Taking Playbook`;
-          if (subheading) subheading.innerHTML = hObj.hist_years ? `Last ${hObj.hist_years} years (2012&ndash;2026) of daily bars &bull; win rate is NET of 0.10% round-trip cost; "OOS" = genuine walk-forward out-of-sample win rate (window chosen only from earlier years). Book backtest +1.83%/yr, 14 of 15 years positive.` : `Empirically Derived Optimal Position Taking Windows (T-n to T+m) &bull; Lead / Lag Historical Behaviour Model.`;
+          if (subheading) subheading.innerHTML = hObj.hist_years ? `Last ${hObj.hist_years} years (2012&ndash;2026) of daily bars &bull; win rate is NET of 0.10% round-trip cost; "OOS" = genuine walk-forward out-of-sample win rate (window chosen only from earlier years). Book backtest +1.83%/yr, 14 of 15 years positive. Backtest enters at the CLOSE of T-N; entering at the 09:20 open instead lowers the average win rate from 87% to 78% (per-stock figure in each stock's basis note).` : `Empirically Derived Optimal Position Taking Windows (T-n to T+m) &bull; Lead / Lag Historical Behaviour Model.`;
           updateHolidayFilterPills(hObj);
         }
       }
