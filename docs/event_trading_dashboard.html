@@ -4215,6 +4215,7 @@
       } else {
         if (fv) fv.style.display = 'none';
         if (nv) nv.style.display = 'block';
+        renderHolidayTable();
       }
     }
     // New Year only: first sub-tab is the Top 50 list, plus a separate Nifty 50 sub-tab; other events keep Nifty 50 / F&O.
@@ -4332,7 +4333,7 @@
       });
       const gnBase = rows.length;
       rows = rows.filter(s => holWrPass(s.wr, s.wf, true));
-      if (document.getElementById('fo-holiday-view')?.style.display !== 'none') holWrStatus(rows.length, gnBase, true);
+      if (currentHolidaySubtab === 'fo') holWrStatus(rows.length, gnBase, true);
       if (currentFoHolidaySort === 'winrate') rows.sort((a, b) => (b.wr - a.wr) || (b.avg - a.avg)); else rows.sort((a, b) => a.rank - b.rank);
       const cnt = document.getElementById('fo-gn-count'); if (cnt) cnt.textContent = 'Showing ' + rows.length + ' stocks (' + rows.filter(s => s.pos).length + ' in position)';
       if (!rows.length) { tb.innerHTML = '<tr><td colspan="16" style="text-align:center; color:#94A3B8; padding:1rem;">No F&amp;O stocks match this filter.</td></tr>'; return; }
@@ -4567,7 +4568,7 @@
       });
       const foBase = rows.length;
       rows = rows.filter(s => holWrPass(s.noGrid ? null : s.win_rate, s.wfN ? s.wfWr : null, xmas || ny));
-      if (document.getElementById('fo-holiday-view')?.style.display !== 'none') holWrStatus(rows.length, foBase, xmas || ny);
+      if (currentHolidaySubtab === 'fo') holWrStatus(rows.length, foBase, xmas || ny);
       if (currentFoHolidaySort === 'winrate' && !xmas) {
         rows.sort((a, b) => (Number(b.win_rate || 0) - Number(a.win_rate || 0)) || (Number(b.total_4y_pnl || 0) - Number(a.total_4y_pnl || 0)));
       } else {
@@ -4746,7 +4747,7 @@
           <td><span class="window-pill">${winPill}</span></td>
           <td>${enDateBadge}</td>
           <td>${exDateBadge}</td>
-          <td><strong style="color:${wrVal >= 80 ? '#FBBF24' : '#E2E8F0'}">${wrVal.toFixed(1)}%</strong>${(s.wf_oos_win_rate !== null && s.wf_oos_win_rate !== undefined) ? `<br><small style="color:#94A3B8;" title="Walk-forward out-of-sample: window chosen only from earlier years">OOS ${Number(s.wf_oos_win_rate).toFixed(0)}% (${s.wf_oos_trades}y)</small>` : ''}</td>
+          <td><strong style="color:${wrVal >= 80 ? '#FBBF24' : '#E2E8F0'}">${wrVal.toFixed(1)}%</strong></td>
           <td style="${hasWf ? '' : 'display:none;'}">${(s.wf_oos_win_rate !== null && s.wf_oos_win_rate !== undefined) ? `<strong style="color:${Number(s.wf_oos_win_rate) >= 80 ? '#FBBF24' : '#E2E8F0'}">${Number(s.wf_oos_win_rate).toFixed(0)}%</strong><br><small style="color:#94A3B8;">${s.wf_oos_trades || ''} yrs tested</small>` : '<span style="color:#64748B;">—</span>'}</td>
           <td style="color:${retVal > 0 ? '#34D399' : '#F87171'}">${retVal > 0 ? '+' : ''}${retVal.toFixed(2)}%</td>
           <td style="color:#94A3B8">${Number(s.lot).toLocaleString()}</td>
@@ -4762,7 +4763,7 @@
       if (_thw) _thw.textContent = (h.hist_years || 19) + 'Y Win Rate' + (h.hist_years ? ' (net)' : '');
       if (_thr) _thr.textContent = (h.hist_years || 19) + 'Y Avg Ret';
       updateHolidayFilterPills(h);
-      if (document.getElementById('fo-holiday-view')?.style.display === 'none') holWrStatus(renderedIdx, h.stocks.length, hasWf);
+      if (currentHolidaySubtab === 'nifty50') holWrStatus(renderedIdx, h.stocks.length, hasWf);
     }
 
     let currentRbiCatFilter = 'ALL';
