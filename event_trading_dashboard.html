@@ -4326,6 +4326,26 @@
       });
     }
 
+    // New Year (1-Jan-2027): every F&O stock with its own best window, win rate and walk-forward win rate (build_new_year_fo_dashboard.py).
+    // Falls back to a .js copy when the page is opened as a plain file (fetch is blocked on file://).
+    let FO_NY = null, FO_NY_REQ = null;
+    function foIsNewYear() { return String(currentHolidayId) === 'newyear_2027'; }
+    function loadNyFo() {
+      if (!FO_NY_REQ) FO_NY_REQ = fetch('dashboard_data/newyear_2027_fo_allfo.json?t=' + Date.now()).then(r => { if (!r.ok) throw new Error('missing'); return r.json(); })
+        .catch(() => new Promise((ok, no) => {
+          if (window.NY_FO_JS) return ok(window.NY_FO_JS);
+          const sc = document.createElement('script'); sc.src = 'dashboard_data/newyear_2027_fo_allfo.js';
+          sc.onload = () => ok(window.NY_FO_JS); sc.onerror = no; document.head.appendChild(sc);
+        })).then(j => (FO_NY = j.stocks));
+      return FO_NY_REQ;
+    }
+    function foNyRows(stocks) {
+      return stocks.map(f => f.call
+        ? { symbol: f.symbol, name: f.name, is_nifty50: f.is_nifty50, lot_size: f.lot_size, direction: f.side, window: f.window, win_rate: f.win_rate,
+            total_4y_pnl: f.total_pnl, rank: f.rank, yrsN: f.years, wfWr: f.wf_win_rate, wfN: f.wf_trades }
+        : { symbol: f.symbol, name: f.name, is_nifty50: f.is_nifty50, lot_size: f.lot_size, noGrid: true, tie: !!f.tie });
+    }
+
     // Christmas figures on all available years, minimum 4 (build_christmas_fo_allyears.py): entry on the labelled T-n day, current lot sizes.
     let FO_XMAS_FIX = null, FO_XMAS_FIX_REQ = null;
     function loadXmasFix() {
@@ -4382,13 +4402,24 @@
         }
         if (stdWrap) stdWrap.style.display = ''; if (gnWrap) gnWrap.style.display = 'none'; setFoPillCounts(false); foStdBar(true);
       }
-      if (!HOLIDAYS_DATASET) {
+      const ny = foIsNewYear();
+      if (ny && !FO_NY) {
+        tbody.innerHTML = '<tr><td colspan="12" style="text-align:center; color:#94A3B8; padding:1rem;">Loading New Year F&amp;O figures…</td></tr>';
+        loadNyFo().then(renderFoHolidayTable).catch(() => { tbody.innerHTML = '<tr><td colspan="12" style="text-align:center; color:#F87171; padding:1rem;">New Year F&amp;O figures could not be loaded.</td></tr>'; });
+        return;
+      }
+      if (!ny && !HOLIDAYS_DATASET) {
         tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; color:#94A3B8; padding:1rem;">Loading 218 F&amp;O stocks…</td></tr>';
         return;
       }
       const wantId = foDatasetIdFor(currentHolidayId);
-      const h = HOLIDAYS_DATASET.find(x => x.id === wantId);
-      const list = (h && h.top_stocks) ? h.top_stocks.slice() : [];
+      const h = ny ? null : HOLIDAYS_DATASET.find(x => x.id === wantId);
+      const list = ny ? foNyRows(FO_NY) : ((h && h.top_stocks) ? h.top_stocks.slice() : []);
+      if (ny) {
+        const set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+        const nN = list.filter(x => x.is_nifty50 === 'YES').length;
+        set('fopill-all', 'All (' + list.length + ')'); set('fopill-nifty', '🎯 Nifty 50 (' + nN + ')'); set('fopill-nonnifty', 'Non-Nifty F&O (' + (list.length - nN) + ')');
+      }
       const q = (document.getElementById('fo-h-search')?.value || '').toUpperCase();
       const xmas = wantId === 'christmas';
       // Christmas has ONE list and ONE order: the two ranking buttons are hidden and "Top 50" replaces them.
@@ -4417,8 +4448,8 @@
         return true;
       });
       const foBase = rows.length;
-      rows = rows.filter(s => holWrPass(s.noGrid ? null : s.win_rate, s.wfN ? s.wfWr : null, xmas));
-      if (document.getElementById('fo-holiday-view')?.style.display !== 'none') holWrStatus(rows.length, foBase, xmas);
+      rows = rows.filter(s => holWrPass(s.noGrid ? null : s.win_rate, s.wfN ? s.wfWr : null, xmas || ny));
+      if (document.getElementById('fo-holiday-view')?.style.display !== 'none') holWrStatus(rows.length, foBase, xmas || ny);
       if (currentFoHolidaySort === 'winrate' && !xmas) {
         rows.sort((a, b) => (Number(b.win_rate || 0) - Number(a.win_rate || 0)) || (Number(b.total_4y_pnl || 0) - Number(a.total_4y_pnl || 0)));
       } else {
@@ -4443,7 +4474,7 @@
           ? `<span class="action-tag action-buy-call">BUY CALL (Risk Capped)</span>`
           : `<span class="action-tag action-buy-put">BUY PUT (Risk Capped)</span>`;
         const wr = Number(s.win_rate || 0);
-        const wrYrs = xmas && s.wfN ? `<br><small style="color:#94A3B8;">walk-fwd ${s.wfWr.toFixed(0)}%</small>` : '';
+        const wrYrs = (xmas || ny) && s.wfN ? `<br><small style="color:#94A3B8;">walk-fwd ${s.wfWr.toFixed(0)}%</small>` : '';
         const pnl = Number(s.total_4y_pnl || 0);
         const win = s.window || ('T-' + (s.entry_lead_days || 2) + ' to T+' + (s.exit_hold_days || 3));
         return `<tr>
