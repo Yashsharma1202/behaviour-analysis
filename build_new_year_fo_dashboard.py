@@ -28,7 +28,7 @@ def play_pnl(sym, lead, hold, lot, sign=1):
         tot += sign * (adj[x] / adj[e] - 1) * raw[e] * lot
     return round(tot)
 # --- selection / walk-forward on the 8x8 grid, same rule as build_new_year_json_min12.py; a lead-8 entry (21-Dec-2026, already passed) is moved to lead 6 (23-Dec-2026), same exit day ---
-YEARS = list(range(2001, 2027)); MIN_YEARS = 12; SHIFT_FROM, SHIFT_TO = 8, 6
+YEARS = list(range(2001, 2027)); MIN_YEARS = 12; SHIFT_FROM, SHIFT_TO = (8, 7), 6   # entries on 21-Dec (lead 8) and 22-Dec (lead 7) move to 23-Dec (lead 6); only the four Top 50 stocks that enter today keep 22-Dec
 def grid(sym):
     yrs = (src.get(sym) or {}).get('years') or {}
     R = np.full((len(YEARS), 8, 8), np.nan)
@@ -46,11 +46,11 @@ def select(C):
     lj, hj = np.unravel_index(np.nanargmax(ss), ss.shape); sw = wsh[lj, hj]
     if abs(lw - sw) < 1e-9: return ('TIE', int(li), int(hi))
     return ('LONG', int(li), int(hi)) if lw > sw else ('SHORT', int(lj), int(hj))
-def shifted(li): return SHIFT_TO - 1 if li + 1 == SHIFT_FROM else li
+def shifted(li): return SHIFT_TO - 1 if li + 1 in SHIFT_FROM else li
 def figures(R):
     sel = select(R)
     if sel is None or sel[0] == 'TIE': return sel and ('TIE',), None
-    side, li, hi = sel; moved = (li + 1 == SHIFT_FROM); li = shifted(li); sg = 1 if side == 'LONG' else -1
+    side, li, hi = sel; moved = (li + 1 in SHIFT_FROM); li = shifted(li); sg = 1 if side == 'LONG' else -1
     v = sg * R[:, li, hi]; v = v[~np.isnan(v)]
     oos = []
     for yi in range(len(YEARS)):
@@ -70,7 +70,7 @@ for u in uni:
     else:
         sel, f = figures(grid(sym)); side, lead, hold = sel
         # the recomputation must reproduce the earlier build for every stock whose window is not moved
-        if sp['lead'] != SHIFT_FROM:
+        if sp['lead'] not in SHIFT_FROM:
             assert (side, lead, hold) == (sp['side'], sp['lead'], sp['hold']), (sym, sel, sp['window'])
             assert abs(f['win'] - sp['win_rate_pct']) < 0.01 and (sp['wf_win_rate_pct'] is None or abs(f['wf'] - sp['wf_win_rate_pct']) < 0.06), (sym, f, sp['win_rate_pct'], sp['wf_win_rate_pct'])
             tr = sorted(sp['yearly_trades'], key=lambda t: t['year'])[-4:]
@@ -79,7 +79,7 @@ for u in uni:
             pnl = play_pnl(sym, lead, hold, u.get('lot_size') or 0, 1 if side == 'LONG' else -1)
         r.update(call=True, tie=False, side=side, window='T-%d to T+%d' % (lead, hold), lead=lead, hold=hold, win_rate=round(f['win'], 2),
                  avg_ret=round(f['avg'], 3), years=f['n'], wf_win_rate=None if f['wf'] is None else round(f['wf'], 1), wf_trades=f['wfn'], total_pnl=round(pnl),
-                 entry_date=fmt(SESS['T-%d' % lead]), exit_date=fmt(SESS['T+%d' % hold]), moved_from_21dec=(sp['lead'] == SHIFT_FROM))
+                 entry_date=fmt(SESS['T-%d' % lead]), exit_date=fmt(SESS['T+%d' % hold]), moved_entry=(sp['lead'] in SHIFT_FROM))
     pl = PLAY.get(sym)
     if pl: r['pb_pnl'] = play_pnl(sym, pl['lead'], pl['hold'], pl['lot'])
     rows.append(r)
