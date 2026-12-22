@@ -4250,7 +4250,7 @@
           <td><span class="window-pill">${s.window}</span></td>
           ${foNyDateCells(s)}
           <td><strong style="color:${wr >= 80 ? '#FBBF24' : '#E2E8F0'}">${wr.toFixed(1)}%</strong></td>
-          <td>${s.wfN ? `<strong style="color:${Number(s.wfWr) >= 80 ? '#FBBF24' : '#E2E8F0'}">${Number(s.wfWr).toFixed(0)}%</strong><br><small style="color:#94A3B8;">${s.wfN} yrs tested</small>` : '<span style="color:#64748B;">—</span>'}</td>
+          <td>${s.wfN ? `<strong style="color:${Number(s.wfWr) >= 80 ? '#FBBF24' : '#E2E8F0'}">${Number(s.wfWr).toFixed(0)}%</strong>` : '<span style="color:#64748B;">—</span>'}</td>
           <td style="color:${(s.avg || 0) >= 0 ? '#34D399' : '#F87171'}">${s.avg === null || s.avg === undefined ? '—' : (s.avg >= 0 ? '+' : '') + Number(s.avg).toFixed(2) + '%'}</td>
           <td style="color:${pnl >= 0 ? '#34D399' : '#F87171'}">${s.total_4y_pnl === null ? '—' : (pnl >= 0 ? '+' : '') + '₹' + Math.round(pnl).toLocaleString('en-IN')}</td>
           <td style="color:#94A3B8">${Number(s.lot_size || 0).toLocaleString('en-IN')}</td>
@@ -4605,7 +4605,7 @@
           <td><span class="window-pill">${win}</span></td>
           ${s.entry_str ? foNyDateCells(s) : foXmasDateCells(win)}
           <td><strong style="color:${wr >= 80 ? '#FBBF24' : '#E2E8F0'}">${s.win_rate === null ? '—' : wr.toFixed(1) + '%'}</strong>${ny ? '' : wrYrs}</td>
-          <td class="fo-wf-col">${s.wfN ? `<strong style="color:${Number(s.wfWr) >= 80 ? '#FBBF24' : '#E2E8F0'}">${Number(s.wfWr).toFixed(0)}%</strong><br><small style="color:#94A3B8;">${s.wfN} yrs tested</small>` : '<span style="color:#64748B;">—</span>'}</td>
+          <td class="fo-wf-col">${s.wfN ? `<strong style="color:${Number(s.wfWr) >= 80 ? '#FBBF24' : '#E2E8F0'}">${Number(s.wfWr).toFixed(0)}%</strong>` : '<span style="color:#64748B;">—</span>'}</td>
           <td class="fo-av-col" style="color:${(s.avg || 0) >= 0 ? '#34D399' : '#F87171'}">${s.avg === null || s.avg === undefined ? '—' : (s.avg >= 0 ? '+' : '') + Number(s.avg).toFixed(2) + '%'}</td>
           <td style="color:${pnl >= 0 ? '#34D399' : '#F87171'}">${(s.grid8 || s.total_4y_pnl === null) ? '—' : (pnl >= 0 ? '+' : '') + '₹' + Math.round(pnl).toLocaleString('en-IN')}</td>
           <td style="color:#94A3B8">${Number(s.lot_size || 0).toLocaleString('en-IN')}</td>
