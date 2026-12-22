@@ -1856,6 +1856,7 @@
           </div>
           <div class="filter-bar" style="margin-bottom:0.6rem;">
             <button id="hsub-nifty" class="filter-pill active" onclick="setHolidaySubtab('nifty50', this)">🎯 Nifty 50 (50)</button>
+            <button id="hsub-nynifty" class="filter-pill" style="display:none;" onclick="setHolidaySubtab('nynifty', this)">🎯 Nifty 50</button>
             <button id="hsub-fo" class="filter-pill" onclick="setHolidaySubtab('fo', this)">📊 F&amp;O — All (218)</button>
           </div>
           <div class="filter-bar" id="hwr-bar" style="margin-bottom:0.6rem; align-items:center;">
@@ -1918,6 +1919,16 @@
         </div>
 
         <!-- F&O ALL (211) VIEW -->
+        <div id="ny-nifty-view" style="display:none;">
+          <div style="font-size:0.78rem; color:#94A3B8; margin:0 0 0.6rem 0;">New Year (1-Jan-2027) &mdash; the Nifty 50 stocks only. Stocks that are also in the Top 50 list carry exactly that list's window, dates and figures; the rest use their own best window from the all-F&amp;O scan (all available history, at least 12 years).</div>
+          <div class="table-container">
+            <table id="ny-nifty-table">
+              <thead><tr><th>Rank</th><th>Symbol</th><th>Company</th><th>Direction</th><th>Window</th><th>Entry Date (09:20 AM)</th><th>Exit Date (03:15 PM)</th><th>Win Rate (net)</th><th>Avg Ret</th><th>Total PnL (₹)</th><th>Lot Size</th><th>Recommended Action</th></tr></thead>
+              <tbody id="ny-nifty-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
         <div id="fo-holiday-view" style="display:none;">
           <div class="filter-bar" style="margin-bottom:0.6rem;">
             <input type="text" id="fo-h-search" class="search-input" placeholder="Search any F&amp;O symbol (218 stocks)..." oninput="renderFoHolidayTable()">
@@ -3796,6 +3807,7 @@
         }
       }
 
+      syncNySubtabs(hId);
       renderHolidayTable();
       if (currentHolidaySubtab === 'fo') { loadHolidaysDataset().then(renderFoHolidayTable); }
     }
@@ -4174,18 +4186,71 @@
 
     function setHolidaySubtab(tab, el) {
       currentHolidaySubtab = tab;
-      document.querySelectorAll('#hsub-nifty, #hsub-fo').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#hsub-nifty, #hsub-nynifty, #hsub-fo').forEach(b => b.classList.remove('active'));
       if (el) el.classList.add('active');
       const nv = document.getElementById('nifty50-holiday-view');
       const fv = document.getElementById('fo-holiday-view');
+      const yv = document.getElementById('ny-nifty-view');
+      if (yv) yv.style.display = tab === 'nynifty' ? 'block' : 'none';
+      { // the Top 50 list's own search / sector / pill / column-filter bars do not apply to the Nifty 50 view
+        const hide = tab === 'nynifty', fb = document.getElementById('h-sector-filter')?.parentElement;
+        if (fb) fb.style.display = hide ? 'none' : '';
+        const pe = nv && nv.previousElementSibling;
+        if (pe && pe !== fb && /Clear all column filters|Showing \d+ of/.test(pe.innerText || '')) pe.style.display = hide ? 'none' : '';
+      }
       if (tab === 'fo') {
         if (nv) nv.style.display = 'none';
         if (fv) fv.style.display = 'block';
         loadHolidaysDataset().then(renderFoHolidayTable);
+      } else if (tab === 'nynifty') {
+        if (nv) nv.style.display = 'none';
+        if (fv) fv.style.display = 'none';
+        renderNyNifty();
       } else {
         if (fv) fv.style.display = 'none';
         if (nv) nv.style.display = 'block';
       }
+    }
+    // New Year only: first sub-tab is the Top 50 list, plus a separate Nifty 50 sub-tab; other events keep Nifty 50 / F&O.
+    function syncNySubtabs(hId) {
+      const isNy = hId === 'newyear_2027';
+      const top = document.getElementById('hsub-nifty'), nn = document.getElementById('hsub-nynifty');
+      if (top) top.textContent = isNy ? '🏆 Top 50 (50)' : '🎯 Nifty 50 (50)';
+      if (nn) nn.style.display = isNy ? '' : 'none';
+      if (!isNy && currentHolidaySubtab === 'nynifty') setHolidaySubtab('nifty50', top);
+      else if (isNy && currentHolidaySubtab === 'nynifty') renderNyNifty();
+    }
+    function renderNyNifty() {
+      const tb = document.getElementById('ny-nifty-tbody'); if (!tb) return;
+      if (!FO_NY) {
+        tb.innerHTML = '<tr><td colspan="12" style="text-align:center; color:#94A3B8; padding:1rem;">Loading New Year Nifty 50 figures…</td></tr>';
+        loadNyFo().then(renderNyNifty).catch(() => { tb.innerHTML = '<tr><td colspan="12" style="text-align:center; color:#F87171; padding:1rem;">New Year figures could not be loaded.</td></tr>'; });
+        return;
+      }
+      const all = foNyRows(FO_NY).filter(s => s.is_nifty50 === 'YES');
+      const sw = all.filter(s => !s.noGrid).sort((a, b) => (b.win_rate - a.win_rate) || ((b.avg || 0) - (a.avg || 0)));
+      const base = sw.length;
+      const pass = sw.filter(s => holWrPass(s.win_rate, s.wfN ? s.wfWr : null, true));
+      holWrStatus(pass.length, base, true);
+      const none = all.filter(s => s.noGrid);
+      const hdr = document.getElementById('hsub-nynifty'); if (hdr) hdr.textContent = '🎯 Nifty 50 (' + all.length + ')';
+      tb.innerHTML = pass.map((s, i) => {
+        const long = String(s.direction).toUpperCase().includes('LONG');
+        const pnl = Number(s.total_4y_pnl || 0), wr = Number(s.win_rate);
+        return `<tr>
+          <td><strong>Rank ${i + 1}</strong></td><td><strong>${s.symbol}</strong></td><td style="color:#CBD5E1">${s.name || ''}</td>
+          <td>${long ? '<span class="badge-long">▲ LONG</span>' : '<span class="badge-short">▼ SHORT</span>'}</td>
+          <td><span class="window-pill">${s.window}</span></td>
+          ${foNyDateCells(s)}
+          <td><strong style="color:${wr >= 80 ? '#FBBF24' : '#E2E8F0'}">${wr.toFixed(1)}%</strong>${s.wfN ? `<br><small style="color:#94A3B8;">walk-fwd ${Number(s.wfWr).toFixed(0)}%</small>` : ''}</td>
+          <td style="color:${(s.avg || 0) >= 0 ? '#34D399' : '#F87171'}">${s.avg === null || s.avg === undefined ? '—' : (s.avg >= 0 ? '+' : '') + Number(s.avg).toFixed(2) + '%'}</td>
+          <td style="color:${pnl >= 0 ? '#34D399' : '#F87171'}">${s.total_4y_pnl === null ? '—' : (pnl >= 0 ? '+' : '') + '₹' + Math.round(pnl).toLocaleString('en-IN')}</td>
+          <td style="color:#94A3B8">${Number(s.lot_size || 0).toLocaleString('en-IN')}</td>
+          <td>${long ? '<span class="action-tag action-buy-call">BUY CALL (Risk Capped)</span>' : '<span class="action-tag action-buy-put">BUY PUT (Risk Capped)</span>'}</td></tr>`;
+      }).join('') + (holWrMin > 0 || holWfMin > 0 ? '' : none.map(s => `<tr style="opacity:0.7;"><td>—</td><td><strong>${s.symbol}</strong></td><td style="color:#CBD5E1">${s.name || ''}</td>
+          <td><span style="color:#94A3B8;font-weight:700;">NO CALL</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td style="color:#94A3B8">${Number(s.lot_size || 0).toLocaleString('en-IN')}</td>
+          <td style="color:#94A3B8">${s.tie ? 'No clear side (long and short tie)' : 'Insufficient history'}</td></tr>`).join(''))
+        || '<tr><td colspan="12" style="text-align:center; color:#94A3B8; padding:1rem;">No Nifty 50 stocks match this filter.</td></tr>';
     }
 
     async function loadHolidaysDataset() {
@@ -4347,10 +4412,10 @@
       const rows = stocks.map(f => {
         const pl = play.get(f.symbol);
         if (pl) return { symbol: f.symbol, name: f.name, is_nifty50: f.is_nifty50, lot_size: pl.lot, direction: pl.direction, window: pl.window, win_rate: pl.full_19y_wr,
-          total_4y_pnl: f.call ? f.total_pnl : null, rank: pl.pr, yrsN: pl.n_years, wfWr: pl.wf_oos_win_rate, wfN: (pl.wf_oos_win_rate === null || pl.wf_oos_win_rate === undefined) ? 0 : pl.wf_oos_trades, entry_str: pl.entry_date, exit_str: pl.exit_date, inList: true };
+          total_4y_pnl: (f.pb_pnl !== undefined ? f.pb_pnl : null), avg: pl.full_19y_avg_ret, rank: pl.pr, yrsN: pl.n_years, wfWr: pl.wf_oos_win_rate, wfN: (pl.wf_oos_win_rate === null || pl.wf_oos_win_rate === undefined) ? 0 : pl.wf_oos_trades, entry_str: pl.entry_date, exit_str: pl.exit_date, inList: true };
         return f.call
           ? { symbol: f.symbol, name: f.name, is_nifty50: f.is_nifty50, lot_size: f.lot_size, direction: f.side, window: f.window, win_rate: f.win_rate,
-              total_4y_pnl: f.total_pnl, rank: 1000 + f.rank, yrsN: f.years, wfWr: f.wf_win_rate, wfN: f.wf_trades, entry_str: f.entry_date, exit_str: f.exit_date }
+              total_4y_pnl: f.total_pnl, avg: f.avg_ret, rank: 1000 + f.rank, yrsN: f.years, wfWr: f.wf_win_rate, wfN: f.wf_trades, entry_str: f.entry_date, exit_str: f.exit_date }
           : { symbol: f.symbol, name: f.name, is_nifty50: f.is_nifty50, lot_size: f.lot_size, noGrid: true, tie: !!f.tie };
       });
       // list members first (their own order), then the rest by win rate
@@ -4391,6 +4456,7 @@
       holWfMin = Number(document.getElementById('hwf-min')?.value || 0);
       renderHolidayTable();
       renderFoHolidayTable();
+      if (currentHolidaySubtab === 'nynifty') renderNyNifty();
     }
     // wr / wf = the figures shown in the row; hasWf = false when this list carries no walk-forward figure at all
     function holWrPass(wr, wf, hasWf) {
