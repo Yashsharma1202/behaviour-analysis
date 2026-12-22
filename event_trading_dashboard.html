@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   
   <!-- Standalone Data Bundles (Guarantees 100% offline & file:// protocol execution) -->
-  <script src="dashboard_data/event_dashboard_data.js?v=sector21-20261130"></script>
+  <script src="dashboard_data/event_dashboard_data.js?v=ny8x8-20261222"></script>
   <script src="dashboard_data/fo_stocks_211.js"></script>
   <script src="dashboard_data/nifty_futures_holiday_behaviour.js"></script>
   <script src="dashboard_data/rbi_policy_behaviour.js"></script>
@@ -3794,7 +3794,7 @@
         const hObj = dashboardData.holidays.find(x => x.id === hId);
         if (hObj) {
           if (heading) heading.innerHTML = `${hObj.name} (${hObj.date || '2026'}) &mdash; 50-Stock Position Taking Playbook`;
-          if (subheading) subheading.innerHTML = hObj.hist_years ? `Last ${hObj.hist_years} years (2012&ndash;2026) of daily bars &bull; win rate is NET of 0.10% round-trip cost; "OOS" = genuine walk-forward out-of-sample win rate (window chosen only from earlier years). Book backtest +1.83%/yr, 14 of 15 years positive. Backtest enters at the CLOSE of T-N; entering at the 09:20 open instead lowers the average win rate from 87% to 78% (per-stock figure in each stock's basis note).` : `Empirically Derived Optimal Position Taking Windows (T-n to T+m) &bull; Lead / Lag Historical Behaviour Model.`;
+          if (subheading) subheading.innerHTML = hObj.hist_years ? `Last ${hObj.hist_years} years (2012&ndash;2026) of daily bars &bull; win rate is NET of 0.10% round-trip cost; "OOS" = genuine walk-forward out-of-sample win rate (window chosen only from earlier years). ${hObj.subnote || 'Book backtest +1.83%/yr, 14 of 15 years positive. Backtest enters at the CLOSE of T-N; entering at the 09:20 open instead lowers the average win rate from 87% to 78% (per-stock figure in each stock\'s basis note).'}` : `Empirically Derived Optimal Position Taking Windows (T-n to T+m) &bull; Lead / Lag Historical Behaviour Model.`;
           updateHolidayFilterPills(hObj);
         }
       }
@@ -4432,8 +4432,8 @@
       return rows;
     }
     // entry / exit cells with the same triggers as the Top 50 list: TODAY, TOMORROW, ACTIVE (entry passed), then the plain dates
-    // display only: a window that exits exactly on T is shown as 'T+0' (never a bare 'T')
-    function winLabel(w) { return String(w == null ? '' : w).replace(/\bto\s+T\s*$/, 'to T+0'); }
+    // windows are shown exactly as stored (the project grid has no exit on T; the kept today-entry positions are the only exceptions)
+    function winLabel(w) { return String(w == null ? '' : w); }
     function foNyDiff(dateStr) {
       const d = parseEventDate(dateStr); if (!d) return 999;
       const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
