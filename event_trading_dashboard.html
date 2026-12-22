@@ -796,7 +796,7 @@
       </button>
       <button class="tab-btn" id="tab-btn-datewise" onclick="switchTab('datewise')" style="background:rgba(16,185,129,0.08); border-top:2px solid #10B981;">
         <span>📅 Date-wise Play</span>
-        <span class="tab-badge" style="background:#10B981; color:#fff; font-weight:800;">NOV &amp; DEC 2026</span>
+        <span class="tab-badge" style="background:#10B981; color:#fff; font-weight:800;">NOV 2026 &ndash; JAN 2027</span>
       </button>
       <button class="tab-btn" id="tab-btn-custom" onclick="switchTab('custom')">
         <span>➕ Custom Events Hub</span>
@@ -2766,6 +2766,7 @@
       <div class="xf-bar" style="gap:0.5rem;margin-bottom:0.6rem;">
         <button id="dwsub-btn-nov" onclick="dwSubSwitch('nov')">&#128197; Nov 16&ndash;30</button>
         <button id="dwsub-btn-dec" onclick="dwSubSwitch('dec')">&#128197; Dec 01&ndash;31</button>
+        <button id="dwsub-btn-jan" onclick="dwSubSwitch('jan')">&#128197; Jan 01&ndash;31</button>
       </div>
       <div id="dwsub-nov">
       <div class="card">
@@ -2835,6 +2836,39 @@
           <table class="event-master-table dw-tbl" id="dd-table">
             <thead><tr><th>Date (T)</th><th id="dd-th-rank">Rank</th><th>Stock</th><th>Side</th><th>Window</th><th>Entry (close)</th><th>Exit (close)</th><th>Hold d</th><th>Win rate %</th><th>Avg return %</th><th>Events</th><th>Lot</th><th>Status</th></tr></thead>
             <tbody id="dd-tbody"><tr><td colspan="13">Loading&hellip;</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      </div>
+      <div id="dwsub-jan" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2>Date-wise Play &mdash; 01 to 31 Jan 2027</h2>
+            <p>Position-taking picks per calendar date (8&times;8 grid). Entry and exit at the close. Win rate, average and CAGR are after 0.05% cost. 2027 dates assume only 26-Jan is a holiday. Historical pattern, not a forecast.</p>
+          </div>
+        </div>
+        <div id="jn-note" style="font-size:0.82rem;margin:0.3rem 0 0.6rem;padding:0.5rem 0.7rem;border-left:4px solid #F59E0B;background:rgba(245,158,11,.10);"></div>
+        <div class="xf-bar" style="gap:0.5rem;">
+          <span>Show:</span>
+          <button id="jn-n-3" onclick="jnSet('n',3)">Top 3</button>
+          <button id="jn-n-5" onclick="jnSet('n',5)">Top 5</button>
+          <button id="jn-n-10" onclick="jnSet('n',10)">Top 10</button>
+          <span style="margin-left:0.8rem;">Sort:</span><button id="jn-sort-date" onclick="jnSet('sort','date')">Play date</button><button id="jn-sort-entry" onclick="jnSet('sort','entry')">Entry date &#9650;</button>
+          <span id="jn-count" style="margin-left:0.8rem;"></span>
+        </div>
+        <div class="xf-bar" style="gap:0.5rem;">
+          <span>&#128269; Filters:</span>
+          <select id="jn-entry" onchange="jnSet('entry',this.value)" style="background:var(--bg-card,#0f172a);color:inherit;border:1px solid rgba(148,163,184,.4);border-radius:6px;padding:0.2rem 0.4rem;"><option value="">Entry date: All</option></select>
+          <select id="jn-side" onchange="jnSet('side',this.value)" style="background:var(--bg-card,#0f172a);color:inherit;border:1px solid rgba(148,163,184,.4);border-radius:6px;padding:0.2rem 0.4rem;"><option value="">Side: All</option><option>LONG</option><option>SHORT</option></select>
+          <select id="jn-status" onchange="jnSet('status',this.value)" style="background:var(--bg-card,#0f172a);color:inherit;border:1px solid rgba(148,163,184,.4);border-radius:6px;padding:0.2rem 0.4rem;"><option value="">Status: All</option><option>PASSED</option><option>TODAY close</option><option>FUTURE</option></select>
+          <input id="jn-q" type="text" placeholder="Stock..." oninput="jnSet('q',this.value)" style="background:var(--bg-card,#0f172a);color:inherit;border:1px solid rgba(148,163,184,.4);border-radius:6px;padding:0.2rem 0.4rem;width:110px;">
+          <button onclick="jnReset()">Reset filters</button>
+        </div>
+        <div class="table-container">
+          <table class="event-master-table dw-tbl">
+            <thead><tr><th>Date (T)</th><th>Rank</th><th>Stock</th><th>Side</th><th>Window</th><th>Entry (close)</th><th>Exit (close)</th><th>Win rate %</th><th>Avg return %</th><th>CAGR %</th><th>Lot</th><th>Status</th></tr></thead>
+            <tbody id="jn-tbody"><tr><td colspan="12">Loading&hellip;</td></tr></tbody>
           </table>
         </div>
       </div>
@@ -3472,11 +3506,52 @@
       document.getElementById('dd-count' + sfx).textContent = cnt + ' picks';
     }
 
+    // ---- Jan Date-wise Play tab (data: dashboard_data/forward_picks_jan2027.json) ----
+    var JN = { data: null, loading: null, n: 3, sort: 'date', entry: '', side: '', status: '', q: '' };
+    function jnSet(k, v) { JN[k] = v; renderJanDatewise(); }
+    function jnReset() { JN.entry = ''; JN.side = ''; JN.status = ''; JN.q = ''; ['jn-side', 'jn-status', 'jn-q'].forEach(function (i) { document.getElementById(i).value = ''; }); renderJanDatewise(); }
+    function renderJanDatewise() {
+      var tb = document.getElementById('jn-tbody'); if (!tb) return;
+      [3, 5, 10].forEach(function (m) { document.getElementById('jn-n-' + m).classList.toggle('dw-on', JN.n === m); });
+      ['date', 'entry'].forEach(function (m) { document.getElementById('jn-sort-' + m).classList.toggle('dw-on', JN.sort === m); });
+      if (!JN.data) {
+        if (!JN.loading) JN.loading = fetch('dashboard_data/forward_picks_jan2027.json?t=' + Date.now()).then(function (r) { if (!r.ok) throw new Error('missing'); return r.json(); })
+          .then(function (j) { JN.data = j; renderJanDatewise(); }).catch(function () { JN.loading = null; tb.innerHTML = '<tr><td colspan="12">Could not load forward_picks_jan2027.json</td></tr>'; });
+        return;
+      }
+      var fmt = function (d) { var x = new Date(d + 'T00:00:00'); return x.toLocaleDateString('en-GB', { weekday: 'short' }) + ' ' + x.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }).replace(' ', '-'); };
+      var num = function (v, d, sign) { return v === null ? '-' : (sign && v > 0 ? '+' : '') + v.toFixed(d); };
+      var t = new Date(), today = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2);
+      var b = JN.data.meta.baskets['top' + JN.n];
+      document.getElementById('jn-note').innerHTML = '<b>Top ' + JN.n + ' &mdash; what to expect (walk-forward, stocks also chosen from earlier years only): win rate ' + b.true_win + '%, average ' + num(b.true_avg, 2, true) + '% per trade, CAGR ' + num(b.true_cagr, 2, true) + '%.</b><br>' +
+        'The figures in the table are the history of the listed stocks (basket: ' + b.hist_win + '% win, ' + num(b.hist_avg, 2, true) + '%). Each year&#39;s window uses earlier years only, but the stocks were chosen with all years known, so they read higher than can be expected.';
+      var rows = [];
+      Object.keys(JN.data.dates).sort().forEach(function (day) {
+        JN.data.dates[day].slice(0, JN.n).forEach(function (x) { rows.push({ day: day, x: x, st: x.Entry < today ? 'PASSED' : (x.Entry === today ? 'TODAY close' : 'FUTURE') }); });
+      });
+      var ents = Array.from(new Set(rows.map(function (r) { return r.x.Entry; }))).sort();
+      if (ents.indexOf(JN.entry) < 0) JN.entry = '';
+      var sel = document.getElementById('jn-entry');
+      sel.innerHTML = '<option value="">Entry date: All (' + ents.length + ')</option>' + ents.map(function (e) { return '<option value="' + e + '">' + fmt(e) + '</option>'; }).join(''); sel.value = JN.entry;
+      var q = JN.q.trim().toUpperCase();
+      rows = rows.filter(function (r) { return (!JN.entry || r.x.Entry === JN.entry) && (!JN.side || r.x.Side === JN.side) && (!JN.status || r.st === JN.status) && (!q || r.x.Symbol.indexOf(q) >= 0); });
+      if (JN.sort === 'entry') rows.sort(function (p, s) { return p.x.Entry.localeCompare(s.x.Entry) || p.day.localeCompare(s.day) || p.x.Rank - s.x.Rank; });
+      var prev = null, html = '';
+      rows.forEach(function (r) {
+        var x = r.x, key = JN.sort === 'entry' ? x.Entry : r.day, first = key !== prev; prev = key;
+        var stc = r.st === 'PASSED' ? '#94a3b8' : (r.st === 'FUTURE' ? '#10B981' : '#F59E0B');
+        html += '<tr' + (first ? ' class="dw-first"' : '') + '><td>' + fmt(r.day) + '</td><td>' + x.Rank + '</td><td>' + x.Symbol + '</td><td style="color:' + (x.Side === 'LONG' ? '#10B981' : '#F43F5E') + ';font-weight:700">' + x.Side + '</td><td>' + x.Window + '</td><td>' + fmt(x.Entry) + '</td><td>' + fmt(x.Exit) + '</td>' +
+          '<td>' + num(x.Win, 0) + '</td><td>' + num(x.Avg, 1, true) + '</td><td>' + num(x.CAGR, 1, true) + '</td><td>' + x.Lot + '</td><td style="color:' + stc + ';font-weight:700">' + r.st + '</td></tr>';
+      });
+      tb.innerHTML = html || '<tr><td colspan="12">No picks match these filters</td></tr>';
+      document.getElementById('jn-count').textContent = rows.length + ' picks';
+    }
+
     function dwSubSwitch(w) {
       var n = document.getElementById('dwsub-nov'), d = document.getElementById('dwsub-dec'); if (!n || !d) return;
-      n.style.display = w === 'nov' ? '' : 'none'; d.style.display = w === 'dec' ? '' : 'none';
-      ['nov', 'dec'].forEach(function (k) { var b = document.getElementById('dwsub-btn-' + k); if (b) b.classList.toggle('dw-on', k === w); });
-      if (w === 'dec') renderDecDatewise(); else renderDatewise();
+      n.style.display = w === 'nov' ? '' : 'none'; d.style.display = w === 'dec' ? '' : 'none'; var jn = document.getElementById('dwsub-jan'); if (jn) jn.style.display = w === 'jan' ? '' : 'none';
+      ['nov', 'dec', 'jan'].forEach(function (k) { var b = document.getElementById('dwsub-btn-' + k); if (b) b.classList.toggle('dw-on', k === w); });
+      if (w === 'jan') renderJanDatewise(); else if (w === 'dec') renderDecDatewise(); else renderDatewise();
     }
 
     function switchTab(tabId) {
