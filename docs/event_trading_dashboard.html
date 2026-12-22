@@ -4339,11 +4339,28 @@
         })).then(j => (FO_NY = j.stocks));
       return FO_NY_REQ;
     }
+    // The 50 stocks of the New Year entry list keep exactly that list's side, window, entry / exit dates, win rate, walk-forward figure and lot size;
+    // every other F&O stock uses its own best window from the all-F&O scan (same session calendar).
     function foNyRows(stocks) {
-      return stocks.map(f => f.call
-        ? { symbol: f.symbol, name: f.name, is_nifty50: f.is_nifty50, lot_size: f.lot_size, direction: f.side, window: f.window, win_rate: f.win_rate,
-            total_4y_pnl: f.total_pnl, rank: f.rank, yrsN: f.years, wfWr: f.wf_win_rate, wfN: f.wf_trades }
-        : { symbol: f.symbol, name: f.name, is_nifty50: f.is_nifty50, lot_size: f.lot_size, noGrid: true, tie: !!f.tie });
+      const ev = (typeof dashboardData !== 'undefined' && dashboardData && dashboardData.holidays || []).find(x => x.id === 'newyear_2027');
+      const play = new Map(((ev && ev.stocks) || []).map((x, i) => [x.symbol, Object.assign({ pr: i + 1 }, x)]));
+      const rows = stocks.map(f => {
+        const pl = play.get(f.symbol);
+        if (pl) return { symbol: f.symbol, name: f.name, is_nifty50: f.is_nifty50, lot_size: pl.lot, direction: pl.direction, window: pl.window, win_rate: pl.full_19y_wr,
+          total_4y_pnl: f.call ? f.total_pnl : null, rank: pl.pr, yrsN: pl.n_years, wfWr: pl.wf_oos_win_rate, wfN: (pl.wf_oos_win_rate === null || pl.wf_oos_win_rate === undefined) ? 0 : pl.wf_oos_trades, entry_str: pl.entry_date, exit_str: pl.exit_date, inList: true };
+        return f.call
+          ? { symbol: f.symbol, name: f.name, is_nifty50: f.is_nifty50, lot_size: f.lot_size, direction: f.side, window: f.window, win_rate: f.win_rate,
+              total_4y_pnl: f.total_pnl, rank: 1000 + f.rank, yrsN: f.years, wfWr: f.wf_win_rate, wfN: f.wf_trades, entry_str: f.entry_date, exit_str: f.exit_date }
+          : { symbol: f.symbol, name: f.name, is_nifty50: f.is_nifty50, lot_size: f.lot_size, noGrid: true, tie: !!f.tie };
+      });
+      // list members first (their own order), then the rest by win rate
+      let n = 0; rows.filter(r => !r.inList && !r.noGrid).sort((a, b) => a.rank - b.rank).forEach(r => { r.rank = 50 + (++n); });
+      return rows;
+    }
+    function foNyDateCells(s) {
+      const cell = d => '<td class="fo-date-col"><strong>' + String(d).replace(/\s*\(/, '</strong><br><small style="color:#94A3B8;">(').replace(/\)$/, ')') + '</small></td>';
+      return cell(s.entry_str).replace('</small></td>', '</small><br><small style="color:#38BDF8;">⏰ 09:20 AM</small></td>')
+           + cell(s.exit_str).replace('</small></td>', '</small><br><small style="color:#38BDF8;">⏰ 03:15 PM</small></td>');
     }
 
     // Christmas figures on all available years, minimum 4 (build_christmas_fo_allyears.py): entry on the labelled T-n day, current lot sizes.
@@ -4484,14 +4501,14 @@
           <td>${niftyBadge(s.symbol)}</td>
           <td>${dirBadge}</td>
           <td><span class="window-pill">${win}</span></td>
-          ${foXmasDateCells(win)}
+          ${s.entry_str ? foNyDateCells(s) : foXmasDateCells(win)}
           <td><strong style="color:${wr >= 80 ? '#FBBF24' : '#E2E8F0'}">${s.win_rate === null ? '—' : wr.toFixed(1) + '%'}</strong>${wrYrs}</td>
           <td style="color:${pnl >= 0 ? '#34D399' : '#F87171'}">${(s.grid8 || s.total_4y_pnl === null) ? '—' : (pnl >= 0 ? '+' : '') + '₹' + Math.round(pnl).toLocaleString('en-IN')}</td>
           <td style="color:#94A3B8">${Number(s.lot_size || 0).toLocaleString('en-IN')}</td>
           <td>${action}</td>
         </tr>`;
       }).join('');
-      document.querySelectorAll('#fo-holiday-table .fo-date-col').forEach(c => { c.style.display = xmas ? '' : 'none'; });
+      document.querySelectorAll('#fo-holiday-table .fo-date-col').forEach(c => { c.style.display = (xmas || ny) ? '' : 'none'; });
     }
 
     let HOLBT_DATA = null;
