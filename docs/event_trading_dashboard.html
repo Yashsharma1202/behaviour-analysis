@@ -4247,7 +4247,7 @@
         return `<tr>
           <td><strong>Rank ${i + 1}</strong></td><td><strong>${s.symbol}</strong></td><td style="color:#CBD5E1">${s.name || ''}</td>
           <td>${long ? '<span class="badge-long">▲ LONG</span>' : '<span class="badge-short">▼ SHORT</span>'}</td>
-          <td><span class="window-pill">${s.window}</span></td>
+          <td><span class="window-pill">${winLabel(s.window)}</span></td>
           ${foNyDateCells(s)}
           <td><strong style="color:${wr >= 80 ? '#FBBF24' : '#E2E8F0'}">${wr.toFixed(1)}%</strong></td>
           <td>${s.wfN ? `<strong style="color:${Number(s.wfWr) >= 80 ? '#FBBF24' : '#E2E8F0'}">${Number(s.wfWr).toFixed(0)}%</strong>` : '<span style="color:#64748B;">—</span>'}</td>
@@ -4432,6 +4432,8 @@
       return rows;
     }
     // entry / exit cells with the same triggers as the Top 50 list: TODAY, TOMORROW, ACTIVE (entry passed), then the plain dates
+    // display only: a window that exits exactly on T is shown as 'T+0' (never a bare 'T')
+    function winLabel(w) { return String(w == null ? '' : w).replace(/\bto\s+T\s*$/, 'to T+0'); }
     function foNyDiff(dateStr) {
       const d = parseEventDate(dateStr); if (!d) return 999;
       const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -4602,7 +4604,7 @@
           <td style="color:#CBD5E1">${s.name || ''}${note}</td>
           <td>${niftyBadge(s.symbol)}</td>
           <td>${dirBadge}</td>
-          <td><span class="window-pill">${win}</span></td>
+          <td><span class="window-pill">${winLabel(win)}</span></td>
           ${s.entry_str ? foNyDateCells(s) : foXmasDateCells(win)}
           <td><strong style="color:${wr >= 80 ? '#FBBF24' : '#E2E8F0'}">${s.win_rate === null ? '—' : wr.toFixed(1) + '%'}</strong>${ny ? '' : wrYrs}</td>
           <td class="fo-wf-col">${s.wfN ? `<strong style="color:${Number(s.wfWr) >= 80 ? '#FBBF24' : '#E2E8F0'}">${Number(s.wfWr).toFixed(0)}%</strong>` : '<span style="color:#64748B;">—</span>'}</td>
@@ -4744,7 +4746,7 @@
           <td style="color:#CBD5E1">${s.name}${cfBadge}</td>
           <td>${niftyBadge(s.symbol)}</td>
           <td>${dirBadge}</td>
-          <td><span class="window-pill">${winPill}</span></td>
+          <td><span class="window-pill">${winLabel(winPill)}</span></td>
           <td>${enDateBadge}</td>
           <td>${exDateBadge}</td>
           <td><strong style="color:${wrVal >= 80 ? '#FBBF24' : '#E2E8F0'}">${wrVal.toFixed(1)}%</strong></td>
@@ -6309,7 +6311,7 @@
             </div>
             <div style="background:var(--surface-light); padding:1rem; border-radius:8px;">
               <div style="font-size:0.75rem; color:var(--text-muted);">POSITION WINDOW</div>
-              <div style="font-size:1.25rem; font-weight:800; color:#FFF; font-family:'JetBrains Mono'">${stock.window}</div>
+              <div style="font-size:1.25rem; font-weight:800; color:#FFF; font-family:'JetBrains Mono'">${winLabel(stock.window)}</div>
             </div>
           </div>
 
