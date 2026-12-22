@@ -1906,6 +1906,7 @@
                 <th>Entry Date (09:20 AM)</th>
                 <th>Exit Date (03:15 PM)</th>
                 <th id="h-th-wr">19Y Win Rate</th>
+                <th id="h-th-wf" style="display:none;">Walk-forward Win Rate</th>
                 <th id="h-th-ret">19Y Avg Ret</th>
                 <th>Lot Size</th>
                 <th>Recommended Action</th>
@@ -1923,7 +1924,7 @@
           <div style="font-size:0.78rem; color:#94A3B8; margin:0 0 0.6rem 0;">New Year (1-Jan-2027) &mdash; the Nifty 50 stocks only. Stocks that are also in the Top 50 list carry exactly that list's window, dates and figures; the rest use their own best window from the all-F&amp;O scan (all available history, at least 12 years).</div>
           <div class="table-container">
             <table id="ny-nifty-table">
-              <thead><tr><th>Rank</th><th>Symbol</th><th>Company</th><th>Direction</th><th>Window</th><th>Entry Date (09:20 AM)</th><th>Exit Date (03:15 PM)</th><th>Win Rate (net)</th><th>Avg Ret</th><th>Total PnL (₹)</th><th>Lot Size</th><th>Recommended Action</th></tr></thead>
+              <thead><tr><th>Rank</th><th>Symbol</th><th>Company</th><th>Direction</th><th>Window</th><th>Entry Date (09:20 AM)</th><th>Exit Date (03:15 PM)</th><th>Win Rate (net)</th><th>Walk-forward Win Rate</th><th>Avg Ret</th><th>Total PnL (₹)</th><th>Lot Size</th><th>Recommended Action</th></tr></thead>
               <tbody id="ny-nifty-tbody"></tbody>
             </table>
           </div>
@@ -1933,6 +1934,7 @@
           <div class="filter-bar" style="margin-bottom:0.6rem;">
             <input type="text" id="fo-h-search" class="search-input" placeholder="Search any F&amp;O symbol (218 stocks)..." oninput="renderFoHolidayTable()">
             <button id="fopill-all" class="filter-pill" onclick="setFoHolidayFilter('all', this)">All (218)</button>
+            <button id="fopill-today" class="filter-pill" style="display:none;" onclick="setFoHolidayFilter('today', this)">🔥 Triggers Today</button>
             <button id="fopill-nifty" class="filter-pill active" onclick="setFoHolidayFilter('nifty50', this)">🎯 Nifty 50 (50)</button>
             <button id="fopill-nonnifty" class="filter-pill" onclick="setFoHolidayFilter('nonnifty', this)">Non-Nifty F&amp;O (168)</button>
             <button id="fopill-long" class="filter-pill" onclick="setFoHolidayFilter('LONG', this)">🟢 LONG</button>
@@ -1954,6 +1956,7 @@
                   <th class="fo-date-col" style="display:none;">Entry Date (09:20 AM)</th>
                   <th class="fo-date-col" style="display:none;">Exit Date (03:15 PM)</th>
                   <th>Win Rate</th>
+                  <th class="fo-wf-col" style="display:none;">Walk-forward Win Rate</th>
                   <th>Total PnL (₹)</th>
                   <th>Lot Size</th>
                   <th>Recommended Action</th>
@@ -4242,15 +4245,16 @@
           <td>${long ? '<span class="badge-long">▲ LONG</span>' : '<span class="badge-short">▼ SHORT</span>'}</td>
           <td><span class="window-pill">${s.window}</span></td>
           ${foNyDateCells(s)}
-          <td><strong style="color:${wr >= 80 ? '#FBBF24' : '#E2E8F0'}">${wr.toFixed(1)}%</strong>${s.wfN ? `<br><small style="color:#94A3B8;">walk-fwd ${Number(s.wfWr).toFixed(0)}%</small>` : ''}</td>
+          <td><strong style="color:${wr >= 80 ? '#FBBF24' : '#E2E8F0'}">${wr.toFixed(1)}%</strong></td>
+          <td>${s.wfN ? `<strong style="color:${Number(s.wfWr) >= 80 ? '#FBBF24' : '#E2E8F0'}">${Number(s.wfWr).toFixed(0)}%</strong><br><small style="color:#94A3B8;">${s.wfN} yrs tested</small>` : '<span style="color:#64748B;">—</span>'}</td>
           <td style="color:${(s.avg || 0) >= 0 ? '#34D399' : '#F87171'}">${s.avg === null || s.avg === undefined ? '—' : (s.avg >= 0 ? '+' : '') + Number(s.avg).toFixed(2) + '%'}</td>
           <td style="color:${pnl >= 0 ? '#34D399' : '#F87171'}">${s.total_4y_pnl === null ? '—' : (pnl >= 0 ? '+' : '') + '₹' + Math.round(pnl).toLocaleString('en-IN')}</td>
           <td style="color:#94A3B8">${Number(s.lot_size || 0).toLocaleString('en-IN')}</td>
           <td>${long ? '<span class="action-tag action-buy-call">BUY CALL (Risk Capped)</span>' : '<span class="action-tag action-buy-put">BUY PUT (Risk Capped)</span>'}</td></tr>`;
       }).join('') + (holWrMin > 0 || holWfMin > 0 ? '' : none.map(s => `<tr style="opacity:0.7;"><td>—</td><td><strong>${s.symbol}</strong></td><td style="color:#CBD5E1">${s.name || ''}</td>
-          <td><span style="color:#94A3B8;font-weight:700;">NO CALL</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td style="color:#94A3B8">${Number(s.lot_size || 0).toLocaleString('en-IN')}</td>
+          <td><span style="color:#94A3B8;font-weight:700;">NO CALL</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td style="color:#94A3B8">${Number(s.lot_size || 0).toLocaleString('en-IN')}</td>
           <td style="color:#94A3B8">${s.tie ? 'No clear side (long and short tie)' : 'Insufficient history'}</td></tr>`).join(''))
-        || '<tr><td colspan="12" style="text-align:center; color:#94A3B8; padding:1rem;">No Nifty 50 stocks match this filter.</td></tr>';
+        || '<tr><td colspan="13" style="text-align:center; color:#94A3B8; padding:1rem;">No Nifty 50 stocks match this filter.</td></tr>';
     }
 
     async function loadHolidaysDataset() {
@@ -4264,7 +4268,7 @@
 
     function setFoHolidayFilter(f, el) {
       currentFoHolidayFilter = f;
-      document.querySelectorAll('#fopill-all,#fopill-nifty,#fopill-nonnifty,#fopill-long,#fopill-short').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#fopill-all,#fopill-today,#fopill-nifty,#fopill-nonnifty,#fopill-long,#fopill-short').forEach(b => b.classList.remove('active'));
       if (el) el.classList.add('active');
       renderFoHolidayTable();
     }
@@ -4422,10 +4426,21 @@
       let n = 0; rows.filter(r => !r.inList && !r.noGrid).sort((a, b) => a.rank - b.rank).forEach(r => { r.rank = 50 + (++n); });
       return rows;
     }
+    // entry / exit cells with the same triggers as the Top 50 list: TODAY, TOMORROW, ACTIVE (entry passed), then the plain dates
+    function foNyDiff(dateStr) {
+      const d = parseEventDate(dateStr); if (!d) return 999;
+      const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((d - today) / 86400000);
+    }
     function foNyDateCells(s) {
-      const cell = d => '<td class="fo-date-col"><strong>' + String(d).replace(/\s*\(/, '</strong><br><small style="color:#94A3B8;">(').replace(/\)$/, ')') + '</small></td>';
-      return cell(s.entry_str).replace('</small></td>', '</small><br><small style="color:#38BDF8;">⏰ 09:20 AM</small></td>')
-           + cell(s.exit_str).replace('</small></td>', '</small><br><small style="color:#38BDF8;">⏰ 03:15 PM</small></td>');
+      const dE = foNyDiff(s.entry_str), dX = foNyDiff(s.exit_str), xD = parseEventDate(s.exit_str);
+      let en;
+      if (dE === 0) en = `<span class="date-badge" style="color:#F59E0B; font-weight:800; border-color:#F59E0B;">🔥 TODAY: ${s.entry_str}<br><small style="color:#FBBF24; font-weight:700;">⏰ 09:20 AM ENTRY</small></span>`;
+      else if (dE === 1) en = `<span class="date-badge" style="color:#EF4444; font-weight:800; border-color:#EF4444;">🚨 TOMORROW: ${s.entry_str}<br><small style="color:#F87171; font-weight:700;">⏰ 09:20 AM ENTRY</small></span>`;
+      else if (dE < 0 && dX >= 0) en = `<span class="date-badge" style="color:#34D399; font-weight:700; border-color:#34D399;">🟢 ACTIVE (${s.entry_str})<br><small style="color:#34D399;">⏰ Entry Passed</small></span>`;
+      else en = `<span class="date-badge date-confirmed">${s.entry_str}<br><small style="color:#60A5FA; font-size:0.7rem; font-weight:700;">⏰ 09:20 AM</small></span>`;
+      const ex = `<span class="date-badge">${s.exit_str}<br><small style="color:#94A3B8; font-size:0.7rem;">⏰ 03:15 PM</small></span>${typeof exitAlertBadge === 'function' ? exitAlertBadge(xD) : ''}`;
+      return '<td class="fo-date-col">' + en + '</td><td class="fo-date-col">' + ex + '</td>';
     }
 
     // Christmas figures on all available years, minimum 4 (build_christmas_fo_allyears.py): entry on the labelled T-n day, current lot sizes.
@@ -4501,8 +4516,11 @@
       if (ny) {
         const set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
         const nN = list.filter(x => x.is_nifty50 === 'YES').length;
+        const nT = list.filter(x => !x.noGrid && foNyDiff(x.entry_str) === 0).length, tp = document.getElementById('fopill-today');
+        if (tp) { tp.style.display = ''; tp.textContent = '🔥 Triggers Today (' + nT + ')'; }
         set('fopill-all', 'All (' + list.length + ')'); set('fopill-nifty', '🎯 Nifty 50 (' + nN + ')'); set('fopill-nonnifty', 'Non-Nifty F&O (' + (list.length - nN) + ')');
       }
+      if (!ny) { const tp = document.getElementById('fopill-today'); if (tp) tp.style.display = 'none'; if (currentFoHolidayFilter === 'today') { currentFoHolidayFilter = 'all'; document.querySelectorAll('#fopill-all').forEach(b => b.classList.add('active')); } }
       const q = (document.getElementById('fo-h-search')?.value || '').toUpperCase();
       const xmas = wantId === 'christmas';
       // Christmas has ONE list and ONE order: the two ranking buttons are hidden and "Top 50" replaces them.
@@ -4523,6 +4541,7 @@
         if (xmas && foTop50Only && !top50.has(s.symbol)) return false;
         const n50 = String(s.is_nifty50 || '').toUpperCase() === 'YES';
         const dir = String(s.direction || '').toUpperCase();
+        if (currentFoHolidayFilter === 'today' && (s.noGrid || foNyDiff(s.entry_str) !== 0)) return false;
         if (currentFoHolidayFilter === 'nifty50' && !n50) return false;
         if (currentFoHolidayFilter === 'nonnifty' && n50) return false;
         if (currentFoHolidayFilter === 'LONG' && !dir.includes('LONG')) return false;
@@ -4545,7 +4564,7 @@
       tbody.innerHTML = rows.map((s, idx) => {
         if (s.noGrid) return `<tr style="opacity:0.7;"><td>—</td><td><strong>${s.symbol}</strong></td><td style="color:#CBD5E1">${s.name || ''}</td><td>${niftyBadge(s.symbol)}</td>
           <td><span style="color:#94A3B8;font-weight:700;">NO CALL</span></td><td>—</td><td class="fo-date-col">—</td><td class="fo-date-col">—</td>
-          <td>—</td><td>—</td><td style="color:#94A3B8">${Number(s.lot_size || 0).toLocaleString('en-IN')}</td><td style="color:#94A3B8">${s.tie ? 'No clear side (long and short tie)' : 'Insufficient history'}</td></tr>`;
+          <td>—</td><td class="fo-wf-col">—</td><td>—</td><td style="color:#94A3B8">${Number(s.lot_size || 0).toLocaleString('en-IN')}</td><td style="color:#94A3B8">${s.tie ? 'No clear side (long and short tie)' : 'Insufficient history'}</td></tr>`;
         const dir = String(s.direction || '').toUpperCase();
         const dirBadge = dir.includes('LONG') ? `<span class="badge-long">▲ LONG</span>` : `<span class="badge-short">▼ SHORT</span>`;
         const rankLabel = s.grid8 ? '—' : (currentFoHolidaySort === 'winrate' && !xmas ? idx + 1 : (s.rank || ''));
@@ -4568,13 +4587,15 @@
           <td>${dirBadge}</td>
           <td><span class="window-pill">${win}</span></td>
           ${s.entry_str ? foNyDateCells(s) : foXmasDateCells(win)}
-          <td><strong style="color:${wr >= 80 ? '#FBBF24' : '#E2E8F0'}">${s.win_rate === null ? '—' : wr.toFixed(1) + '%'}</strong>${wrYrs}</td>
+          <td><strong style="color:${wr >= 80 ? '#FBBF24' : '#E2E8F0'}">${s.win_rate === null ? '—' : wr.toFixed(1) + '%'}</strong>${ny ? '' : wrYrs}</td>
+          <td class="fo-wf-col">${s.wfN ? `<strong style="color:${Number(s.wfWr) >= 80 ? '#FBBF24' : '#E2E8F0'}">${Number(s.wfWr).toFixed(0)}%</strong><br><small style="color:#94A3B8;">${s.wfN} yrs tested</small>` : '<span style="color:#64748B;">—</span>'}</td>
           <td style="color:${pnl >= 0 ? '#34D399' : '#F87171'}">${(s.grid8 || s.total_4y_pnl === null) ? '—' : (pnl >= 0 ? '+' : '') + '₹' + Math.round(pnl).toLocaleString('en-IN')}</td>
           <td style="color:#94A3B8">${Number(s.lot_size || 0).toLocaleString('en-IN')}</td>
           <td>${action}</td>
         </tr>`;
       }).join('');
       document.querySelectorAll('#fo-holiday-table .fo-date-col').forEach(c => { c.style.display = (xmas || ny) ? '' : 'none'; });
+      document.querySelectorAll('#fo-holiday-table .fo-wf-col').forEach(c => { c.style.display = (xmas || ny) ? '' : 'none'; });
     }
 
     let HOLBT_DATA = null;
@@ -4707,6 +4728,7 @@
           <td>${enDateBadge}</td>
           <td>${exDateBadge}</td>
           <td><strong style="color:${wrVal >= 80 ? '#FBBF24' : '#E2E8F0'}">${wrVal.toFixed(1)}%</strong>${(s.wf_oos_win_rate !== null && s.wf_oos_win_rate !== undefined) ? `<br><small style="color:#94A3B8;" title="Walk-forward out-of-sample: window chosen only from earlier years">OOS ${Number(s.wf_oos_win_rate).toFixed(0)}% (${s.wf_oos_trades}y)</small>` : ''}</td>
+          <td style="${hasWf ? '' : 'display:none;'}">${(s.wf_oos_win_rate !== null && s.wf_oos_win_rate !== undefined) ? `<strong style="color:${Number(s.wf_oos_win_rate) >= 80 ? '#FBBF24' : '#E2E8F0'}">${Number(s.wf_oos_win_rate).toFixed(0)}%</strong><br><small style="color:#94A3B8;">${s.wf_oos_trades || ''} yrs tested</small>` : '<span style="color:#64748B;">—</span>'}</td>
           <td style="color:${retVal > 0 ? '#34D399' : '#F87171'}">${retVal > 0 ? '+' : ''}${retVal.toFixed(2)}%</td>
           <td style="color:#94A3B8">${Number(s.lot).toLocaleString()}</td>
           <td>${actionTag}</td>
@@ -4715,6 +4737,7 @@
         tbody.appendChild(tr);
       });
       const _thw = document.getElementById('h-th-wr'), _thr = document.getElementById('h-th-ret');
+      const _thwf = document.getElementById('h-th-wf'); if (_thwf) _thwf.style.display = hasWf ? '' : 'none';
       if (_thw) _thw.textContent = (h.hist_years || 19) + 'Y Win Rate' + (h.hist_years ? ' (net)' : '');
       if (_thr) _thr.textContent = (h.hist_years || 19) + 'Y Avg Ret';
       updateHolidayFilterPills(h);
