@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   
   <!-- Standalone Data Bundles (Guarantees 100% offline & file:// protocol execution) -->
-  <script src="dashboard_data/event_dashboard_data.js?v=q3fy27b-20261231"></script>
+  <script src="dashboard_data/event_dashboard_data.js?v=q3fy27c-20261231"></script>
   <script src="dashboard_data/fo_stocks_211.js"></script>
   <script src="dashboard_data/nifty_futures_holiday_behaviour.js"></script>
   <script src="dashboard_data/rbi_policy_behaviour.js"></script>
@@ -3691,7 +3691,7 @@
       q.stocks.forEach((s, idx) => {
         const isBuy = s.direction === 'LONG';
         if (currentEquityFilter === 'BUY' && !isBuy) return;
-        if (currentEquityFilter === 'EXIT' && isBuy) return;
+        if (currentEquityFilter === 'EXIT' && (isBuy || s.hide_direction)) return;
         if (currentEquityFilter === 'confirmed' && !s.announced) return;
         const selectedSec = document.getElementById('eq-sector-filter')?.value || 'ALL';
         if (selectedSec !== 'ALL' && s.sector !== selectedSec) return;
@@ -3702,11 +3702,11 @@
         tr.style.cursor = 'pointer';
         tr.onclick = () => openStockModal(s, 'equity');
 
-        const signalBadge = isBuy
+        const signalBadge = s.hide_direction ? '' : isBuy
           ? `<span class="badge-long">🟢 DELIVERY BUY</span>`
           : `<span class="badge-short">🔴 CASH EXIT / AVOID</span>`;
 
-        const actionTag = isBuy
+        const actionTag = s.hide_direction ? '' : isBuy
           ? `<span class="action-tag action-buy-cnc">BUY DELIVERY (CNC)</span>`
           : `<span class="action-tag action-exit-cash">BOOK PROFIT / DEFENSIVE</span>`;
 
@@ -4044,7 +4044,7 @@
         tr.style.cursor = 'pointer';
         tr.onclick = () => openStockModal(s, 'quarter');
 
-        const dirBadge = s.direction === 'LONG'
+        const dirBadge = s.hide_direction ? '' : s.direction === 'LONG'
           ? `<span class="badge-long">▲ LONG</span>`
           : `<span class="badge-short">▼ SHORT</span>`;
         const winPill = s.window || `T-${s.lead || 2} to T+${s.hold || 4}`;
@@ -4145,7 +4145,7 @@
         tr.style.cursor = 'pointer';
         tr.onclick = () => openStockModal(s, 'quarter');
 
-        const dirBadge = s.direction === 'LONG'
+        const dirBadge = s.hide_direction ? '' : s.direction === 'LONG'
           ? `<span class="badge-long">▲ LONG</span>`
           : s.direction === 'SHORT'
           ? `<span class="badge-short">▼ SHORT</span>`
@@ -4172,7 +4172,7 @@
           ? `₹${Number(s.exit_px).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`
           : `<span style="color:#94A3B8; font-size:0.8rem; font-weight:600;">— (Pending)</span>`;
 
-        const actionTag = s.direction === 'LONG'
+        const actionTag = s.hide_direction ? '' : s.direction === 'LONG'
           ? `<span class="action-tag action-buy-call">BUY CALL / LONG FUT</span>`
           : `<span class="action-tag action-buy-put">BUY PUT / SHORT FUT</span>`;
 
@@ -6353,7 +6353,7 @@
 
       title.innerHTML = `${stock.symbol} &mdash; ${stock.name}`;
       
-      if (type === 'equity') {
+      if (type === 'equity' && !stock.hide_direction) {
         const isBuy = stock.direction === 'LONG';
         const dirColor = isBuy ? '#34D399' : '#FBBF24';
         const actionHeader = isBuy ? 'CASH DELIVERY BUY (CNC)' : 'DEFENSIVE CASH EXIT / CAPITAL PROTECTION';
@@ -6468,13 +6468,13 @@
       }
       
       const dirColor = stock.direction === 'LONG' ? '#34D399' : '#F87171';
-      const actionText = stock.direction === 'LONG' ? 'BUY October ATM/ITM Call Option' : 'BUY October ATM/ITM Put Option';
+      const actionText = stock.direction === 'LONG' ? 'BUY ATM/ITM Call Option' : 'BUY ATM/ITM Put Option';
 
       body.innerHTML = `
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
           <div style="background:var(--surface-light); padding:1rem; border-radius:8px;">
             <div style="font-size:0.75rem; color:var(--text-muted);">RECOMMENDED DIRECTION</div>
-            <div style="font-size:1.25rem; font-weight:800; color:${dirColor}">${stock.direction}</div>
+            <div style="font-size:1.25rem; font-weight:800; color:${dirColor}">${stock.hide_direction ? '—' : stock.direction}</div>
           </div>
           <div style="background:var(--surface-light); padding:1rem; border-radius:8px;">
             <div style="font-size:0.75rem; color:var(--text-muted);">POSITION WINDOW</div>
@@ -6493,7 +6493,7 @@
           <p><strong>🛡️ Required SPAN Margin:</strong> ₹${Number(stock.margin || 0).toLocaleString('en-IN')}</p>
         </div>
 
-        <div style="background:${stock.direction === 'LONG' ? 'var(--long-bg)' : 'var(--short-bg)'}; border:1px solid ${dirColor}; padding:1rem; border-radius:8px;">
+        <div style="${stock.hide_direction ? 'display:none;' : ''}background:${stock.direction === 'LONG' ? 'var(--long-bg)' : 'var(--short-bg)'}; border:1px solid ${dirColor}; padding:1rem; border-radius:8px;">
           <div style="font-weight:700; color:${dirColor}; margin-bottom:0.25rem;">Real Fund Execution Rule:</div>
           <div style="font-size:0.85rem; color:#FFF;">
             Place order at <strong>09:20 AM</strong> on Entry Date.<br>
