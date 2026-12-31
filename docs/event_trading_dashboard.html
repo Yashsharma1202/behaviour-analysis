@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   
   <!-- Standalone Data Bundles (Guarantees 100% offline & file:// protocol execution) -->
-  <script src="dashboard_data/event_dashboard_data.js?v=q3fy27-20261231"></script>
+  <script src="dashboard_data/event_dashboard_data.js?v=q3fy27b-20261231"></script>
   <script src="dashboard_data/fo_stocks_211.js"></script>
   <script src="dashboard_data/nifty_futures_holiday_behaviour.js"></script>
   <script src="dashboard_data/rbi_policy_behaviour.js"></script>
@@ -1309,7 +1309,7 @@
                 <td><strong style="color:#FFF;">Q3 FY 2026-27 (Oct - Dec 2026 Results)</strong></td>
                 <td>January 2027 – February 2027</td>
                 <td><span class="badge-active" style="padding:0.25rem 0.6rem; border-radius:4px;">UPCOMING &bull; 15/50 DATES OUT</span></td>
-                <td><span class="badge-short">20 SHORT</span> / <span class="badge-long">30 LONG</span></td>
+                <td></td>
                 <td><span style="color:#94A3B8; font-weight:600; font-size:0.8rem;">— (Win Rate to Come)</span></td>
                 <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY27_Q3', this.closest('tr'))">✓ Loaded Below</button></td>
               </tr>
@@ -1565,7 +1565,7 @@
                 <td><strong style="color:#FFF;">Q3 FY 2026-27 (Oct - Dec 2026 Results)</strong></td>
                 <td>January 2027 – February 2027</td>
                 <td><span class="badge-active" style="padding:0.25rem 0.6rem; border-radius:4px;">UPCOMING &bull; 15/50 DATES OUT</span></td>
-                <td><span class="badge-long">30 Delivery BUYS</span> / <span class="badge-short">20 Cash EXITS</span></td>
+                <td></td>
                 <td><span style="color:#94A3B8; font-weight:600; font-size:0.8rem;">— (Win Rate to Come)</span></td>
                 <td><button class="btn-select-event" onclick="event.stopPropagation(); selectEquityQuarterRow('FY27_Q3', this.closest('tr'))">✓ Loaded Below</button></td>
               </tr>
@@ -3227,7 +3227,7 @@
         const scopeNote = (extras.length > 0)
           ? ` <span style="font-size:0.62rem; color:#94A3B8;">(Nifty 50 + ${extras.length}: ${extras.join(', ')})</span>`
           : '';
-        cells[4].innerHTML = `<span class="badge-short">${shortN} SHORT</span> / <span class="badge-long">${longN} LONG</span>${scopeNote}`;
+        cells[4].innerHTML = q.hide_bias ? '' : `<span class="badge-short">${shortN} SHORT</span> / <span class="badge-long">${longN} LONG</span>${scopeNote}`;
 
         // Prefer the realised quarter win rate from the delivered 12-Quarter Combined Best 1-Lot report
         // (wins / trades); fall back to the older per-stock average only when the report has no figure.
@@ -6063,7 +6063,7 @@
               <td>${stBadge}</td>
               <td><strong style="color:${wrColor}; font-size:1.05rem;">${isNaN(parseFloat(q.win_rate_avg)) ? '—' : q.win_rate_avg + '%'}</strong></td>
               <td><span style="color:${pnlColor}; font-weight:600;">${pnlFormatted}</span></td>
-              <td><span class="badge" style="background:${q.bias==='BULLISH'?'rgba(16,185,129,0.15)':'rgba(239,68,68,0.15)'}; color:${q.bias==='BULLISH'?'#10B981':'#EF4444'}; font-weight:700;">${q.bias || 'NEUTRAL'}</span></td>
+              <td><span class="badge" style="background:${q.bias==='BULLISH'?'rgba(16,185,129,0.15)':'rgba(239,68,68,0.15)'}; color:${q.bias==='BULLISH'?'#10B981':'#EF4444'}; font-weight:700;">${q.hide_bias ? '' : (q.bias || 'NEUTRAL')}</span></td>
             </tr>
           `;
         });
