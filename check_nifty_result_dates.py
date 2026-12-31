@@ -64,7 +64,7 @@ for sym in sorted(stocks):
     for b in bm:
         dt = pd.to_datetime(b.get("bm_date"), format="%d-%b-%Y", errors="coerce")
         txt = ((b.get("bm_purpose") or "") + " " + (b.get("bm_desc") or "")).lower()
-        if pd.isna(dt) or dt < pd.Timestamp("2026-09-25"): continue
+        if pd.isna(dt) or dt < pd.Timestamp("2026-12-15"): continue
         if "financial result" in txt or "unaudited" in txt or "audited" in txt: cand.append((dt, b.get("bm_timestamp", ""), b.get("attachment", "")))
     if cand:
         dt, ts, att = min(cand); found[sym] = (dt, ts, att)

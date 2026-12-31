@@ -133,7 +133,7 @@ def sync_feeds():
                 is_dividend = "dividend" in purp.lower() or "dividend" in desc.lower()
 
                 # Track confirmed earnings dates for Nifty 50 and F&O
-                if is_result and sym and dt_val >= pd.to_datetime("2026-10-01"):
+                if is_result and sym and dt_val >= pd.to_datetime("2026-12-15"):
                     announced_results_map[sym] = dt_str
 
                 status_label = "CONFIRMED"
@@ -178,7 +178,7 @@ def sync_feeds():
                     is_result = "result" in purp.lower() or "financial" in purp.lower()
                     is_dividend = "dividend" in purp.lower()
 
-                    if is_result and sym and dt_val >= pd.to_datetime("2026-10-01"):
+                    if is_result and sym and dt_val >= pd.to_datetime("2026-12-15"):
                         announced_results_map[sym] = dt_str
 
                     upcoming_bm_list.append({

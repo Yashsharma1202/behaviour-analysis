@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   
   <!-- Standalone Data Bundles (Guarantees 100% offline & file:// protocol execution) -->
-  <script src="dashboard_data/event_dashboard_data.js?v=q2fy27-20261231"></script>
+  <script src="dashboard_data/event_dashboard_data.js?v=q3fy27-20261231"></script>
   <script src="dashboard_data/fo_stocks_211.js"></script>
   <script src="dashboard_data/nifty_futures_holiday_behaviour.js"></script>
   <script src="dashboard_data/rbi_policy_behaviour.js"></script>
@@ -741,8 +741,8 @@
       <span id="ticker-next-trigger"><strong>2-Oct Gandhi Jayanti Playbook</strong>: Position taking window in progress</span>
     </div>
     <div class="ticker-item">
-      <span class="ticker-tag" style="background:#059669">Q2 Earnings</span>
-      <span id="ticker-q3-trigger">Q2 FY27 completed: <strong>32 wins / 19 losses</strong> &bull; booked <strong>+₹10.53 L</strong></span>
+      <span class="ticker-tag" style="background:#059669">Q3 Earnings</span>
+      <span id="ticker-q3-trigger">First Q3 FY27 entries: <strong>HCLTECH (LONG), INFY (SHORT)</strong> on <strong>01-Jan-2027</strong></span>
     </div>
     <div class="ticker-item" style="cursor:pointer;" onclick="switchTab('rbi')">
       <span class="ticker-tag" style="background:#0284C7">RBI Policy</span>
@@ -1132,7 +1132,7 @@
       <!-- Alerts sub-tabs: Quarterly / Holiday Events -->
       <div class="tabs-nav" style="grid-template-columns: repeat(auto-fit, minmax(180px, 220px)); margin-bottom: 1rem;">
         <button class="tab-btn active" id="alerts-subtab-btn-quarterly" onclick="switchAlertsSubtab('quarterly')">
-          <span>📊 Quarterly (FY27_Q2)</span>
+          <span>📊 Quarterly (FY27_Q3)</span>
         </button>
         <button class="tab-btn" id="alerts-subtab-btn-holiday" onclick="switchAlertsSubtab('holiday')" style="background:rgba(16,185,129,0.08); border-top:2px solid #10B981;">
           <span>🏖️ Holiday Events</span>
@@ -1148,7 +1148,7 @@
       <div id="alerts-subtab-quarterly">
         <div class="card" style="padding: 1rem 1.15rem; margin-bottom: 1.25rem;">
           <div class="card-title-group" style="margin-bottom: 0.85rem;">
-            <h2>🔔 Entry / Exit Alerts &mdash; FY27_Q2</h2>
+            <h2>🔔 Entry / Exit Alerts &mdash; FY27_Q3</h2>
             <p>All announced stocks for the active quarter, sorted by entry date (soonest first). Unannounced ("Yet to come") stocks are listed last.</p>
           </div>
           <div class="table-container">
@@ -1305,121 +1305,130 @@
             </thead>
             <tbody>
               <tr class="event-master-row selected" id="qrow-FY27_Q3" onclick="selectQuarterRow('FY27_Q3', this)">
-                <td><span class="window-pill" style="color:#60A5FA;">FY27_Q2</span></td>
+                <td><span class="window-pill" style="color:#60A5FA;">FY27_Q3</span></td>
+                <td><strong style="color:#FFF;">Q3 FY 2026-27 (Oct - Dec 2026 Results)</strong></td>
+                <td>January 2027 – February 2027</td>
+                <td><span class="badge-active" style="padding:0.25rem 0.6rem; border-radius:4px;">UPCOMING &bull; 15/50 DATES OUT</span></td>
+                <td><span class="badge-short">20 SHORT</span> / <span class="badge-long">30 LONG</span></td>
+                <td><span style="color:#94A3B8; font-weight:600; font-size:0.8rem;">— (Win Rate to Come)</span></td>
+                <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY27_Q3', this.closest('tr'))">✓ Loaded Below</button></td>
+              </tr>
+              <tr class="event-master-row" id="qrow-FY27_Q2" onclick="selectQuarterRow('FY27_Q2', this)">
+                <td><span class="window-pill" style="">FY27_Q2</span></td>
                 <td><strong style="color:#FFF;">Q2 FY 2026-27 (Jul - Sep 2026 Results)</strong></td>
                 <td>October 2026 - November 2026</td>
                 <td><span class="badge-active" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED &bull; ACTUAL RESULTS</span></td>
                 <td><span class="badge-short">28 SHORT</span> / <span class="badge-long">22 LONG</span></td>
                 <td><strong style="color:#FBBF24;">62.75%</strong></td>
-                <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY27_Q3', this.closest('tr'))">✓ Loaded Below</button></td>
-              </tr>
-              <tr class="event-master-row" id="qrow-FY27_Q2" onclick="selectQuarterRow('FY27_Q2', this)">
-                <td><span class="window-pill">JUL-AUG 26</span></td>
-                <td><strong style="color:#FFF;">Jul - Aug 2026 Results Season</strong></td>
-                <td>July 2026 – August 2026</td>
-                <td><span class="badge-urgent" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED OUT-OF-SAMPLE</span></td>
-                <td><span class="badge-short">20 SHORT</span> / <span class="badge-long">30 LONG</span></td>
-                <td><strong style="color:#FBBF24;">86.00%</strong></td>
                 <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY27_Q2', this.closest('tr'))">View Performance</button></td>
               </tr>
               <tr class="event-master-row" id="qrow-FY27_Q1" onclick="selectQuarterRow('FY27_Q1', this)">
                 <td><span class="window-pill">FY27_Q1</span></td>
                 <td><strong style="color:#FFF;">Q1 FY 2026-27 (Apr - Jun 2026 Results)</strong></td>
-                <td>April 2026 – May 2026</td>
+                <td>July 2026 – August 2026</td>
                 <td><span class="badge-urgent" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED OUT-OF-SAMPLE</span></td>
-                <td><span class="badge-short">28 SHORT</span> / <span class="badge-long">22 LONG</span></td>
-                <td><strong style="color:#FBBF24;">60.00%</strong></td>
+                <td><span class="badge-short">20 SHORT</span> / <span class="badge-long">30 LONG</span></td>
+                <td><strong style="color:#FBBF24;">86.00%</strong></td>
                 <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY27_Q1', this.closest('tr'))">View Performance</button></td>
               </tr>
               <tr class="event-master-row" id="qrow-FY26_Q4" onclick="selectQuarterRow('FY26_Q4', this)">
                 <td><span class="window-pill">FY26_Q4</span></td>
                 <td><strong style="color:#FFF;">Q4 FY 2025-26 (Jan - Mar 2026 Results)</strong></td>
-                <td>January 2026 – February 2026</td>
+                <td>April 2026 – May 2026</td>
                 <td><span class="badge-urgent" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED OUT-OF-SAMPLE</span></td>
-                <td><span class="badge-short">30 SHORT</span> / <span class="badge-long">20 LONG</span></td>
-                <td><strong style="color:#FBBF24;">72.00%</strong></td>
+                <td><span class="badge-short">28 SHORT</span> / <span class="badge-long">22 LONG</span></td>
+                <td><strong style="color:#FBBF24;">60.00%</strong></td>
                 <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY26_Q4', this.closest('tr'))">View Performance</button></td>
               </tr>
               <tr class="event-master-row" id="qrow-FY26_Q3" onclick="selectQuarterRow('FY26_Q3', this)">
                 <td><span class="window-pill">FY26_Q3</span></td>
                 <td><strong style="color:#FFF;">Q3 FY 2025-26 (Oct - Dec 2025 Results)</strong></td>
-                <td>October 2025 – November 2025</td>
-                <td><span class="badge-count" style="padding:0.25rem 0.6rem; border-radius:4px;">BENCHMARK Q3 EARNINGS</span></td>
-                <td><span class="badge-short">32 SHORT</span> / <span class="badge-long">18 LONG</span></td>
-                <td><strong style="color:#FBBF24;">66.00%</strong></td>
-                <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY26_Q3', this.closest('tr'))">View Benchmark</button></td>
+                <td>January 2026 – February 2026</td>
+                <td><span class="badge-urgent" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED OUT-OF-SAMPLE</span></td>
+                <td><span class="badge-short">30 SHORT</span> / <span class="badge-long">20 LONG</span></td>
+                <td><strong style="color:#FBBF24;">72.00%</strong></td>
+                <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY26_Q3', this.closest('tr'))">View Performance</button></td>
               </tr>
               <tr class="event-master-row" id="qrow-FY26_Q2" onclick="selectQuarterRow('FY26_Q2', this)">
                 <td><span class="window-pill">FY26_Q2</span></td>
                 <td><strong style="color:#FFF;">Q2 FY 2025-26 (Jul - Sep 2025 Results)</strong></td>
-                <td>July 2025 – August 2025</td>
-                <td><span class="badge-count" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED HISTORICAL</span></td>
-                <td><span class="badge-short">31 SHORT</span> / <span class="badge-long">18 LONG</span></td>
-                <td><strong style="color:#FBBF24;">55.10%</strong></td>
+                <td>October 2025 – November 2025</td>
+                <td><span class="badge-count" style="padding:0.25rem 0.6rem; border-radius:4px;">BENCHMARK Q2 EARNINGS</span></td>
+                <td><span class="badge-short">32 SHORT</span> / <span class="badge-long">18 LONG</span></td>
+                <td><strong style="color:#FBBF24;">66.00%</strong></td>
                 <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY26_Q2', this.closest('tr'))">View Benchmark</button></td>
               </tr>
               <tr class="event-master-row" id="qrow-FY26_Q1" onclick="selectQuarterRow('FY26_Q1', this)">
                 <td><span class="window-pill">FY26_Q1</span></td>
                 <td><strong style="color:#FFF;">Q1 FY 2025-26 (Apr - Jun 2025 Results)</strong></td>
-                <td>April 2025 – May 2025</td>
+                <td>July 2025 – August 2025</td>
                 <td><span class="badge-count" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED HISTORICAL</span></td>
-                <td><span class="badge-short">33 SHORT</span> / <span class="badge-long">17 LONG</span></td>
-                <td><strong style="color:#FBBF24;">64.00%</strong></td>
+                <td><span class="badge-short">31 SHORT</span> / <span class="badge-long">18 LONG</span></td>
+                <td><strong style="color:#FBBF24;">55.10%</strong></td>
                 <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY26_Q1', this.closest('tr'))">View Benchmark</button></td>
               </tr>
               <tr class="event-master-row" id="qrow-FY25_Q4" onclick="selectQuarterRow('FY25_Q4', this)">
                 <td><span class="window-pill">FY25_Q4</span></td>
                 <td><strong style="color:#FFF;">Q4 FY 2024-25 (Jan - Mar 2025 Results)</strong></td>
-                <td>January 2025 – February 2025</td>
+                <td>April 2025 – May 2025</td>
                 <td><span class="badge-count" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED HISTORICAL</span></td>
                 <td><span class="badge-short">33 SHORT</span> / <span class="badge-long">17 LONG</span></td>
-                <td><strong style="color:#FBBF24;">46.00%</strong></td>
+                <td><strong style="color:#FBBF24;">64.00%</strong></td>
                 <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY25_Q4', this.closest('tr'))">View Benchmark</button></td>
               </tr>
               <tr class="event-master-row" id="qrow-FY25_Q3" onclick="selectQuarterRow('FY25_Q3', this)">
                 <td><span class="window-pill">FY25_Q3</span></td>
                 <td><strong style="color:#FFF;">Q3 FY 2024-25 (Oct - Dec 2024 Results)</strong></td>
-                <td>October 2024 – November 2024</td>
+                <td>January 2025 – February 2025</td>
                 <td><span class="badge-count" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED HISTORICAL</span></td>
-                <td><span class="badge-short">29 SHORT</span> / <span class="badge-long">21 LONG</span></td>
-                <td><strong style="color:#FBBF24;">66.00%</strong></td>
+                <td><span class="badge-short">33 SHORT</span> / <span class="badge-long">17 LONG</span></td>
+                <td><strong style="color:#FBBF24;">46.00%</strong></td>
                 <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY25_Q3', this.closest('tr'))">View Benchmark</button></td>
               </tr>
               <tr class="event-master-row" id="qrow-FY25_Q2" onclick="selectQuarterRow('FY25_Q2', this)">
                 <td><span class="window-pill">FY25_Q2</span></td>
                 <td><strong style="color:#FFF;">Q2 FY 2024-25 (Jul - Sep 2024 Results)</strong></td>
-                <td>July 2024 – August 2024</td>
+                <td>October 2024 – November 2024</td>
                 <td><span class="badge-count" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED HISTORICAL</span></td>
-                <td><span class="badge-short">27 SHORT</span> / <span class="badge-long">23 LONG</span></td>
-                <td><strong style="color:#FBBF24;">68.00%</strong></td>
+                <td><span class="badge-short">29 SHORT</span> / <span class="badge-long">21 LONG</span></td>
+                <td><strong style="color:#FBBF24;">66.00%</strong></td>
                 <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY25_Q2', this.closest('tr'))">View Benchmark</button></td>
               </tr>
               <tr class="event-master-row" id="qrow-FY25_Q1" onclick="selectQuarterRow('FY25_Q1', this)">
                 <td><span class="window-pill">FY25_Q1</span></td>
                 <td><strong style="color:#FFF;">Q1 FY 2024-25 (Apr - Jun 2024 Results)</strong></td>
-                <td>April 2024 – May 2024</td>
+                <td>July 2024 – August 2024</td>
                 <td><span class="badge-count" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED HISTORICAL</span></td>
-                <td><span class="badge-short">30 SHORT</span> / <span class="badge-long">21 LONG</span></td>
-                <td><strong style="color:#FBBF24;">68.63%</strong></td>
+                <td><span class="badge-short">27 SHORT</span> / <span class="badge-long">23 LONG</span></td>
+                <td><strong style="color:#FBBF24;">68.00%</strong></td>
                 <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY25_Q1', this.closest('tr'))">View Benchmark</button></td>
               </tr>
               <tr class="event-master-row" id="qrow-FY24_Q4" onclick="selectQuarterRow('FY24_Q4', this)">
                 <td><span class="window-pill">FY24_Q4</span></td>
                 <td><strong style="color:#FFF;">Q4 FY 2023-24 (Jan - Mar 2024 Results)</strong></td>
-                <td>January 2024 – February 2024</td>
+                <td>April 2024 – May 2024</td>
                 <td><span class="badge-count" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED HISTORICAL</span></td>
-                <td><span class="badge-short">19 SHORT</span> / <span class="badge-long">32 LONG</span></td>
-                <td><strong style="color:#FBBF24;">96.08%</strong></td>
+                <td><span class="badge-short">30 SHORT</span> / <span class="badge-long">21 LONG</span></td>
+                <td><strong style="color:#FBBF24;">68.63%</strong></td>
                 <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY24_Q4', this.closest('tr'))">View Benchmark</button></td>
               </tr>
               <tr class="event-master-row" id="qrow-FY24_Q3" onclick="selectQuarterRow('FY24_Q3', this)">
                 <td><span class="window-pill">FY24_Q3</span></td>
                 <td><strong style="color:#FFF;">Q3 FY 2023-24 (Oct - Dec 2023 Results)</strong></td>
+                <td>January 2024 – February 2024</td>
+                <td><span class="badge-count" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED HISTORICAL</span></td>
+                <td><span class="badge-short">19 SHORT</span> / <span class="badge-long">32 LONG</span></td>
+                <td><strong style="color:#FBBF24;">96.08%</strong></td>
+                <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY24_Q3', this.closest('tr'))">View Benchmark</button></td>
+              </tr>
+              <tr class="event-master-row" id="qrow-FY24_Q2" onclick="selectQuarterRow('FY24_Q2', this)">
+                <td><span class="window-pill">FY24_Q2</span></td>
+                <td><strong style="color:#FFF;">Q2 FY 2023-24 (Jul - Sep 2023 Results)</strong></td>
                 <td>October 2023 – November 2023</td>
                 <td><span class="badge-count" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED HISTORICAL</span></td>
                 <td><span class="badge-short">23 SHORT</span> / <span class="badge-long">26 LONG</span></td>
                 <td><strong style="color:#FBBF24;">94.00%</strong></td>
-                <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY24_Q3', this.closest('tr'))">View Benchmark</button></td>
+                <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY24_Q2', this.closest('tr'))">View Benchmark</button></td>
               </tr>
             </tbody>
           </table>
@@ -1430,8 +1439,9 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title-group">
-            <h2 id="quarter-table-heading">Q2 FY 2026-27 Position Taking Windows &mdash; Futures (F&O)</h2>
+            <h2 id="quarter-table-heading">Q3 FY 2026-27 Position Taking Windows &mdash; Futures (F&O)</h2>
             <p>Futures lot-size contracts with ~20% SPAN margin and overnight LONG / SHORT capabilities.</p>
+            <p id="quarter-note" style="color:#FBBF24; max-width:900px;"></p>
           </div>
           
           <div class="filter-bar">
@@ -1551,13 +1561,22 @@
             </thead>
             <tbody>
               <tr class="event-master-row selected" id="eqrow-FY27_Q3" onclick="selectEquityQuarterRow('FY27_Q3', this)">
-                <td><span class="window-pill" style="color:#60A5FA;">FY27_Q2</span></td>
+                <td><span class="window-pill" style="color:#60A5FA;">FY27_Q3</span></td>
+                <td><strong style="color:#FFF;">Q3 FY 2026-27 (Oct - Dec 2026 Results)</strong></td>
+                <td>January 2027 – February 2027</td>
+                <td><span class="badge-active" style="padding:0.25rem 0.6rem; border-radius:4px;">UPCOMING &bull; 15/50 DATES OUT</span></td>
+                <td><span class="badge-long">30 Delivery BUYS</span> / <span class="badge-short">20 Cash EXITS</span></td>
+                <td><span style="color:#94A3B8; font-weight:600; font-size:0.8rem;">— (Win Rate to Come)</span></td>
+                <td><button class="btn-select-event" onclick="event.stopPropagation(); selectEquityQuarterRow('FY27_Q3', this.closest('tr'))">✓ Loaded Below</button></td>
+              </tr>
+              <tr class="event-master-row" id="eqrow-FY27_Q2" onclick="selectEquityQuarterRow('FY27_Q2', this)">
+                <td><span class="window-pill" style="">FY27_Q2</span></td>
                 <td><strong style="color:#FFF;">Q2 FY 2026-27 (Jul - Sep 2026 Results)</strong></td>
                 <td>October 2026 - November 2026</td>
                 <td><span class="badge-active" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED &bull; ACTUAL RESULTS</span></td>
                 <td><span class="badge-long">32 Delivery BUYS</span> / <span class="badge-short">19 Cash EXITS</span></td>
                 <td><strong style="color:#FBBF24;">62.75%</strong></td>
-                <td><button class="btn-select-event" onclick="event.stopPropagation(); selectEquityQuarterRow('FY27_Q3', this.closest('tr'))">✓ Loaded Below</button></td>
+                <td><button class="btn-select-event" onclick="event.stopPropagation(); selectEquityQuarterRow('FY27_Q2', this.closest('tr'))">View Performance</button></td>
               </tr>
               <tr class="event-master-row" id="eqrow-FY27_Q1" onclick="selectEquityQuarterRow('FY27_Q1', this)">
                 <td><span class="window-pill">FY27_Q1</span></td>
@@ -1676,7 +1695,7 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title-group">
-            <h2 id="equity-table-heading">Q2 FY 2026-27 Position Taking Windows &mdash; Cash Equity (Delivery)</h2>
+            <h2 id="equity-table-heading">Q3 FY 2026-27 Position Taking Windows &mdash; Cash Equity (Delivery)</h2>
             <p>Pure cash shares, zero leverage, Demat delivery (CNC). Scaled on ₹1,00,000 unit allocation.</p>
           </div>
           
@@ -2585,7 +2604,7 @@
         <!-- KPI 1: F&O Earnings -->
         <div class="kpi-card" style="border-top: 3px solid #3B82F6;">
           <div style="font-size:0.75rem; text-transform:uppercase; color:#94A3B8; font-weight:700; letter-spacing:0.5px;">📊 Futures & F&O Earnings</div>
-          <div style="font-size:1.8rem; font-weight:800; color:#38BDF8; margin: 4px 0;">69.7% <span style="font-size:0.85rem; font-weight:600; color:#10B981;">(86.0% Jul-Aug 2026)</span></div>
+          <div style="font-size:1.8rem; font-weight:800; color:#38BDF8; margin: 4px 0;">69.7% <span style="font-size:0.85rem; font-weight:600; color:#10B981;">(86.0% Q1 FY27)</span></div>
           <div style="font-size:0.75rem; color:#CBD5E1;">13 Quarters • 650 Stock Triggers</div>
           <div style="font-size:0.72rem; color:#10B981; margin-top:6px; font-weight:600;">+₹8.77M Cumulative Net Profit</div>
         </div>
@@ -2673,7 +2692,7 @@
                 <td><strong style="color:#60A5FA;">📊 Futures & F&O Earnings Cycles</strong></td>
                 <td>50 F&O Stock Derivatives</td>
                 <td>13 Quarters (650 Stock Events)</td>
-                <td><strong style="color:#60A5FA; font-size:1.05rem;">69.7%</strong> <span style="font-size:0.75rem; color:#10B981;">(86.0% Jul-Aug 2026)</span></td>
+                <td><strong style="color:#60A5FA; font-size:1.05rem;">69.7%</strong> <span style="font-size:0.75rem; color:#10B981;">(86.0% Q1 FY27)</span></td>
                 <td><strong style="color:#60A5FA;">2.10</strong></td>
                 <td>1 – 5 Days around Result</td>
                 <td>₹70,000 – ₹350,000</td>
@@ -2693,7 +2712,7 @@
           <div class="card-header">
             <div class="card-title-group">
               <h2>📊 13-Quarter Earnings Performance Breakdown</h2>
-              <p>Futures & F&O vs Spot Equity across all audited quarters (FY24_Q3 to FY27_Q2).</p>
+              <p>Futures & F&O vs Spot Equity across all audited quarters (FY24_Q2 to FY27_Q2).</p>
             </div>
           </div>
           <div class="table-container" style="max-height: 480px; overflow-y: auto;">
@@ -3263,7 +3282,7 @@
       }
 
       // --- Earnings / quarters (only announced positions with real dates) ---
-      (dd.quarters || []).forEach(q => {
+      (dd.quarters || []).filter(q => !q.superseded).forEach(q => {
         (q.stocks || []).forEach(s => {
           if (!s.announced || !isN50(s.symbol)) return;
           const en = rbiParseDMY(s.entry_date), ex = rbiParseDMY(s.exit_date);
@@ -3741,7 +3760,7 @@
           <td>${signalBadge}</td>
           <td><span class="window-pill">${winPill}</span></td>
           <td>${enDateStr}</td>
-          <td style="color:#60A5FA; font-weight:700; font-family:'JetBrains Mono';">₹${Number(s.entry_px || s.spot_ltp || 1000).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+          <td style="color:#60A5FA; font-weight:700; font-family:'JetBrains Mono';">₹${Number(s.entry_px || s.spot_ltp || 1000).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}${s.ref_price_date ? '<br><small style="color:#94A3B8; font-weight:600;">last close ' + s.ref_price_date + '</small>' : ''}</td>
           <td>${resDateStr}</td>
           <td>${exDateStr}</td>
           <td style="color:#34D399; font-weight:700; font-family:'JetBrains Mono';">${exPxStr}</td>
@@ -4059,6 +4078,7 @@
     function renderQuarterTable() {
       if (!dashboardData || !dashboardData.quarters) return;
       const q = dashboardData.quarters.find(x => x.q_code === currentQuarterCode) || dashboardData.quarters[0];
+      const qNote = document.getElementById('quarter-note'); if (qNote) qNote.textContent = q.note || '';
       const tbody = document.getElementById('quarter-tbody');
       if (!tbody || !q.stocks) return;
       tbody.innerHTML = '';
@@ -4176,7 +4196,7 @@
             const c = v >= 0 ? '#34D399' : '#EF4444';
             tillStr = `<span style="color:${c}; font-weight:700;">${v >= 0 ? '+' : ''}${v.toFixed(2)}%</span>`
               + `<div style="color:#64748B; font-size:0.62rem; font-weight:700;">✓ SQUARED OFF</div>`;
-          } else if (isAnnounced && entryPx > 0) {
+          } else if (isAnnounced && entryPx > 0 && !s.ref_price_date) {
             // Live open position — mark-to-market from entry to current price.
             const v = ((curPx - entryPx) / entryPx) * 100 * dirSign;
             const c = v >= 0 ? '#34D399' : '#EF4444';
@@ -4224,7 +4244,7 @@
           <td>${dirBadge}</td>
           <td><span class="window-pill">${winPill}</span></td>
           <td>${enDateStr}</td>
-          <td style="color:#60A5FA; font-weight:700; font-family:'JetBrains Mono';">₹${Number(s.entry_px || s.spot_ltp || 1000).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+          <td style="color:#60A5FA; font-weight:700; font-family:'JetBrains Mono';">₹${Number(s.entry_px || s.spot_ltp || 1000).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}${s.ref_price_date ? '<br><small style="color:#94A3B8; font-weight:600;">last close ' + s.ref_price_date + '</small>' : ''}</td>
           <td>${resDateStr}</td>
           <td>${exDateStr}</td>
           <td style="color:#34D399; font-weight:700; font-family:'JetBrains Mono';">${exPxStr}</td>
@@ -6013,10 +6033,10 @@
       const qTbody = document.getElementById('comparison-quarters-tbody');
       if (qTbody && d.quarters) {
         let html = '';
-        d.quarters.forEach(q => {
+        d.quarters.filter(q => !q.superseded).forEach(q => {
           let stBadge = '<span class="badge" style="background:#475569;color:#fff;">HISTORICAL</span>';
-          if (q.status && q.status.includes('ACTIVE')) {
-            stBadge = '<span class="badge badge-urgent">ACTIVE CURRENT</span>';
+          if (q.status && (q.status.includes('ACTIVE') || q.upcoming)) {
+            stBadge = '<span class="badge badge-urgent">' + (q.upcoming ? 'UPCOMING' : 'ACTIVE CURRENT') + '</span>';
           } else if (q.status && q.status.includes('OUT-OF-SAMPLE')) {
             stBadge = '<span class="badge badge-active">OUT-OF-SAMPLE</span>';
           }
@@ -6037,11 +6057,11 @@
           html += `
             <tr>
               <td>
-                <strong>${q.display_code || q.q_code}</strong><br/>
+                <strong>${q.q_code}</strong><br/>
                 <span style="font-size:0.75rem; color:var(--text-muted);">${(q.title || q.q_name || '').split('(')[0]}</span>
               </td>
               <td>${stBadge}</td>
-              <td><strong style="color:${wrColor}; font-size:1.05rem;">${q.win_rate_avg}%</strong></td>
+              <td><strong style="color:${wrColor}; font-size:1.05rem;">${isNaN(parseFloat(q.win_rate_avg)) ? '—' : q.win_rate_avg + '%'}</strong></td>
               <td><span style="color:${pnlColor}; font-weight:600;">${pnlFormatted}</span></td>
               <td><span class="badge" style="background:${q.bias==='BULLISH'?'rgba(16,185,129,0.15)':'rgba(239,68,68,0.15)'}; color:${q.bias==='BULLISH'?'#10B981':'#EF4444'}; font-weight:700;">${q.bias || 'NEUTRAL'}</span></td>
             </tr>
@@ -6509,9 +6529,10 @@
         qList = window.QUARTERS_DATASET;
       }
 
+      qList = qList.filter(q => !q.superseded && !q.upcoming);  // finished quarters only
       // 2. Ingest trade records from quarters
       qList.forEach(q => {
-        const qCode = q.display_code || q.q_code || q.code || '';
+        const qCode = q.q_code || q.code || '';
         const qName = q.q_name || q.title || qCode;
         const stocks = q.stocks || [];
         
@@ -6615,7 +6636,7 @@
               const exPx = Math.round(ltp * (1 + (dir === 'LONG' ? retPct : -retPct) / 100.0) * 100) / 100;
 
               stockTradesMap[sym].trades.push({
-                q_code: q.display_code || q.q_code || `Q${idx + 1}`,
+                q_code: q.q_code || `Q${idx + 1}`,
                 q_name: q.title || q.q_name || q.q_code,
                 result_date: q.period || 'Quarterly Window',
                 window: winStr,
