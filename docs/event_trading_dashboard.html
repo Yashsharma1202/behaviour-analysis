@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   
   <!-- Standalone Data Bundles (Guarantees 100% offline & file:// protocol execution) -->
-  <script src="dashboard_data/event_dashboard_data.js?v=ny8x8-20261222"></script>
+  <script src="dashboard_data/event_dashboard_data.js?v=q2fy27-20261231"></script>
   <script src="dashboard_data/fo_stocks_211.js"></script>
   <script src="dashboard_data/nifty_futures_holiday_behaviour.js"></script>
   <script src="dashboard_data/rbi_policy_behaviour.js"></script>
@@ -741,8 +741,8 @@
       <span id="ticker-next-trigger"><strong>2-Oct Gandhi Jayanti Playbook</strong>: Position taking window in progress</span>
     </div>
     <div class="ticker-item">
-      <span class="ticker-tag" style="background:#059669">Q3 Earnings</span>
-      <span id="ticker-q3-trigger">First Quarterly Trade: <strong>HCLTECH (LONG)</strong> on <strong>06-Oct-2026</strong></span>
+      <span class="ticker-tag" style="background:#059669">Q2 Earnings</span>
+      <span id="ticker-q3-trigger">Q2 FY27 completed: <strong>32 wins / 19 losses</strong> &bull; booked <strong>+₹10.53 L</strong></span>
     </div>
     <div class="ticker-item" style="cursor:pointer;" onclick="switchTab('rbi')">
       <span class="ticker-tag" style="background:#0284C7">RBI Policy</span>
@@ -1132,7 +1132,7 @@
       <!-- Alerts sub-tabs: Quarterly / Holiday Events -->
       <div class="tabs-nav" style="grid-template-columns: repeat(auto-fit, minmax(180px, 220px)); margin-bottom: 1rem;">
         <button class="tab-btn active" id="alerts-subtab-btn-quarterly" onclick="switchAlertsSubtab('quarterly')">
-          <span>📊 Quarterly (FY27_Q3)</span>
+          <span>📊 Quarterly (FY27_Q2)</span>
         </button>
         <button class="tab-btn" id="alerts-subtab-btn-holiday" onclick="switchAlertsSubtab('holiday')" style="background:rgba(16,185,129,0.08); border-top:2px solid #10B981;">
           <span>🏖️ Holiday Events</span>
@@ -1148,7 +1148,7 @@
       <div id="alerts-subtab-quarterly">
         <div class="card" style="padding: 1rem 1.15rem; margin-bottom: 1.25rem;">
           <div class="card-title-group" style="margin-bottom: 0.85rem;">
-            <h2>🔔 Entry / Exit Alerts &mdash; FY27_Q3</h2>
+            <h2>🔔 Entry / Exit Alerts &mdash; FY27_Q2</h2>
             <p>All announced stocks for the active quarter, sorted by entry date (soonest first). Unannounced ("Yet to come") stocks are listed last.</p>
           </div>
           <div class="table-container">
@@ -1305,17 +1305,17 @@
             </thead>
             <tbody>
               <tr class="event-master-row selected" id="qrow-FY27_Q3" onclick="selectQuarterRow('FY27_Q3', this)">
-                <td><span class="window-pill" style="color:#60A5FA;">FY27_Q3</span></td>
-                <td><strong style="color:#FFF;">Q3 FY 2026-27 (Oct - Dec 2026 Results)</strong></td>
+                <td><span class="window-pill" style="color:#60A5FA;">FY27_Q2</span></td>
+                <td><strong style="color:#FFF;">Q2 FY 2026-27 (Jul - Sep 2026 Results)</strong></td>
                 <td>October 2026 - November 2026</td>
-                <td><span class="badge-active" style="padding:0.25rem 0.6rem; border-radius:4px;">ACTIVE CURRENT QUARTER</span></td>
+                <td><span class="badge-active" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED &bull; ACTUAL RESULTS</span></td>
                 <td><span class="badge-short">28 SHORT</span> / <span class="badge-long">22 LONG</span></td>
-                <td><span style="color:#94A3B8; font-weight:600; font-size:0.8rem;">— (Win Rate to Come)</span></td>
+                <td><strong style="color:#FBBF24;">62.75%</strong></td>
                 <td><button class="btn-select-event" onclick="event.stopPropagation(); selectQuarterRow('FY27_Q3', this.closest('tr'))">✓ Loaded Below</button></td>
               </tr>
               <tr class="event-master-row" id="qrow-FY27_Q2" onclick="selectQuarterRow('FY27_Q2', this)">
-                <td><span class="window-pill">FY27_Q2</span></td>
-                <td><strong style="color:#FFF;">Q2 FY 2026-27 (Jul - Sep 2026 Results)</strong></td>
+                <td><span class="window-pill">JUL-AUG 26</span></td>
+                <td><strong style="color:#FFF;">Jul - Aug 2026 Results Season</strong></td>
                 <td>July 2026 – August 2026</td>
                 <td><span class="badge-urgent" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED OUT-OF-SAMPLE</span></td>
                 <td><span class="badge-short">20 SHORT</span> / <span class="badge-long">30 LONG</span></td>
@@ -1430,7 +1430,7 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title-group">
-            <h2 id="quarter-table-heading">Q3 FY 2026-27 Position Taking Windows &mdash; Futures (F&O)</h2>
+            <h2 id="quarter-table-heading">Q2 FY 2026-27 Position Taking Windows &mdash; Futures (F&O)</h2>
             <p>Futures lot-size contracts with ~20% SPAN margin and overnight LONG / SHORT capabilities.</p>
           </div>
           
@@ -1550,18 +1550,18 @@
               </tr>
             </thead>
             <tbody>
-              <tr class="event-master-row selected" id="eqrow-FY27_Q2" onclick="selectEquityQuarterRow('FY27_Q2', this)">
+              <tr class="event-master-row selected" id="eqrow-FY27_Q3" onclick="selectEquityQuarterRow('FY27_Q3', this)">
                 <td><span class="window-pill" style="color:#60A5FA;">FY27_Q2</span></td>
-                <td><strong style="color:#FFF;">Q3 FY 2026-27 (Jul - Sep 2026 Results)</strong></td>
+                <td><strong style="color:#FFF;">Q2 FY 2026-27 (Jul - Sep 2026 Results)</strong></td>
                 <td>October 2026 - November 2026</td>
-                <td><span class="badge-active" style="padding:0.25rem 0.6rem; border-radius:4px;">ACTIVE CURRENT QUARTER</span></td>
-                <td><span class="badge-long">25 Delivery BUYS</span> / <span class="badge-short">25 Cash EXITS</span></td>
-                <td><span style="color:#94A3B8; font-weight:600; font-size:0.8rem;">— (Win Rate to Come)</span></td>
-                <td><button class="btn-select-event" onclick="event.stopPropagation(); selectEquityQuarterRow('FY27_Q2', this.closest('tr'))">✓ Loaded Below</button></td>
+                <td><span class="badge-active" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED &bull; ACTUAL RESULTS</span></td>
+                <td><span class="badge-long">32 Delivery BUYS</span> / <span class="badge-short">19 Cash EXITS</span></td>
+                <td><strong style="color:#FBBF24;">62.75%</strong></td>
+                <td><button class="btn-select-event" onclick="event.stopPropagation(); selectEquityQuarterRow('FY27_Q3', this.closest('tr'))">✓ Loaded Below</button></td>
               </tr>
               <tr class="event-master-row" id="eqrow-FY27_Q1" onclick="selectEquityQuarterRow('FY27_Q1', this)">
                 <td><span class="window-pill">FY27_Q1</span></td>
-                <td><strong style="color:#FFF;">Q2 FY 2026-27 (Apr - Jun 2026 Results)</strong></td>
+                <td><strong style="color:#FFF;">Q1 FY 2026-27 (Apr - Jun 2026 Results)</strong></td>
                 <td>July 2026 – August 2026</td>
                 <td><span class="badge-urgent" style="padding:0.25rem 0.6rem; border-radius:4px;">COMPLETED OUT-OF-SAMPLE</span></td>
                 <td><span class="badge-long">30 Delivery BUYS</span> / <span class="badge-short">20 Cash EXITS</span></td>
@@ -1676,7 +1676,7 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title-group">
-            <h2 id="equity-table-heading">Q3 FY 2026-27 Position Taking Windows &mdash; Cash Equity (Delivery)</h2>
+            <h2 id="equity-table-heading">Q2 FY 2026-27 Position Taking Windows &mdash; Cash Equity (Delivery)</h2>
             <p>Pure cash shares, zero leverage, Demat delivery (CNC). Scaled on ₹1,00,000 unit allocation.</p>
           </div>
           
@@ -2585,7 +2585,7 @@
         <!-- KPI 1: F&O Earnings -->
         <div class="kpi-card" style="border-top: 3px solid #3B82F6;">
           <div style="font-size:0.75rem; text-transform:uppercase; color:#94A3B8; font-weight:700; letter-spacing:0.5px;">📊 Futures & F&O Earnings</div>
-          <div style="font-size:1.8rem; font-weight:800; color:#38BDF8; margin: 4px 0;">69.7% <span style="font-size:0.85rem; font-weight:600; color:#10B981;">(86.0% Q2 FY27)</span></div>
+          <div style="font-size:1.8rem; font-weight:800; color:#38BDF8; margin: 4px 0;">69.7% <span style="font-size:0.85rem; font-weight:600; color:#10B981;">(86.0% Jul-Aug 2026)</span></div>
           <div style="font-size:0.75rem; color:#CBD5E1;">13 Quarters • 650 Stock Triggers</div>
           <div style="font-size:0.72rem; color:#10B981; margin-top:6px; font-weight:600;">+₹8.77M Cumulative Net Profit</div>
         </div>
@@ -2673,12 +2673,12 @@
                 <td><strong style="color:#60A5FA;">📊 Futures & F&O Earnings Cycles</strong></td>
                 <td>50 F&O Stock Derivatives</td>
                 <td>13 Quarters (650 Stock Events)</td>
-                <td><strong style="color:#60A5FA; font-size:1.05rem;">69.7%</strong> <span style="font-size:0.75rem; color:#10B981;">(86.0% Q2 FY27)</span></td>
+                <td><strong style="color:#60A5FA; font-size:1.05rem;">69.7%</strong> <span style="font-size:0.75rem; color:#10B981;">(86.0% Jul-Aug 2026)</span></td>
                 <td><strong style="color:#60A5FA;">2.10</strong></td>
                 <td>1 – 5 Days around Result</td>
                 <td>₹70,000 – ₹350,000</td>
                 <td>Result Date Drift + Implied Volatility Expansion</td>
-                <td><span class="badge badge-active" style="font-size:0.75rem;">ACTIVE CURRENT Q3</span></td>
+                <td><span class="badge badge-active" style="font-size:0.75rem;">Q2 FY27 COMPLETED</span></td>
               </tr>
             </tbody>
           </table>
@@ -2693,7 +2693,7 @@
           <div class="card-header">
             <div class="card-title-group">
               <h2>📊 13-Quarter Earnings Performance Breakdown</h2>
-              <p>Futures & F&O vs Spot Equity across all audited quarters (FY24_Q3 to FY27_Q3).</p>
+              <p>Futures & F&O vs Spot Equity across all audited quarters (FY24_Q3 to FY27_Q2).</p>
             </div>
           </div>
           <div class="table-container" style="max-height: 480px; overflow-y: auto;">
@@ -2904,9 +2904,9 @@
           <div style="font-size:0.75rem; color:var(--text-muted);">Results, Dividends &amp; AGMs</div>
         </div>
         <div class="card" style="padding:1rem;">
-          <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700; letter-spacing:.05em;">Q3 Earnings Declared</div>
+          <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700; letter-spacing:.05em;">Q2 Earnings Declared</div>
           <div id="live-kpi-q3" style="font-size:1.8rem; font-weight:800; font-family:'JetBrains Mono'; color:#10B981;">--</div>
-          <div style="font-size:0.75rem; color:var(--text-muted);">October - December 2026</div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">October - November 2026</div>
         </div>
         <div class="card" style="padding:1rem;">
           <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:700; letter-spacing:.05em;">Active Corporate Actions</div>
@@ -3215,7 +3215,7 @@
         const hasRep = q.report_win_rate !== undefined && q.report_win_rate !== null;
         const wr = Number(hasRep ? q.report_win_rate : (q.win_rate_avg !== undefined && q.win_rate_avg !== null ? q.win_rate_avg : q.avg_win_rate));
         if (!isNaN(wr)) {
-          const tip = hasRep ? ` title="${q.report_wins} wins / ${q.report_trades} trades - 12-Quarter Combined Best 1-Lot report"` : '';
+          const tip = hasRep ? ` title="${q.report_wins} wins / ${q.report_trades} trades - ${q.report_label || '12-Quarter Combined Best 1-Lot report'}"` : '';
           cells[5].innerHTML = `<strong style="color:#FBBF24;"${tip}>${wr.toFixed(2)}%</strong>`;
         } else {
           cells[5].innerHTML = `<span style="color:#94A3B8; font-weight:600; font-size:0.8rem;">— (Win Rate to Come)</span>`;
@@ -3727,7 +3727,7 @@
           const actColor = actVal >= 0 ? '#34D399' : '#EF4444';
           actStr = `<span style="color:${actColor}; font-weight:700;">${actVal >= 0 ? '+' : ''}${actVal.toFixed(2)}%</span>`;
         } else {
-          actStr = `<span class="date-badge date-pending" style="font-size:0.75rem;">⏳ Active Q3 (Pending)</span>`;
+          actStr = `<span class="date-badge date-pending" style="font-size:0.75rem;">⏳ Pending</span>`;
         }
 
         // Format Stock Win Rate
@@ -4197,7 +4197,7 @@
           const actColor = actVal >= 0 ? '#34D399' : '#EF4444';
           actStr = `<span style="color:${actColor}; font-weight:700;">${actVal >= 0 ? '+' : ''}${actVal.toFixed(2)}%</span>`;
         } else {
-          actStr = `<span class="date-badge date-pending" style="font-size:0.75rem;">⏳ Active Q3 (Pending)</span>`;
+          actStr = `<span class="date-badge date-pending" style="font-size:0.75rem;">⏳ Pending</span>`;
         }
 
         // Format Realised P&L (1 Lot)
@@ -4208,7 +4208,7 @@
           const actRet = Number(s.actual_ret);
           const pnlVal = s.actual_pnl !== undefined ? Number(s.actual_pnl) : (actRet * ltpVal * lotVal / 100);
           const pnlColor = pnlVal >= 0 ? '#34D399' : '#EF4444';
-          pnlStr = `<span style="color:${pnlColor}; font-weight:700;">${pnlVal >= 0 ? '+' : ''}₹${Math.abs(Math.round(pnlVal)).toLocaleString('en-IN')}</span>`;
+          pnlStr = `<span style="color:${pnlColor}; font-weight:700;">${pnlVal >= 0 ? '+' : '-'}₹${Math.abs(Math.round(pnlVal)).toLocaleString('en-IN')}</span>`;
         } else {
           pnlStr = `<span class="date-badge date-pending" style="font-size:0.75rem; color:#94A3B8;">⏳ Pending Results</span>`;
         }
@@ -6037,8 +6037,8 @@
           html += `
             <tr>
               <td>
-                <strong>${q.q_code}</strong><br/>
-                <span style="font-size:0.75rem; color:var(--text-muted);">${q.title.split('(')[0]}</span>
+                <strong>${q.display_code || q.q_code}</strong><br/>
+                <span style="font-size:0.75rem; color:var(--text-muted);">${(q.title || q.q_name || '').split('(')[0]}</span>
               </td>
               <td>${stBadge}</td>
               <td><strong style="color:${wrColor}; font-size:1.05rem;">${q.win_rate_avg}%</strong></td>
@@ -6360,7 +6360,7 @@
             <p><strong>🏁 Exit Date:</strong> ${stock.exit_date || ('T + ' + stock.hold + ' trading days')}</p>
             <p><strong>📈 Historical Win Rate (All Quarters):</strong> ${stock.all_q_wr || stock.full_19y_wr || 75.0}%</p>
             <p><strong>🎯 Expected Return %:</strong> <span style="color:${(stock.expected_ret || 0) >= 0 ? '#34D399' : '#F87171'}; font-weight:700;">${stock.expected_ret !== undefined && stock.expected_ret !== null ? (stock.expected_ret > 0 ? '+' : '') + stock.expected_ret + '%' : 'N/A'}</span></p>
-            <p><strong>💰 Return We Get (Actual %):</strong> ${stock.actual_ret !== undefined && stock.actual_ret !== null ? '<span style="color:' + (stock.actual_ret >= 0 ? '#34D399' : '#EF4444') + '; font-weight:700;">' + (stock.actual_ret > 0 ? '+' : '') + stock.actual_ret + '%</span>' : '<span style="color:#FBBF24;">⏳ Active Q3 (Pending)</span>'}</p>
+            <p><strong>💰 Return We Get (Actual %):</strong> ${stock.actual_ret !== undefined && stock.actual_ret !== null ? '<span style="color:' + (stock.actual_ret >= 0 ? '#34D399' : '#EF4444') + '; font-weight:700;">' + (stock.actual_ret > 0 ? '+' : '') + stock.actual_ret + '%</span>' : '<span style="color:#FBBF24;">⏳ Pending</span>'}</p>
           </div>
 
           <div style="background:${isBuy ? 'var(--long-bg)' : 'rgba(245, 158, 11, 0.12)'}; border:1px solid ${dirColor}; padding:1rem; border-radius:8px;">
@@ -6468,8 +6468,8 @@
           <p><strong>📦 Lot Size:</strong> ${stock.lot} shares</p>
           <p><strong>📈 Win Rate:</strong> ${stock.full_19y_wr ? stock.full_19y_wr + '% (19 Years)' : ((stock.all_q_wr || 75.0) + '% (All Available Quarters)')}</p>
           <p><strong>🎯 Expected Return %:</strong> <span style="color:${(stock.expected_ret || 0) >= 0 ? '#34D399' : '#F87171'}; font-weight:700;">${stock.expected_ret !== undefined && stock.expected_ret !== null ? (stock.expected_ret > 0 ? '+' : '') + stock.expected_ret + '%' : 'N/A'}</span></p>
-          <p><strong>💰 Return We Get (Actual % @ 09:20 AM Entry):</strong> ${stock.actual_ret !== undefined && stock.actual_ret !== null ? '<span style="color:' + (stock.actual_ret >= 0 ? '#34D399' : '#EF4444') + '; font-weight:700;">' + (stock.actual_ret > 0 ? '+' : '') + stock.actual_ret + '%</span>' : '<span style="color:#FBBF24;">⏳ Active Q3 (Pending)</span>'}</p>
-          <p><strong>📊 Realised / Expected P&L (1 Lot):</strong> ${stock.exp_pnl_1lot !== undefined && stock.exp_pnl_1lot !== null && stock.exp_pnl_1lot !== 0 ? '<span style="color:' + (stock.exp_pnl_1lot >= 0 ? '#34D399' : '#EF4444') + '; font-weight:700;">' + (stock.exp_pnl_1lot >= 0 ? '+' : '') + '₹' + Math.abs(Math.round(stock.exp_pnl_1lot)).toLocaleString('en-IN') + '</span>' : 'N/A'}</p>
+          <p><strong>💰 Return We Get (Actual % @ 09:20 AM Entry):</strong> ${stock.actual_ret !== undefined && stock.actual_ret !== null ? '<span style="color:' + (stock.actual_ret >= 0 ? '#34D399' : '#EF4444') + '; font-weight:700;">' + (stock.actual_ret > 0 ? '+' : '') + stock.actual_ret + '%</span>' : '<span style="color:#FBBF24;">⏳ Pending</span>'}</p>
+          <p><strong>📊 Realised / Expected P&L (1 Lot):</strong> ${(stock.actual_pnl ?? stock.exp_pnl_1lot) !== undefined && (stock.actual_pnl ?? stock.exp_pnl_1lot) !== null && (stock.actual_pnl ?? stock.exp_pnl_1lot) !== 0 ? '<span style="color:' + ((stock.actual_pnl ?? stock.exp_pnl_1lot) >= 0 ? '#34D399' : '#EF4444') + '; font-weight:700;">' + ((stock.actual_pnl ?? stock.exp_pnl_1lot) >= 0 ? '+' : '-') + '₹' + Math.abs(Math.round((stock.actual_pnl ?? stock.exp_pnl_1lot))).toLocaleString('en-IN') + '</span>' : 'N/A'}</p>
           <p><strong>🛡️ Required SPAN Margin:</strong> ₹${Number(stock.margin || 0).toLocaleString('en-IN')}</p>
         </div>
 
@@ -6511,7 +6511,7 @@
 
       // 2. Ingest trade records from quarters
       qList.forEach(q => {
-        const qCode = q.q_code || q.code || '';
+        const qCode = q.display_code || q.q_code || q.code || '';
         const qName = q.q_name || q.title || qCode;
         const stocks = q.stocks || [];
         
@@ -6615,7 +6615,7 @@
               const exPx = Math.round(ltp * (1 + (dir === 'LONG' ? retPct : -retPct) / 100.0) * 100) / 100;
 
               stockTradesMap[sym].trades.push({
-                q_code: q.q_code || `Q${idx + 1}`,
+                q_code: q.display_code || q.q_code || `Q${idx + 1}`,
                 q_name: q.title || q.q_name || q.q_code,
                 result_date: q.period || 'Quarterly Window',
                 window: winStr,
