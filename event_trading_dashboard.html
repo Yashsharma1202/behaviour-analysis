@@ -1134,6 +1134,38 @@
     html[data-theme="light"] .badge-long, html[data-theme="light"] .badge-short { border-color: transparent; }
     html[data-theme="light"] .xf-bar button.dw-on { color: #FFFFFF; }
     html[data-theme="light"] #rbi-upcoming-countdown-badge { color: #FFFFFF !important; }
+
+    /* ===== Today tab ===== */
+#tab-today{--bg:#f7f8f6;--card:#fff;--ink:#162127;--mut:#5b6a72;--line:#e1e6e1;--hover:#eff3ef;--acc:#1f6b4a;--long:#1f6fd1;--short:#d4541c;--warnbg:#fff3d6;--warn:#7a4f00;color:var(--ink);font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Arial,sans-serif;max-width:1640px;margin:0 auto;padding:14px 18px 44px}
+html:not([data-theme="light"]) #tab-today{--bg:#070b14;--card:#0e1626;--ink:#f1f5f9;--mut:#94a3b8;--line:#1e2d44;--hover:#162032;--acc:#60a5fa;--long:#10b981;--short:#ef4444;--warnbg:#3a2d10;--warn:#f3ca78}
+#tab-today h1,#tab-today h2,#tab-today .big,#tab-today .kp b{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink)}
+#tab-today h1{font-size:34px;line-height:1.25;font-weight:650;margin:0}#tab-today h2{font-size:20px;font-weight:700;margin:38px 0 10px}
+#tab-today .sub{color:var(--mut);margin:4px 0 22px;font-size:16px;max-width:80ch}#tab-today :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#tab-today .panel,#tab-today .kp,#tab-today .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:none}#tab-today .panel{overflow:auto}#tab-today .empty{padding:22px 18px;color:var(--mut)}#tab-today .tall{max-height:70vh}
+#tab-today table{border-collapse:collapse;width:100%;font-size:15px}#tab-today th,#tab-today td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);white-space:nowrap;color:var(--ink);background:none}#tab-today th{font:600 13px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,Arial,sans-serif;color:var(--mut);background:var(--card);position:sticky;top:0;text-transform:none;letter-spacing:0}#tab-today th button{all:unset;cursor:pointer}#tab-today th button:hover{color:var(--ink)}#tab-today th button:focus-visible{outline:2px solid var(--acc)}#tab-today tbody tr:last-child td{border:0}#tab-today tbody tr:hover td{background:var(--hover)}#tab-today th.n,#tab-today td.n{text-align:right;font-variant-numeric:tabular-nums}
+#tab-today .sym{all:unset;cursor:pointer;font-weight:600;font-size:15.5px;color:var(--acc)}#tab-today .sym:hover{text-decoration:underline}#tab-today .sym:focus-visible{outline:2px solid var(--acc)}
+#tab-today .sd{display:inline-flex;align-items:center;border-radius:6px;padding:2px 9px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--long) 13%,var(--card))}#tab-today .sd::before{content:"";width:9px;height:9px;border-radius:2px;margin-right:7px;background:var(--long)}#tab-today .sd.SHORT{background:color-mix(in srgb,var(--short) 15%,var(--card))}#tab-today .sd.SHORT::before{background:var(--short)}
+#tab-today .tag{background:var(--hover);border-radius:4px;padding:2px 8px;font-size:13px}#tab-today .tag.hot{background:var(--warnbg);color:var(--warn);font-weight:600}
+#tab-today .btn{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}#tab-today .btn:hover{border-color:var(--acc)}
+#tab-today .key{display:flex;gap:18px;color:var(--mut);font-size:14px;margin:0 0 10px;flex-wrap:wrap}#tab-today .key .sd{background:none;padding:0;font-size:14px;font-weight:400}
+#tab-today .mt{line-height:1;display:inline-flex;align-items:center;gap:10px;justify-content:flex-end}#tab-today .mt i{width:56px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}#tab-today .mt i::before{content:"";display:block;height:100%;width:var(--w);background:var(--acc);border-radius:3px}#tab-today .mt span{min-width:48px}
+#tab-today .hero{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px}#tab-today .feats{display:grid;gap:16px}#tab-today .kp{display:flex;flex-direction:column}#tab-today .kp div{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:12px 22px;flex:1 1 auto}#tab-today .kp div:first-child{border-top:0}#tab-today .kp span{color:var(--mut)}#tab-today .kp b{font-size:27px;font-weight:600}
+#tab-today .card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}#tab-today .card:hover{border-color:var(--acc)}#tab-today .card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}#tab-today .hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#tab-today .big{font-size:21px;font-weight:650}#tab-today .rt{margin-left:auto}#tab-today .card small{color:var(--mut);font-size:14px;display:block;margin-top:2px}
+#tab-today .feat{padding:24px 28px}#tab-today .feat .big{font-size:38px;line-height:1.1}#tab-today .feat .sd{font-size:16px;padding:4px 13px}#tab-today .feat .trk{margin-top:30px}
+#tab-today .trk{position:relative;margin-top:20px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--long) 35%,var(--card))}#tab-today .trk.SHORT{background:color-mix(in srgb,var(--short) 38%,var(--card))}#tab-today .trk b{position:absolute;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--long);border:2px solid var(--card);margin-left:-6px}#tab-today .trk.SHORT b{background:var(--short)}#tab-today .trk b:first-child{margin-left:0}#tab-today .trk b:last-child{margin-left:-12px}#tab-today .trk b.r{background:var(--ink)}
+#tab-today .tl{display:flex;justify-content:space-between;margin-top:11px;font-size:14px;gap:10px}#tab-today .tl span{color:var(--mut)}#tab-today .tl span b{display:block;color:var(--ink);font-weight:600}#tab-today .tl span:last-child{text-align:right}
+#tab-today .facts{display:flex;flex-wrap:wrap;gap:8px 34px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut)}#tab-today .facts b{color:var(--ink);font-size:17px;margin-left:6px}
+#tab-today .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+#tab-today .calh{display:flex;align-items:center;gap:10px;margin:38px 0 12px;flex-wrap:wrap}#tab-today .calh h2{margin:0 auto 0 0}
+#tab-today .cal{min-width:820px;display:grid;grid-template-columns:repeat(5,minmax(0,1.3fr)) repeat(2,minmax(0,.8fr))}#tab-today .cal>div{min-height:92px;padding:8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}#tab-today .cal>div:nth-child(7n){border-right:0}#tab-today .cal>.dh{min-height:0;color:var(--mut);font-size:13px;font-weight:600;padding:9px 10px}#tab-today .cal .we{background:var(--hover)}#tab-today .cal .dn_{font-size:14px;color:var(--mut);display:block;margin-bottom:5px}#tab-today .cal .now{box-shadow:inset 0 0 0 2px #f2b84b}#tab-today .cal .now .dn_{color:var(--ink);font-weight:700}
+#tab-today .ci{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;font-size:13px;line-height:1.3;border-radius:5px;padding:3px 7px;margin-bottom:4px;border:1px solid transparent;overflow-wrap:anywhere}#tab-today .ci:hover{border-color:var(--acc)}#tab-today .ci:focus-visible{outline:2px solid var(--acc)}#tab-today .ci.e.LONG{background:color-mix(in srgb,var(--long) 20%,var(--card))}#tab-today .ci.e.SHORT{background:color-mix(in srgb,var(--short) 24%,var(--card))}#tab-today .ci.r{border-color:var(--line)}#tab-today .ci.x{color:var(--mut);padding-left:0}
+#tab-today .g{min-width:760px;padding:12px 18px 14px}#tab-today .gr,#tab-today .gh{display:grid;grid-template-columns:120px 1fr;align-items:center}#tab-today .gt{position:relative;height:32px;border-bottom:1px solid var(--line)}#tab-today .gh .gt{height:24px}#tab-today .gh span{position:absolute;color:var(--mut);font-size:13px;transform:translateX(-50%);white-space:nowrap}#tab-today .gh span:first-child{transform:none}
+#tab-today .gb{all:unset;position:absolute;top:7px;height:16px;border-radius:5px;background:var(--long);cursor:pointer;min-width:8px}#tab-today .gb::after{content:"";position:absolute;inset:-8px 0}#tab-today .gb.SHORT{background:var(--short)}#tab-today .gb:focus-visible{outline:2px solid var(--ink);outline-offset:2px}#tab-today .rd{position:absolute;top:11px;width:10px;height:10px;border-radius:50%;background:var(--ink);border:2px solid var(--card);margin-left:-5px;pointer-events:none}#tab-today .td{position:absolute;top:0;bottom:-1px;width:2px;background:var(--mut);pointer-events:none}
+#tab-today .tip{position:fixed;z-index:200;pointer-events:none;background:var(--ink);color:var(--card);padding:8px 11px;border-radius:6px;font-size:14px;max-width:270px;white-space:pre-line}#tab-today .tip[hidden]{display:none}
+#tab-today dialog{margin:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 32px));padding:26px 28px;max-height:86vh;overflow:auto}#tab-today dialog::backdrop{background:#0008}#tab-today dialog h2{margin:0 0 2px;font-size:28px}#tab-today dl{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:7px 18px;margin:16px 0}#tab-today dt{color:var(--mut)}#tab-today dd{margin:0;overflow-wrap:anywhere}#tab-today .dfoot{display:flex;gap:12px;align-items:center}
+#tab-today details{margin-top:32px}#tab-today summary{cursor:pointer;font-size:18px;font-weight:600;margin-bottom:10px}
+@media(max-width:860px){#tab-today .hero{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){#tab-today{padding:6px 0 36px}#tab-today h1{font-size:27px}#tab-today .feat{padding:20px}#tab-today .feat .big{font-size:30px}#tab-today .feat .rt{margin-left:0}}
+.side .tab-btn{padding:.25rem .7rem}
   </style>
 </head>
 <body>
@@ -1151,7 +1183,11 @@
     </div>
     <!-- Master Navigation Tabs -->
     <nav class="tabs-nav" id="main-nav" aria-label="Dashboard sections">
-      <button class="tab-btn active" id="tab-btn-nifty-index" onclick="switchTab('nifty-index')">
+      <button class="tab-btn active" id="tab-btn-today" onclick="switchTab('today')">
+        <span>🏠 Today</span>
+        <span class="tab-badge" id="tab-badge-today" style="background:var(--g-10b981); color:#FFF; font-weight:800;">ENTRIES &amp; EXITS</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-nifty-index" onclick="switchTab('nifty-index')">
         <span>⚡ Nifty Futures Index</span>
         <span class="tab-badge" style="background:var(--g-2563eb); color:#FFF;">26Y FULL DATA</span>
       </button>
@@ -1251,8 +1287,15 @@
   <div class="container">
 
 
+    <!-- TODAY TAB -->
+    <div id="tab-today" class="tab-content today">
+      <div id="today-m">Loading data...</div>
+      <div id="today-tip" class="tip" role="status" hidden></div>
+      <dialog id="today-dlg"></dialog>
+    </div>
+
     <!-- TAB 0: NIFTY FUTURES INDEX (26-YEAR EMPIRICAL HOLIDAY BEHAVIORAL ENGINE) -->
-    <div id="tab-nifty-index" class="tab-content">
+    <div id="tab-nifty-index" class="tab-content" style="display:none;">
       
       <!-- Top Banner with Data Stats -->
       <div class="timing-banner" style="background: linear-gradient(90deg, var(--gr-37_99_235_0_2) 0%, var(--gr-30_27_75_0_4) 100%); border-left-color: var(--b-3b82f6);">
@@ -8280,6 +8323,53 @@
 })();
 </script>
 
+<!-- Today tab: entries, exits and calendar for the current date, from the same event data as the other tabs -->
+<script>
+(function () {
+const $=i=>document.getElementById('today-'+i),m=$('m'),root=document.getElementById('tab-today'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let LEG=[],Q3=[],V=[];
+const MO='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const iso=s=>{s=String(s||'');let x=s.match(/^(\d{4})-(\d\d)-(\d\d)/);if(x)return x[0];x=s.match(/^(\d{1,2})-([A-Z][a-z]{2})-(\d{4})/);return x?`${x[3]}-${String(MO.indexOf(x[2])+1).padStart(2,'0')}-${x[1].padStart(2,'0')}`:''};
+const TD=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date()),D=i=>new Date(i+'T00:00Z'),fd=(i,y)=>i?D(i).toLocaleDateString('en-IN',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short',...(y?{year:'numeric'}:{})}):'Not announced';
+const num=v=>v===null||v===undefined||v===''||isNaN(v)?null:+v,pc=(v,s)=>num(v)===null?'–':(s&&v>0?'+':'')+(+v).toFixed(1)+'%',rs=(v,s)=>num(v)===null?'–':(v<0?'-':s&&v>0?'+':'')+'₹'+Math.abs(Math.round(v)).toLocaleString('en-IN');
+const side=s=>s?`<span class="sd ${s}">${s}</span>`:'–';
+function leg(s,ev,kind){return{s,ev,kind,sym:s.symbol,side:s.hide_direction?'':s.direction,win:s.window,en:iso(s.entry_date),ex:iso(s.exit_date),res:iso(s.result_date),wr:num(s.win_rate??(kind==='q'?s.avg_17q_wr:s.full_19y_wr)),wf:num(s.wf_oos_win_rate??s.oos_win_rate??s.oos_wr),ret:num(kind==='q'?s.expected_ret:s.avg_ret??s.full_19y_avg_ret),act:num(s.actual_ret),pnl:num(s.actual_pnl),lot:s.lot||s.lot_size,mar:num(s.margin)}}
+const st=l=>!l.en?'Awaiting date':TD===l.en?'Entry today':TD===l.ex?'Exit today':TD<l.en?'Upcoming':TD>l.ex?'Ended':'In window';
+const stg=l=>{const s=st(l);return`<span class="tag ${/today/.test(s)?'hot':''}">${s}</span>`};
+const meter=v=>v===null?'–':`<span class="mt"><i style="--w:${Math.max(0,Math.min(100,v))}%"></i><span>${pc(v)}</span></span>`,sg=(v,s)=>v===null||!v?s:`<span class="${v>0?'up':'dn'}">${s}</span>`;
+const inD=i=>{const d=Math.round((D(i)-D(TD))/864e5);return d===0?'Today':d===1?'Tomorrow':d>0?'In '+d+' days':''};
+const qn=q=>q.q_code.replace(/FY(\d\d)_Q(\d)/,'Q$2 FY$1');
+function ecard(l,big){const i=V.push(l)-1,w=(D(l.ex)-D(l.en))||1,rp=l.res&&l.res>l.en&&l.res<l.ex?(D(l.res)-D(l.en))/w*100:null;return`<button class="card ${big?'feat':''}" data-l="${i}"><span class="hd"><span class="big">${esc(l.sym)}</span>${side(l.side)}${big?`<span class="tag rt ${l.en===TD?'hot':''}">${l.en===TD?'Entry today':inD(l.en)}</span>`:''}</span><small>${esc(big&&l.s.name?l.s.name+', '+l.ev:inD(l.en)+', '+l.ev)}</small><div class="trk ${l.side}"><b></b>${rp!==null?`<b class="r" style="left:${rp}%"></b>`:''}<b style="left:100%"></b></div><div class="tl"><span>Entry<b>${fd(l.en)}</b></span>${l.res?`<span>Result<b>${fd(l.res)}</b></span>`:''}<span>Exit<b>${fd(l.ex)}</b></span></div>${big?`<div class="facts"><span>Past win rate<b>${pc(l.wr)}</b></span><span>Past avg return<b>${pc(l.ret,1)}</b></span><span>Lot size<b>${l.lot??'–'}</b></span><span>Margin, 1 lot<b>${rs(l.mar)}</b></span></div>`:''}</button>`}
+const C={sym:{h:'Stock',k:l=>l.sym,r:l=>`<button class="sym" data-l="${V.push(l)-1}">${esc(l.sym)}</button>`},ev:{h:'Event',k:l=>l.ev,r:l=>esc(l.ev)},side:{h:'Side',k:l=>l.side,r:l=>side(l.side)},en:{h:'Entry',k:l=>l.en||'9',r:l=>fd(l.en)},res:{h:'Result',k:l=>l.res||'9',r:l=>fd(l.res)},ex:{h:'Exit',k:l=>l.ex||'9',r:l=>fd(l.ex)},win:{h:'Window',k:l=>l.win,r:l=>esc(l.win)},st:{h:'Status',k:st,r:stg},wr:{h:'Past win rate',n:1,k:l=>l.wr,r:l=>meter(l.wr)},wf:{h:'Walk-forward win rate',n:1,k:l=>l.wf,r:l=>meter(l.wf)},ret:{h:'Past avg return',n:1,k:l=>l.ret,r:l=>pc(l.ret,1)},act:{h:'Actual return',n:1,k:l=>l.act,r:l=>sg(l.act,pc(l.act,1))},pnl:{h:'P&amp;L, 1 lot',n:1,k:l=>l.pnl,r:l=>sg(l.pnl,rs(l.pnl,1))},mar:{h:'Margin, 1 lot',n:1,k:l=>l.mar,r:l=>rs(l.mar)}};
+function table(el,rows,cols,empty,cls=''){let si=-1,dir=1;const draw=()=>{const r=rows.slice();if(si>=0){const k=cols[si].k;r.sort((a,b)=>{const x=k(a),y=k(b);if(x==null||y==null)return(x==null)-(y==null);return(x<y?-1:x>y?1:0)*dir})}
+el.innerHTML=rows.length?`<div class="panel ${cls}"><table><thead><tr>${cols.map((c,i)=>`<th class="${c.n?'n':''}" aria-sort="${i===si?(dir>0?'ascending':'descending'):'none'}"><button data-s="${i}">${c.h}${i===si?(dir>0?' ↑':' ↓'):''}</button></th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${cols.map(c=>`<td class="${c.n?'n':''}">${c.r(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<div class="panel empty">${empty}</div>`;
+el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;if(si===i)dir=-dir;else{si=i;dir=cols[i].n?-1:1}draw();el.querySelector(`[data-s="${i}"]`).focus()})};draw()}
+const kp=a=>`<div class="kp">${a.map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>`,key='<div class="key"><span class="sd LONG">Long</span><span class="sd SHORT">Short</span><span>● Result day</span><span>┃ Today</span></div>';
+function gantt(rows){const r=rows.filter(l=>l.en&&l.ex);if(!r.length)return'';const a=D(r.reduce((x,l)=>l.en<x?l.en:x,'9')),z=D(r.reduce((x,l)=>l.ex>x?l.ex:x,'')),t=(z-a)/864e5+1,x=i=>((D(i)-a)/864e5)/t*100;let h='';for(let d=new Date(a),i=0;d<=z&&i<30;d=new Date(+d+7*864e5),i++)h+=`<span style="left:${((d-a)/864e5)/t*100}%">${d.getUTCDate()} ${MO[d.getUTCMonth()]}</span>`;
+const td=x(TD)>=0&&x(TD)<100?`<i class="td" style="left:${x(TD)}%"></i>`:'';
+return`${key}<div class="panel"><div class="g"><div class="gh"><div></div><div class="gt">${h}</div></div>${r.map(l=>{const i=V.push(l)-1;return`<div class="gr"><strong>${esc(l.sym)}</strong><div class="gt">${td}<button class="gb ${l.side}" data-l="${i}" data-t="${i}" aria-label="${esc(`${l.sym} ${l.side}, ${fd(l.en)} to ${fd(l.ex)}`)}" style="left:${x(l.en)}%;width:${x(l.ex)-x(l.en)+100/t}%"></button>${l.res?`<i class="rd" style="left:${x(l.res)+50/t}%"></i>`:''}</div></div>`}).join('')}</div></div>`}
+let cm;function cal(){const el=$('cal');if(!el)return;const[y,mo]=cm.split('-').map(Number),f=new Date(Date.UTC(y,mo-1,1)),n=new Date(Date.UTC(y,mo,0)).getUTCDate(),o=(f.getUTCDay()+6)%7,cells=Math.ceil((o+n)/7)*7;let h='Mon Tue Wed Thu Fri Sat Sun'.split(' ').map(x=>`<div class="dh">${x}</div>`).join('');const it=(l,c,w)=>`<button class="ci ${c} ${l.side}" data-l="${V.push(l)-1}"><b>${esc(l.sym)}</b> ${w}</button>`;
+for(let i=0;i<cells;i++){const d=i-o+1,k=d>0&&d<=n?`${cm}-${String(d).padStart(2,'0')}`:'';h+=`<div class="${i%7>4?'we':''} ${k===TD?'now':''}">${k?`<span class="dn_">${d}${k===TD?' Today':''}</span>${Q3.filter(l=>l.side).map(l=>(l.en===k?it(l,'e',l.side.toLowerCase()+' entry'):'')+(l.res===k?it(l,'r','result'):'')+(l.ex===k?it(l,'x','exit'):'')).join('')}`:''}</div>`}el.innerHTML=h;$('cmn').textContent='Results calendar, '+f.toLocaleDateString('en-IN',{timeZone:'UTC',month:'long',year:'numeric'})}
+const cmv=s=>{const[y,mo]=cm.split('-').map(Number);cm=new Date(Date.UTC(y,mo-1+s,1)).toISOString().slice(0,7);cal()};
+function today(){const live=LEG.filter(l=>l.side&&l.en&&l.ex>=TD),en=live.filter(l=>l.en===TD),ex=live.filter(l=>l.ex===TD),op=live.filter(l=>l.en<TD&&l.ex>TD).sort((a,b)=>a.ex<b.ex?-1:1),up=live.filter(l=>l.en>TD).sort((a,b)=>a.en<b.en?-1:1);
+const cf=[];live.forEach((a,i)=>live.slice(i+1).forEach(b=>{if(a.sym===b.sym&&a.side!==b.side&&a.en<=b.ex&&b.en<=a.ex)cf.push({a,b,f:a.en>b.en?a.en:b.en,t:a.ex<b.ex?a.ex:b.ex})}));
+const ft=en.length?en.slice(0,2):up.slice(0,1),wk=new Date(+D(TD)+7*864e5).toISOString().slice(0,10),nx=up.filter(l=>l.en<=wk&&(en.length||!ft.includes(l)));
+m.innerHTML=`<h1>${en.length?en.length===1?'1 entry today':en.length+' entries today':'No entries today'}</h1><p class="sub">${fd(TD,1)}. Status follows the dates only; it does not know which trades you took.</p><div class="hero"><div class="feats">${ft.map(l=>ecard(l,1)).join('')||'<div class="panel empty">No upcoming entries.</div>'}</div>${kp([['Entries today',en.length],['Exits today',ex.length],['Already in window',op.length],['Next entry',up.length?fd(up[0].en):'None']])}</div>${en.length>2?'<h2>All entries today</h2><div id="today-a"></div>':''}<h2>Next 7 days</h2><div id="today-nx">${nx.length&&nx.length<=12?`<div class="cards">${nx.map(l=>ecard(l)).join('')}</div>`:''}</div>${ex.length?'<h2>Exits today</h2><div id="today-b"></div>':''}<div class="calh"><h2 id="today-cmn"></h2><button class="btn" id="today-cp">Previous month</button><button class="btn" id="today-cn">Next month</button></div><div class="panel"><div class="cal" id="today-cal"></div></div><h2>Quarterly result windows</h2>${gantt(Q3.filter(l=>l.side&&l.ex>=TD).sort((a,b)=>a.en<b.en?-1:a.en>b.en?1:0))||'<div class="panel empty">No open or upcoming result windows.</div>'}<h2>Opposite sides on the same stock</h2><div id="today-c"></div><details><summary>Already in window (${op.length})</summary><div id="today-d"></div></details>`;
+const c=[C.sym,C.ev,C.side,C.ex,C.win,C.wr,C.mar];cm=TD.slice(0,7);cal();$('cp').onclick=()=>cmv(-1);$('cn').onclick=()=>cmv(1);if(en.length>2)table($('a'),en,c,'');if(ex.length)table($('b'),ex,c,'');if(!nx.length||nx.length>12)table($('nx'),nx,[C.sym,C.ev,C.side,C.en,C.ex,C.win,C.wr,C.mar],'No entries in the next 7 days.');table($('d'),op,[C.sym,C.ev,C.side,C.en,C.ex,C.win,C.wr,C.wf],'Nothing else is in its window.','tall');
+table($('c'),cf,[{h:'Stock',k:x=>x.a.sym,r:x=>`<strong>${esc(x.a.sym)}</strong>`},{h:'First',k:x=>x.a.ev,r:x=>side(x.a.side)+' &nbsp;'+esc(x.a.ev)},{h:'Second',k:x=>x.b.ev,r:x=>side(x.b.side)+' &nbsp;'+esc(x.b.ev)},{h:'Overlap',k:x=>x.f,r:x=>fd(x.f)+' to '+fd(x.t)}],'No stock has overlapping long and short windows.')}
+function detail(l){const s=l.s,r=[['Event',esc(l.ev)],['Side',side(l.side)],['Status',stg(l)],['Entry',fd(l.en,1)+(l.en&&l.kind==='q'?', at the open':l.en&&l.kind==='d'?', at the close':'')],l.kind==='q'&&['Result',fd(l.res,1)],['Exit',fd(l.ex,1)+(l.ex&&(l.kind==='q'||l.kind==='d')?', at the close':'')],['Window',esc(l.win)],['Past win rate',pc(l.wr)+(s.n_hist_quarters||s.n_years?` over ${s.n_hist_quarters||s.n_years} events`:'')],l.wf!==null&&['Walk-forward',pc(l.wf)+(s.wf_oos_trades||s.oos_trades?` over ${s.wf_oos_trades||s.oos_trades} events`:'')],['Past avg return',pc(l.ret,1)],l.act!==null&&['Actual return',pc(l.act,1)],l.pnl!==null&&['P&amp;L, 1 lot',rs(l.pnl,1)],s.entry_px&&[s.ref_price_date?'Reference price':'Entry price','₹'+(+s.entry_px).toLocaleString('en-IN')+(s.ref_price_date?` (${esc(s.ref_price_date)} close, not an entry price)`:'')],['Lot size',l.lot??'–'],['Margin, 1 lot',rs(l.mar)],['Notes',esc(s.window_fix_note||s.direction_basis||'None')]].filter(Boolean);
+$('dlg').innerHTML=`<h2>${esc(l.sym)}</h2><div class="sub" style="margin:0">${esc(s.name||s.sector)}</div><dl>${r.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><div class="dfoot"><button class="btn" id="today-cl">Close</button><button class="btn" id="today-ae">Open in Stock Search &amp; History</button></div>`;$('dlg').showModal();$('cl').onclick=()=>$('dlg').close();$('ae').onclick=()=>{$('dlg').close();switchTab('stock-search');selectSearchStock(l.sym)}}
+const tip=(b,x,y)=>{const l=V[b.dataset.t],t=$('tip');t.textContent=b.dataset.tip||`${l.sym} ${l.side}\nEntry ${fd(l.en)}\nResult ${fd(l.res)}\nExit ${fd(l.ex)}`;t.hidden=false;t.style.left=Math.max(8,Math.min(x+14,innerWidth-t.offsetWidth-8))+'px';t.style.top=Math.max(8,Math.min(y+14,innerHeight-t.offsetHeight-8))+'px'};
+root.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)detail(V[b.dataset.l]);else if(e.target===$('dlg'))$('dlg').close()});
+root.addEventListener('pointermove',e=>{const b=e.target.closest('[data-t]');b?tip(b,e.clientX,e.clientY):$('tip').hidden=true});root.addEventListener('pointerleave',()=>{$('tip').hidden=true});
+root.addEventListener('focusin',e=>{const b=e.target.closest('[data-t]');if(b){const r=b.getBoundingClientRect();tip(b,r.left,r.bottom)}else $('tip').hidden=true});
+function start(DB){Q3=DB.quarters.filter(q=>q.upcoming).flatMap(q=>q.stocks.map(s=>leg(s,qn(q)+' results','q')));LEG=[...Q3,...DB.holidays.flatMap(h=>h.stocks.map(s=>leg(s,h.name,'h'))),...DB.rbi_policy.flatMap(e=>e.stocks.map(s=>leg(s,'RBI policy','r')))];V=[];today();
+const live=LEG.filter(l=>l.side&&l.en&&l.ex>=TD),a=live.filter(l=>l.en===TD).length,b=live.filter(l=>l.ex===TD).length;document.getElementById('tab-badge-today').textContent=a+(a===1?' ENTRY':' ENTRIES')+' • '+b+(b===1?' EXIT':' EXITS')}
+const fail=e=>{console.error(e);m.textContent='Could not load the event data. Refresh the page.'};
+try{if(window.EVENT_DASHBOARD_DATA)start(window.EVENT_DASHBOARD_DATA);else fetch('dashboard_data/event_dashboard_data.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(start).catch(fail)}catch(e){fail(e)}
+})();
+</script>
+
 <!-- Sidebar: move between the master tabs with the arrow keys -->
 <script>
 (function () {
@@ -8295,6 +8385,7 @@
     return false;
   }
   document.addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]')) return;
     if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
     const a = document.activeElement, inNav = nav.contains(a);
     if (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) return;
