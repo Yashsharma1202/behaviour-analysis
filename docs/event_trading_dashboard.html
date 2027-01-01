@@ -693,12 +693,48 @@
     .dw-tbl th:nth-child(1), .dw-tbl th:nth-child(2), .dw-tbl th:nth-child(3) { top: 0; z-index: 7; }
     .dw-tbl tr.dw-first td { border-top: 2px solid rgba(16,185,129,.45); }
     .xf-bar button.dw-on { background: #10B981; color: #04281c; border-color: #10B981; }
+
+    /* ===== Sidebar layout (colours come from the existing theme variables) ===== */
+    .side {
+      position: fixed; left: 0; top: 0; bottom: 0; width: 264px; z-index: 110;
+      display: flex; flex-direction: column;
+      background: var(--surface); border-right: 1px solid var(--surface-border);
+    }
+    .side .brand { flex-direction: column; align-items: flex-start; gap: 0.6rem; padding: 0.9rem 1rem 0.8rem; }
+    .side .brand-text h1 { font-size: 1rem; line-height: 1.3; }
+    .side .brand-text p { font-size: 0.7rem; line-height: 1.4; margin-top: 0.15rem; }
+    .side .tabs-nav {
+      display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow-y: auto;
+      gap: 0.3rem; margin: 0; padding: 0.2rem 0.7rem 0.4rem; scrollbar-width: thin;
+    }
+    .side .tab-btn {
+      flex: 0 0 auto; flex-direction: column; align-items: flex-start; justify-content: center;
+      gap: 0.2rem; width: 100%; min-height: 0; padding: 0.34rem 0.7rem; font-size: 0.86rem; line-height: 1.25;
+    }
+    .side .tab-btn:hover { transform: none; }
+    html[data-theme="light"] .side .tab-btn.active { color: var(--text-main); }
+    .side .tab-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+    .side .tab-badge { font-size: 0.6rem; padding: 0.08rem 0.4rem; }
+    .side-foot { padding: 0.7rem; border-top: 1px solid var(--surface-border); display: flex; flex-direction: column; gap: 0.5rem; }
+    .side-foot .live-badge, .side-foot button { justify-content: center; font-size: 0.7rem !important; }
+    body { padding-left: 264px; }
+    header { justify-content: flex-end; }
+    .header-pills { flex-wrap: wrap; gap: 0.6rem; }
+    @media (max-width: 1000px) {
+      body { padding-left: 0; }
+      .side { position: static; width: auto; border-right: none; border-bottom: 1px solid var(--surface-border); }
+      .side .tabs-nav { flex-direction: row; overflow-x: auto; overflow-y: hidden; }
+      .side .tab-btn { width: auto; white-space: nowrap; }
+      .side-foot { flex-direction: row; flex-wrap: wrap; border-top: none; padding-top: 0; }
+      header { position: static; justify-content: flex-start; padding: 0.6rem 1rem; }
+      .ticker-bar { flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem 1rem; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation Header -->
-  <header>
+  <!-- Sidebar: brand, master tabs, date and theme -->
+  <aside class="side">
     <div class="brand">
       <div class="brand-logo-container">
         <img src="assets/smc_logo.png" alt="SMC Global" class="brand-logo-img">
@@ -708,52 +744,8 @@
         <p><span class="brand-tagline">Moneywise. Be wise.</span> &bull; Quantitative Event-Drift Engine &amp; Position Taking Hub</p>
       </div>
     </div>
-    <div class="header-pills">
-      <div class="live-badge" style="background:rgba(16,185,129,0.15); border-color:#10B981; color:#34D399; font-weight:700;">
-        <span class="live-dot"></span>
-        <span id="live-feed-status">NSE LIVE FEED: CONNECTED</span>
-      </div>
-      <button id="btn-sync-feed" onclick="refreshLiveCorporateFeed(true)" class="filter-pill" style="background:linear-gradient(135deg, #0284C7, #0369A1); color:#FFF; border:1px solid #38BDF8; cursor:pointer; font-weight:700; display:inline-flex; align-items:center; gap:0.4rem; padding:0.35rem 0.85rem; border-radius:9999px; transition:all 0.2s;" title="Fetch latest real-time corporate events and upcoming dates from action_cop">
-        <span id="sync-spinner" style="display:inline-block;">🔄</span>
-        <span>Refresh Feed</span>
-      </button>
-      <a href="rbi_policy_dashboard.html" target="_blank" class="live-badge" style="background:rgba(14, 165, 233, 0.18); border-color:#0ea5e9; color:#38bdf8; text-decoration:none; font-weight:700;" title="Open Dedicated 26-Year RBI Policy Event Intelligence Dashboard">
-        <span>🏛️ Dedicated RBI Dashboard ↗</span>
-      </a>
-      <div class="live-badge" style="background:rgba(59, 130, 246, 0.15); border-color:#3B82F6; color:#93C5FD;">
-        <span>⏰ EXECUTION: 09:20 AM ENTRY | 03:15 PM EXIT</span>
-      </div>
-      <div class="live-badge">
-        <span class="live-dot"></span>
-        <span id="live-env-date">LIVE ENVIRONMENT: AUTO</span>
-      </div>
-      <button id="btn-theme-toggle" onclick="toggleTheme()" class="filter-pill" style="background:var(--surface-light); color:var(--text-main); border:1px solid var(--surface-border); cursor:pointer; font-weight:700; display:inline-flex; align-items:center; gap:0.4rem; padding:0.35rem 0.85rem; border-radius:9999px; transition:all 0.2s;" title="Switch between dark and light theme">
-        <span id="theme-toggle-icon">🌙</span>
-        <span id="theme-toggle-label">Dark</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- Urgent Action Ticker -->
-  <div class="ticker-bar">
-    <div class="ticker-item">
-      <span class="ticker-tag">Next Trigger</span>
-      <span id="ticker-next-trigger"><strong>2-Oct Gandhi Jayanti Playbook</strong>: Position taking window in progress</span>
-    </div>
-    <div class="ticker-item">
-      <span class="ticker-tag" style="background:#059669">Q3 Earnings</span>
-      <span id="ticker-q3-trigger">First Q3 FY27 entries: <strong>HCLTECH (LONG), INFY (SHORT)</strong> on <strong>01-Jan-2027</strong></span>
-    </div>
-    <div class="ticker-item" style="cursor:pointer;" onclick="switchTab('rbi')">
-      <span class="ticker-tag" style="background:#0284C7">RBI Policy</span>
-      <span>162 Meetings Analyzed &bull; <strong>65.9% Hike Win Rate</strong> &bull; <u style="color:#38bdf8;">View Tab</u></span>
-    </div>
-  </div>
-
-  <div class="container">
-
     <!-- Master Navigation Tabs -->
-    <div class="tabs-nav">
+    <nav class="tabs-nav" id="main-nav" aria-label="Dashboard sections">
       <button class="tab-btn active" id="tab-btn-nifty-index" onclick="switchTab('nifty-index')">
         <span>⚡ Nifty Futures Index</span>
         <span class="tab-badge" style="background:#2563EB; color:#FFF;">26Y FULL DATA</span>
@@ -762,15 +754,15 @@
         <span>🏖️ Stock Holidays (50)</span>
         <span class="tab-badge" id="tab-badge-holidays" style="background:#10B981; color:#FFF; font-weight:800;">🟢 IN PROGRESS (DAY 4)</span>
       </button>
-      <button class="tab-btn" id="tab-btn-rbi" onclick="switchTab('rbi')" style="background:rgba(14,165,233,0.08); border-top:2px solid #0ea5e9;">
+      <button class="tab-btn" id="tab-btn-rbi" onclick="switchTab('rbi')" style="background:rgba(14,165,233,0.08); border-left:3px solid #0ea5e9;">
         <span>🏛️ RBI Monetary Policy</span>
         <span class="tab-badge" id="tab-badge-rbi" style="background:#0ea5e9; color:#fff; font-weight:800;">⚡ UPCOMING 04-DEC POLICY</span>
       </button>
-      <button class="tab-btn" id="tab-btn-conflicts" onclick="switchTab('conflicts')" style="background:rgba(244,63,94,0.08); border-top:2px solid #F43F5E;">
+      <button class="tab-btn" id="tab-btn-conflicts" onclick="switchTab('conflicts')" style="background:rgba(244,63,94,0.08); border-left:3px solid #F43F5E;">
         <span>⚔️ Overlap &amp; Conflict Radar</span>
         <span class="tab-badge" id="tab-badge-conflicts" style="background:#F43F5E; color:#fff; font-weight:800;">CROSS-EVENT NETTING</span>
       </button>
-      <button class="tab-btn" id="tab-btn-live-feed" onclick="switchTab('live-feed')" style="background:rgba(239, 68, 68, 0.08); border-top:2px solid #EF4444;">
+      <button class="tab-btn" id="tab-btn-live-feed" onclick="switchTab('live-feed')" style="background:rgba(239, 68, 68, 0.08); border-left:3px solid #EF4444;">
         <span>🔴 Real-Time NSE Events Feed</span>
         <span class="tab-badge" style="background:#EF4444; color:#fff; font-weight:800; animation:pulse 2s infinite;">LIVE ACTION_COP</span>
       </button>
@@ -778,7 +770,7 @@
         <span>📊 Futures & F&O Earnings</span>
         <span class="tab-badge badge-active">DERIVATIVES</span>
       </button>
-      <button class="tab-btn" id="tab-btn-alerts" onclick="switchTab('alerts')" style="background:rgba(245,158,11,0.08); border-top:2px solid #F59E0B;">
+      <button class="tab-btn" id="tab-btn-alerts" onclick="switchTab('alerts')" style="background:rgba(245,158,11,0.08); border-left:3px solid #F59E0B;">
         <span>🔔 Entry/Exit Alerts</span>
         <span class="tab-badge" id="tab-badge-alerts" style="background:#F59E0B; color:#1a1a1a; font-weight:800;">SORTED BY ENTRY DATE</span>
       </button>
@@ -794,7 +786,7 @@
         <span>⚖️ Performance Comparison</span>
         <span class="tab-badge" style="background:#8b5cf6; color:#fff;">MULTI-SYSTEM</span>
       </button>
-      <button class="tab-btn" id="tab-btn-datewise" onclick="switchTab('datewise')" style="background:rgba(16,185,129,0.08); border-top:2px solid #10B981;">
+      <button class="tab-btn" id="tab-btn-datewise" onclick="switchTab('datewise')" style="background:rgba(16,185,129,0.08); border-left:3px solid #10B981;">
         <span>📅 Date-wise Play</span>
         <span class="tab-badge" style="background:#10B981; color:#fff; font-weight:800;">NOV 2026 &ndash; JAN 2027</span>
       </button>
@@ -802,7 +794,57 @@
         <span>➕ Custom Events Hub</span>
         <span class="tab-badge badge-count">EXTENSIBLE</span>
       </button>
+    </nav>
+    <div class="side-foot">
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        <span id="live-env-date">LIVE ENVIRONMENT: AUTO</span>
+      </div>
+      <button id="btn-theme-toggle" onclick="toggleTheme()" class="filter-pill" style="background:var(--surface-light); color:var(--text-main); border:1px solid var(--surface-border); cursor:pointer; font-weight:700; display:inline-flex; align-items:center; gap:0.4rem; padding:0.35rem 0.85rem; border-radius:9999px; transition:all 0.2s;" title="Switch between dark and light theme">
+        <span id="theme-toggle-icon">🌙</span>
+        <span id="theme-toggle-label">Dark</span>
+      </button>
     </div>
+  </aside>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="header-pills">
+      <div class="live-badge" style="background:rgba(16,185,129,0.15); border-color:#10B981; color:#34D399; font-weight:700;">
+        <span class="live-dot"></span>
+        <span id="live-feed-status">NSE LIVE FEED: CONNECTED</span>
+      </div>
+      <button id="btn-sync-feed" onclick="refreshLiveCorporateFeed(true)" class="filter-pill" style="background:linear-gradient(135deg, #0284C7, #0369A1); color:#FFF; border:1px solid #38BDF8; cursor:pointer; font-weight:700; display:inline-flex; align-items:center; gap:0.4rem; padding:0.35rem 0.85rem; border-radius:9999px; transition:all 0.2s;" title="Fetch latest real-time corporate events and upcoming dates from action_cop">
+        <span id="sync-spinner" style="display:inline-block;">🔄</span>
+        <span>Refresh Feed</span>
+      </button>
+      <a href="rbi_policy_dashboard.html" target="_blank" class="live-badge" style="background:rgba(14, 165, 233, 0.18); border-color:#0ea5e9; color:#38bdf8; text-decoration:none; font-weight:700;" title="Open Dedicated 26-Year RBI Policy Event Intelligence Dashboard">
+        <span>🏛️ Dedicated RBI Dashboard ↗</span>
+      </a>
+      <div class="live-badge" style="background:rgba(59, 130, 246, 0.15); border-color:#3B82F6; color:#93C5FD;">
+        <span>⏰ EXECUTION: 09:20 AM ENTRY | 03:15 PM EXIT</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Urgent Action Ticker -->
+  <div class="ticker-bar">
+    <div class="ticker-item">
+      <span class="ticker-tag">Next Trigger</span>
+      <span id="ticker-next-trigger"><strong>2-Oct Gandhi Jayanti Playbook</strong>: Position taking window in progress</span>
+    </div>
+    <div class="ticker-item">
+      <span class="ticker-tag" style="background:#059669">Q3 Earnings</span>
+      <span id="ticker-q3-trigger">Q3 FY27 entries: <strong>HCLTECH (LONG)</strong> on <strong>01-Jan-2027</strong>, <strong>INFY (SHORT)</strong> on <strong>11-Jan-2027</strong></span>
+    </div>
+    <div class="ticker-item" style="cursor:pointer;" onclick="switchTab('rbi')">
+      <span class="ticker-tag" style="background:#0284C7">RBI Policy</span>
+      <span>162 Meetings Analyzed &bull; <strong>65.9% Hike Win Rate</strong> &bull; <u style="color:#38bdf8;">View Tab</u></span>
+    </div>
+  </div>
+
+  <div class="container">
+
 
     <!-- TAB 0: NIFTY FUTURES INDEX (26-YEAR EMPIRICAL HOLIDAY BEHAVIORAL ENGINE) -->
     <div id="tab-nifty-index" class="tab-content">
@@ -7830,6 +7872,42 @@
   window.addEventListener('resize', place);
   const boot = () => TABLES.forEach(setup);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+
+<!-- Sidebar: move between the master tabs with the arrow keys -->
+<script>
+(function () {
+  const nav = document.getElementById('main-nav');
+  const tabs = Array.from(nav.querySelectorAll('.tab-btn'));
+  let clicked = null;
+  document.addEventListener('pointerdown', e => { clicked = e.target; }, true);
+  // a wide table the user has clicked keeps Left/Right for its own sideways scrolling
+  function inWideTable() {
+    for (let n = clicked; n && n !== document.body; n = n.parentElement) {
+      if (n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return !nav.contains(n);
+    }
+    return false;
+  }
+  document.addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+    const a = document.activeElement, inNav = nav.contains(a);
+    if (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) return;
+    const side = e.key === 'ArrowLeft' || e.key === 'ArrowRight';
+    if (!(inNav && /^(ArrowUp|ArrowDown|Home|End)$/.test(e.key)) && !side) return;
+    if (side && !inNav && inWideTable()) return;
+    const cur = Math.max(0, tabs.findIndex(t => t.classList.contains('active')));
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1
+      : (cur + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    e.preventDefault();
+    tabs[next].click();
+    tabs[next].focus({ preventScroll: true });
+    tabs[next].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+  window.addEventListener('load', () => {
+    const t = nav.querySelector('.tab-btn.active');
+    if (t && document.activeElement === document.body) t.focus({ preventScroll: true });
+  });
 })();
 </script>
 
