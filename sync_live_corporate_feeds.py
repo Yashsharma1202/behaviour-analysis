@@ -493,6 +493,10 @@ def sync_q3_earnings(announced_results_map):
                     if sym in announced_results_map:
                         res_dt_str = announced_results_map[sym]
                         res_dt = datetime.strptime(res_dt_str, "%d-%b-%Y")
+                        if s.get("locked_window"):  # user-locked entry: never move it, only warn
+                            if s.get("result_date") != res_dt_str:
+                                print(f"WARNING: {sym} is LOCKED but NSE now shows result date {res_dt_str} (locked: {s.get('result_date')}). Not changed.")
+                            continue
                         
                         lead_days = int(s.get("lead", s.get("entry_lead_days", 2)))
                         hold_days = int(s.get("hold", s.get("exit_hold_days", 4)))

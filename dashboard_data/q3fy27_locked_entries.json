@@ -1,0 +1,158 @@
+{
+ "title": "Q3 FY27 results: final locked entries",
+ "status": "LOCKED by user on 2026-12-31; updated with user approval on 2027-01-01 (INFY window changed, TECHM added)",
+ "rule": "Do not change side, window, entry or exit without the user's explicit approval. If a company moves its result date, tell the user; do not edit.",
+ "entries": [
+  {
+   "stock": "HCLTECH",
+   "side": "LONG",
+   "window": "T-7 to T+1",
+   "result_date": "2027-01-12",
+   "entry_date": "2027-01-01",
+   "entry_at": "open",
+   "exit_date": "2027-01-13",
+   "exit_at": "close"
+  },
+  {
+   "stock": "TCS",
+   "side": "LONG",
+   "window": "T-4 to T+7",
+   "result_date": "2027-01-12",
+   "entry_date": "2027-01-06",
+   "entry_at": "open",
+   "exit_date": "2027-01-21",
+   "exit_at": "close"
+  },
+  {
+   "stock": "ICICIBANK",
+   "side": "LONG",
+   "window": "T-8 to T+1",
+   "result_date": "2027-01-16",
+   "entry_date": "2027-01-06",
+   "entry_at": "open",
+   "exit_date": "2027-01-19",
+   "exit_at": "close"
+  },
+  {
+   "stock": "ULTRACEMCO",
+   "side": "LONG",
+   "window": "T-7 to T+7",
+   "result_date": "2027-01-18",
+   "entry_date": "2027-01-07",
+   "entry_at": "open",
+   "exit_date": "2027-01-28",
+   "exit_at": "close"
+  },
+  {
+   "stock": "DRREDDY",
+   "side": "SHORT",
+   "window": "T-8 to T+8",
+   "result_date": "2027-01-21",
+   "entry_date": "2027-01-11",
+   "entry_at": "open",
+   "exit_date": "2027-02-03",
+   "exit_at": "close"
+  },
+  {
+   "stock": "INFY",
+   "side": "SHORT",
+   "window": "T-2 to T+2",
+   "result_date": "2027-01-13",
+   "entry_date": "2027-01-11",
+   "entry_at": "open",
+   "exit_date": "2027-01-15",
+   "exit_at": "close"
+  },
+  {
+   "stock": "KOTAKBANK",
+   "side": "SHORT",
+   "window": "T-8 to T+1",
+   "result_date": "2027-01-23",
+   "entry_date": "2027-01-13",
+   "entry_at": "open",
+   "exit_date": "2027-01-27",
+   "exit_at": "close"
+  },
+  {
+   "stock": "AXISBANK",
+   "side": "SHORT",
+   "window": "T-1 to T+8",
+   "result_date": "2027-01-16",
+   "entry_date": "2027-01-15",
+   "entry_at": "open",
+   "exit_date": "2027-01-29",
+   "exit_at": "close"
+  },
+  {
+   "stock": "HDFCBANK",
+   "side": "SHORT",
+   "window": "T-1 to T+8",
+   "result_date": "2027-01-16",
+   "entry_date": "2027-01-15",
+   "entry_at": "open",
+   "exit_date": "2027-01-29",
+   "exit_at": "close"
+  },
+  {
+   "stock": "NESTLEIND",
+   "side": "LONG",
+   "window": "T-8 to T+1",
+   "result_date": "2027-01-29",
+   "entry_date": "2027-01-18",
+   "entry_at": "open",
+   "exit_date": "2027-02-01",
+   "exit_at": "close"
+  },
+  {
+   "stock": "M&M",
+   "side": "LONG",
+   "window": "T-8 to T+1",
+   "result_date": "2027-02-02",
+   "entry_date": "2027-01-20",
+   "entry_at": "open",
+   "exit_date": "2027-02-03",
+   "exit_at": "close"
+  },
+  {
+   "stock": "CIPLA",
+   "side": "LONG",
+   "window": "T-1 to T+8",
+   "result_date": "2027-01-22",
+   "entry_date": "2027-01-21",
+   "entry_at": "open",
+   "exit_date": "2027-02-04",
+   "exit_at": "close"
+  },
+  {
+   "stock": "JSWSTEEL",
+   "side": "LONG",
+   "window": "T-1 to T+8",
+   "result_date": "2027-01-29",
+   "entry_date": "2027-01-28",
+   "entry_at": "open",
+   "exit_date": "2027-02-10",
+   "exit_at": "close"
+  },
+  {
+   "stock": "HINDALCO",
+   "side": "LONG",
+   "window": "T-8 to T+7",
+   "result_date": "2027-02-12",
+   "entry_date": "2027-02-02",
+   "entry_at": "open",
+   "exit_date": "2027-02-23",
+   "exit_at": "close"
+  },
+  {
+   "stock": "TECHM",
+   "side": "LONG",
+   "window": "T-6 to T+8",
+   "result_date": "2027-01-14",
+   "entry_date": "2027-01-06",
+   "entry_at": "open",
+   "exit_date": "2027-01-27",
+   "exit_at": "close"
+  }
+ ],
+ "window_rule": "T = result day, or the next trading day if the result falls on a weekend."
+}

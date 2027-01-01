@@ -129,6 +129,8 @@ def best_reachable(sym, res):
 pre = copy.deepcopy(d); log = []
 for sym in new + changed:
     s = stocks[sym]; res = found[sym][0]; is_new = sym in new
+    if s.get("locked_window"):   # user-locked entry: never move it, only warn
+        print(f"WARNING: {sym} is LOCKED but NSE now shows result date {res:%d-%b-%Y} (locked: {s.get('result_date')}). Not changed."); continue
     bo, so, side, note = int(s.get("lead") or 2), int(s.get("hold") or 4), s["direction"], None
     if is_new:
         b = best_reachable(sym, res)
